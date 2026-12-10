@@ -1,0 +1,26 @@
+# Sistema
+.DS_Store
+
+# Dependências
+node_modules/
+
+# Next.js
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Ambiente (somente o exemplo é versionado)
+.env*
+!.env.example
+
+# Testes
+coverage/
+test-results/
+playwright-report/
+
+# Logs
+*.log
+
+# Configuração local do Claude Code
+.claude/settings.local.json

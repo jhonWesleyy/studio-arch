@@ -1,0 +1,10 @@
+# Documentação e governança: não formatadas pelo Prettier
+docs/
+claude/
+CLAUDE.md
+README.md
+
+# Gerados
+pnpm-lock.yaml
+.next/
+next-env.d.ts
