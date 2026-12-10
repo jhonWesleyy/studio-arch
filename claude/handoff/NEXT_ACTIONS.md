@@ -1,12 +1,13 @@
 # Próximas ações
 
-**Atualizado em:** 2026-12-10 (abertura da Etapa 07)
+**Atualizado em:** 2026-12-10 (Incremento 07.0 concluído)
 
-0. **Etapa 07 em andamento** (aberta em 2026-12-10). Plano: `docs/deliverables/stage-07-implementation/implementation-plan.md` 0.1; decisões IM07-01 a IM07-19.
-   - **Antes da Fase 3:** aprovação explícita da ordem e do escopo dos incrementos (plano, seção 3); usuário atualiza o Node para 26.15.0 (IM07-13).
-   - **Próximo: Incremento 07.0 (fundação).** Conferir `node -v` (parar se 26.14.0); reconferir versões no registro; TypeScript 6.0.x (IM07-14); compatibilidade ESLint 10 × `eslint-config-next` e `eslint-plugin-boundaries` (IM07-10, IM07-19); scripts de build do pnpm 12 (IM07-17); licença do Fontsource (IM07-16). Mostrar plano curto e esperar "pode seguir".
+0. **Etapa 07 em andamento.** Plano: `docs/deliverables/stage-07-implementation/implementation-plan.md` 0.2; decisões IM07-01 a IM07-20. **07.0 concluído** (commit `090f3ca`).
+   - **Próximo: Incremento 07.1 — tokens em CSS e ponte tipada, em sessão nova.** Entradas: `design-tokens.md` 1.1 (com TC-01 e TC-02), ADR-015, `architecture-base.md` §§4.5 e 6.4, IM07-10 e IM07-16. Saída: tokens nos três níveis, `@theme` só com semânticos, teste de sincronia CSS ↔ ponte, regra contra valores arbitrários e primitivos, fontes Source Serif 4 e Source Sans 3 do Fontsource servidas localmente, detecção de reduced motion em `lib/accessibility/` (plano, seções 3 e 4).
+   - **No começo do 07.1:** carregar o nvm no shell (`node -v` = 26.15.0); revisar se o `eslint-config-next` já aceita o ESLint 10 (migração só com aprovação); usar os scripts do `package.json` (telemetria desligada) ou `NEXT_TELEMETRY_DISABLED=1` em comandos avulsos do Next.
+   - Regra de fronteira a completar antes do primeiro código de cada camada: entradas públicas de `motion/` e `three/`, camadas internas de `components/`, GSAP e Three.js (IM07-10). A regra entre features já está fechada.
    - Pendências registradas: provedor de e-mail (usuário, antes da Etapa 10; IM07-09); plataforma de CI (Etapa 10; IM07-18); URL real e `content:check` antes do deploy (IM07-03, IM07-05).
-1. Etapa 07 — requisitos herdados (detalhados por incremento no plano, seção 4). Git, hooks e código começam no 07.0 (D8).
+1. Etapa 07 — requisitos herdados (detalhados por incremento no plano, seção 4).
    Pendências da Etapa 07 vindas da Etapa 06 (`3d-architecture.md` 1.0, seções 14 e 19):
    - **navegação no cliente com `<Link>`:** todos os links internos, sem forçar recarga, inclusive na volta pelo histórico (3D06-09). Se não puder ser cumprida, a decisão volta ao usuário antes da implementação do controle "Parar animação" (condição 4 do G6);
    - **teto de 220 KB** do pacote 3D com as versões reais. Se for ultrapassado, volta ao usuário;

@@ -1,5 +1,17 @@
 # Histórico de alterações
 
+## 2026-12-10 — Etapa 07: Incremento 07.0 (fundação) concluído
+
+- **IM07-20:** plano de incrementos 07.0 a 07.8 aprovado pelo usuário.
+- **Ambiente:** Node 26.15.0 pelo nvm (Node do Homebrew removido pelo usuário); pnpm 12.26.0 instalado, que passou sozinho à 12.28.0 fixada em `packageManager`.
+- **Versões:** reconferidas no registro antes da instalação e fixadas com versão exata (`implementation-plan.md` §6). Desvios aprovados pelo usuário: **ESLint 9.39.5** em vez do 10, porque plugins do `eslint-config-next` 16.5.1 não aceitam o 10 (risco registrado: versão fora de suporte); **`@types/node` 26.6.11** em vez da 26.6.12, bloqueada pela idade mínima de publicação do pnpm; o `pnpm-workspace.yaml` com a exceção foi apagado e não voltou.
+- **Criado:** repositório Git local (`main`, sem remoto), configurações, hook de pre-commit, `src/app/` mínimo e árvore `src/`. Nenhum arquivo existente alterado (hashes idênticos). Nenhuma dependência pediu script de build.
+- **Regra de fronteira:** grafo por camada e regra "nenhuma feature importa outra feature" fechada e comprovada com violação temporária.
+- **Telemetria:** o primeiro build rodou com a telemetria do Next.js ligada (envio não confirmável); scripts `dev`, `build` e `start` passaram a usar `NEXT_TELEMETRY_DISABLED=1`, com aprovação do usuário.
+- **Verificação:** lint, typecheck, format:check e build com exit 0 em três execuções; hook testado sem commit (positivo e negativo).
+- **Commits:** `090f3ca` (fundação, com a documentação existente). Este registro entra no segundo commit, sujeito à aprovação do usuário.
+- **Próximo:** Incremento 07.1, em sessão nova.
+
 ## 2026-12-10 — Etapa 07 aberta: auditoria, plano e decisões IM07-01 a IM07-19
 
 Sessão de abertura conduzida pelo agente 05, coordenado pelo agente 00. Sem código, sem Git e sem instalação.

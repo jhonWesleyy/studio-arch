@@ -1,7 +1,7 @@
 # Etapa 07 — Frontend Implementation: plano de implementação
 
-**Status:** Em andamento. Incremento 07.0 (fundação) a iniciar.  
-**Versão:** 0.1 — 2026-12-10  
+**Status:** Em andamento. Incremento 07.0 (fundação) concluído em 2026-12-10 (seção 7); próximo: 07.1.  
+**Versão:** 0.2 — 2026-12-10  
 **Idioma:** pt-BR  
 **Responsável:** Frontend Architecture Agent (agente 05), coordenado pelo Project Orchestrator (agente 00), com revisão do Technical Review Agent (agente 07).
 
@@ -124,31 +124,71 @@ Aprovadas em 2026-12-10, em resposta às perguntas da Fase 1. Registro em `claud
 | IM07-19 | ESLint 10 com `eslint-config-next`: compatibilidade conferida antes de instalar; se incompatível, a maior versão compatível, com aviso ao usuário |
 | IM07-20 | Plano de incrementos 07.0 a 07.8 aprovado como está: ordem e escopo da seção 3 |
 
-## 6. Versões conferidas (retrato de 2026-12-10)
+## 6. Versões fixadas no 07.0 (2026-12-10)
 
-Fonte: registro npm (`registry.npmjs.org`, dist-tag `latest`) e `nodejs.org/dist/index.json`, lidos em 2026-12-10. Serão conferidas de novo imediatamente antes da instalação, na Fase 3.
+Fontes: registro npm (`registry.npmjs.org`; `pnpm view`, consultado em 2026-12-10 imediatamente antes da instalação) e `nodejs.org/dist/index.json` (2026-12-10). Todas instaladas com versão exata (`-E`), sem `--force`, `--legacy-peer-deps` nem overrides. O lockfile passou a política de cadeia de suprimentos do pnpm sem exceção.
 
-| Item | Versão | Observação |
+| Item | Versão fixada | Observação |
 |---|---|---|
-| Node.js LTS | 26.15.0 ("Lithium", 2026-12-07) | Instalado em 2026-12-10: 26.14.0 (IM07-13) |
-| pnpm | 12.28.0 | Instalado em 2026-12-10: 12.26.0 |
-| next / eslint-config-next | 16.5.1 | `engines.node` `>=20.9.0` |
+| Node.js | 26.15.0 ("Lithium", LTS, 2026-12-07) | `.node-version` e `engines.node` `">=26.15.0 <27"` (IM07-13); ativo pelo nvm |
+| pnpm | 12.28.0 | `packageManager`; o pnpm 12.26.0 instalado passou à 12.28.0 sozinho (opção A) |
+| next | 16.5.1 | `engines.node` `>=20.9.0` |
 | react / react-dom | 19.3.1 | |
-| typescript | 6.0.x — **não verificado** | latest 7.0.2 descartado (IM07-14) |
+| typescript | 6.0.3 | última da linha 6.0; latest 7.0.2 descartado (IM07-14) |
 | tailwindcss / @tailwindcss/postcss | 4.3.5 | |
-| eslint | 10.16.0 | compatibilidade com `eslint-config-next` não verificada (IM07-19) |
-| typescript-eslint | 8.75.0 | peer `typescript` `>=4.8.4 <6.1.0` |
-| prettier / eslint-config-prettier | 3.10.2 / 10.2.0 | |
-| husky / lint-staged | 9.1.7 / 17.7.0 | |
-| @types/react / @types/node | 19.3.3 / 26.6.12 | |
+| postcss | 8.5.34 | |
+| eslint | **9.39.5** | não a 10.16.0: ver abaixo e risco da seção 9 (IM07-19) |
+| eslint-config-next | 16.5.1 | peer `eslint >=9.0.0`, `typescript >=4.8.4 <6.1.0` |
+| eslint-plugin-boundaries | 7.4.5 | peer `eslint >=6.0.0`; compatível, sem necessidade de `no-restricted-imports` |
+| eslint-config-prettier | 10.2.0 | |
+| prettier | 3.10.2 | |
+| husky / lint-staged | 9.1.7 / 17.7.0 | lint-staged exige Node `>=22.22.1` |
+| @types/react / @types/react-dom | 19.3.3 / 19.3.0 | |
+| @types/node | **26.6.11** | não a 26.6.12, publicada em 2026-12-10 e bloqueada pela idade mínima de publicação do pnpm; a 26.6.12 exigia exceção num `pnpm-workspace.yaml`, que foi apagado (decisão do usuário) |
+
+**ESLint 10 incompatível (IM07-19).** O `eslint-config-next` 16.5.1 depende de `eslint-plugin-react` 7.37.5 (peer até `^9.7`), `eslint-plugin-import` 2.32.0 (até `^9`) e `eslint-plugin-jsx-a11y` 6.10.2 (até `^9`). Fixada a maior versão compatível, 9.39.5. O registro marca essa versão como "no longer supported"; mantida por decisão do usuário (risco na seção 9).
+
+**Scripts de build de dependências (IM07-17).** Nenhuma dependência pediu para rodar script de instalação (`node_modules/.modules.yaml` sem builds ignorados; `sharp` 0.35.6, `@tailwindcss/oxide` e `unrs-resolver` sem script de instalação no registro). Nada foi liberado.
+
+**Fontsource (IM07-16).** `@fontsource/source-serif-4`, `@fontsource/source-sans-3` e as variantes `-variable`, versão 5.3.2, todas com licença OFL-1.1 (registro npm, 2026-12-10), compatível com o G2. Instalação no 07.1.
+
+**View Transitions.** O guia do Next.js (`nextjs.org/docs/app/guides/view-transitions`, atualizado em 2026-11-16) diz que funcionam no App Router sem configuração, com React 19.3, sem marcar o recurso como experimental. A condição de MO05-01 é decidida no 07.6.
+
+**`postcss.config.mjs` e a seção 6.5 de `architecture-base.md`.** "Sem arquivo JavaScript de configuração" refere-se ao antigo `tailwind.config.js`. O `postcss.config.mjs` é exigido pela integração do Tailwind CSS v4 com o Next.js e só registra o plugin `@tailwindcss/postcss`, sem configurar tokens nem tema; o tema continua CSS-first (ADR-012).
 
 View Transitions: o guia do Next.js (`nextjs.org/docs/app/guides/view-transitions`, atualizado em 2026-11-16) diz que funcionam no App Router sem configuração, com React 19.3, sem marcar o recurso como experimental. A condição de MO05-01 é decidida no 07.6.
 
-## 7. Pendências
+## 7. Registro do Incremento 07.0 — fundação (concluído em 2026-12-10)
+
+**Commit:** `090f3ca` — `chore(07.0): fundação do projeto Next.js`, aprovado pelo usuário. Inclui também, pela primeira vez sob versionamento, a documentação e a governança existentes (raiz, `claude/`, `docs/`).
+
+**Criado:** repositório Git local (`git init -b main`, sem remoto e sem mudança de configuração global); `.gitignore` (IM07-11, mais `.claude/settings.local.json`, aprovado pelo usuário); `.node-version`; `package.json` (`packageManager`, `engines`, scripts canônicos, `prepare: husky`, lint-staged); `pnpm-lock.yaml`; `tsconfig.json` (flags do ADR-003, `skipLibCheck`, `moduleResolution: bundler`, `@/*`); `next.config.ts`; `postcss.config.mjs`; `eslint.config.mjs`; `.prettierrc.json`; `.prettierignore` (exclui `docs/`, `claude/`, `CLAUDE.md`, `README.md` e o lockfile); `.husky/pre-commit` (lint-staged e typecheck); `src/app/` mínimo (`layout.tsx` com `lang="pt-BR"`, `page.tsx` com `<main>` vazio, `globals.css` só com `@import "tailwindcss"`); 27 `.gitkeep` da árvore `src/`. Nenhum token, componente ou seção.
+
+**Ajustes feitos durante o incremento:**
+
+- O `next build` acrescentou `.next/dev/types/**/*.ts` ao `include` do `tsconfig.json` e reformatou o arquivo; o arquivo foi formatado pelo Prettier e o build não o reescreve mais (mesmo hash em três execuções).
+- Scripts `dev`, `build` e `start` com `NEXT_TELEMETRY_DISABLED=1` (aprovado pelo usuário; ver incidente abaixo).
+- Regra de fronteira: grafo da seção 5.4 no nível das camadas, com `default: "disallow"`, e **regra "nenhuma feature importa outra feature" já fechada** (valor capturado de `src/features/*`). A completar nos incrementos seguintes: entradas públicas de `motion/` (providers) e `three/` (entrada lazy), camadas internas de `components/` e imports de GSAP e Three.js.
+
+**Verificação (resultado real):**
+
+| Verificação | Resultado |
+|---|---|
+| `pnpm lint` (`--max-warnings=0`), `pnpm typecheck`, `pnpm format:check`, `pnpm build` | exit 0 nos quatro, em três execuções seguidas e de novo após os ajustes finais |
+| Regra `boundaries/dependencies` | Ativa em `src/` (`--print-config`). Violação proposital temporária (`features/projects` importando `features/hero`) falhou no `pnpm lint` com "There is no policy allowing dependencies from elements of type "feature" and captured values: feature="projects" to … feature="hero""; o import interno da própria feature passou. Arquivos de teste apagados; nenhum resto no `git status` |
+| Hook, caso positivo (sem commit) | `.husky/pre-commit` com os arquivos preparados: lint-staged e `tsc` passaram, exit 0 |
+| Hook, caso negativo (sem commit) | `.husky/_/pre-commit` com arquivo temporário com variável não usada: "ESLint found too many warnings (maximum: 0)", "husky - pre-commit script failed (code 1)". Arquivo retirado do índice e do disco |
+| Hook no commit real | O commit `090f3ca` terminou com exit 0 passando pelo hook (`core.hooksPath` = `.husky/_`). A saída do hook nesse commit não foi capturada, porque a exibição foi cortada nas últimas linhas |
+| Arquivos existentes | Hashes SHA-256 dos 57 arquivos existentes (raiz, `claude/`, `docs/`) idênticos antes e depois da criação do projeto |
+
+**Incidente: telemetria do Next.js.** O primeiro `pnpm build` rodou com a telemetria do Next.js ligada (a saída exibiu o aviso de telemetria, que envia dados anônimos de uso a um serviço externo). Não é possível confirmar se houve envio. Os builds seguintes rodaram com `NEXT_TELEMETRY_DISABLED=1`, e os scripts `dev`, `build` e `start` passaram a desligá-la (aprovado pelo usuário). Nenhuma configuração global foi gravada (`next telemetry disable` não foi usado).
+
+## 8. Pendências
 
 | Pendência | Destino |
 |---|---|
-| Correção exata do TypeScript 6.0.x; compatibilidade ESLint 10 × `eslint-config-next` e `eslint-plugin-boundaries`; scripts de build no pnpm 12; licença do Fontsource | Fase 3 |
+| Completar a regra de fronteira: entradas públicas de `motion/` e `three/`, camadas internas de `components/`, imports de GSAP e Three.js | 07.1 em diante, antes do primeiro código de cada camada (IM07-10) |
+| Revisão da compatibilidade do `eslint-config-next` com o ESLint 10 | Começo de cada incremento; migração só com aprovação do usuário |
 | Provedor real de e-mail | Usuário, antes da Etapa 10 (IM07-09) |
 | Plataforma de CI | Etapa 10 (IM07-18) |
 | URL base real (domínio) e `content:check` | Antes do deploy, Etapa 10 (IM07-03, IM07-05; R-3) |
@@ -156,10 +196,13 @@ View Transitions: o guia do Next.js (`nextjs.org/docs/app/guides/view-transition
 | C-11 (número de etapas do método) | Escritório; condição 2 do G6 |
 | Estabilidade das View Transitions no framework | 07.6 (condição de MO05-01) |
 
-## 8. Riscos
+## 9. Riscos
 
 | Risco | Mitigação |
 |---|---|
+| **ESLint 9.39.5 fora de suporte** ("no longer supported" no registro). Usado só em desenvolvimento, não entra no build nem no site. Mantido porque o `eslint-config-next` 16.5.1 ainda depende de plugins que não aceitam o ESLint 10 | Revisão no começo de cada incremento; migração para o 10 só quando o `eslint-config-next` for compatível, e com aprovação do usuário |
+| **Hook depende do `node` do nvm no PATH.** Commits feitos por aplicativos gráficos (por exemplo, clientes Git ou editores) podem não encontrar o Node e falhar no hook | Se acontecer: `~/.config/husky/init.sh` carregando o nvm. Arquivo não criado no 07.0 |
+| Telemetria do Next.js ligada por padrão | Scripts com `NEXT_TELEMETRY_DISABLED=1`; comandos fora dos scripts (por exemplo, `pnpm exec next …`) precisam da mesma variável |
 | TypeScript 7 é o `latest`, mas o ecossistema (typescript-eslint, type-check do Next) ainda exige a linha 6 ou anterior | IM07-14; reavaliar em etapa futura, com ADR se o major mudar a política |
 | Plugins de lint ainda sem suporte ao ESLint 10 | IM07-10, IM07-19: alternativa sem dependência ou versão compatível |
 | Bloqueio de scripts de build no pnpm 12 quebrar dependências nativas (por exemplo, compiladores do Tailwind ou do Next) | IM07-17: liberar só o necessário, com aprovação |
@@ -171,9 +214,10 @@ View Transitions: o guia do Next.js (`nextjs.org/docs/app/guides/view-transition
 | Implementação do 3D antes do C-11 | IM07-04: cena parametrizada, testada com 3 e 5 etapas |
 | Revisão pelo mesmo assistente que implementa | Gate decidido pelo usuário, que pode pedir revisão independente |
 
-## 9. Histórico
+## 10. Histórico
 
 | Versão | Data | Alterações |
 |---|---|---|
 | 0.1 | 2026-12-10 | Criação: escopo, interpretação do gate (IM07-01), plano de incrementos proposto, requisitos por incremento com origem, decisões IM07-01 a IM07-19 aprovadas pelo usuário, versões conferidas, pendências e riscos. Sem código nem Git |
 | 0.1 (ajuste) | 2026-12-10 | Plano de incrementos aprovado pelo usuário (IM07-20); marcação de proposta retirada; Node 26.15.0 informado pelo usuário |
+| 0.2 | 2026-12-10 | Incremento 07.0 concluído (commit `090f3ca`): versões fixadas com fontes e datas (seção 6), ESLint 9.39.5 e `@types/node` 26.6.11 com justificativa, nota do `postcss.config.mjs`, registro e verificação do 07.0 (seção 7), incidente da telemetria, regra entre features fechada, riscos do ESLint 9, do nvm no hook e da telemetria. Seções 7 a 9 renumeradas para 8 a 10 |

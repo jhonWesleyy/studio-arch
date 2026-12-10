@@ -15,7 +15,7 @@ Este é o único documento que declara o estado vigente das etapas e dos gates. 
 **Etapa 05 — Motion Architecture:** Concluída  
 **Gate da Etapa 06 ("Performance validada"):** Aceito com condições em 2026-12-10 pelo usuário, proprietário do projeto (registro G6)  
 **Etapa 06 — 3D Architecture:** Concluída  
-**Etapa 07 — Frontend Implementation:** Em andamento desde 2026-12-10. Plano em `docs/deliverables/stage-07-implementation/implementation-plan.md` (versão 0.1); decisões IM07-01 a IM07-19 aprovadas (não são o aceite do gate). Incremento 07.0 (fundação) a iniciar, depois da aprovação explícita da ordem dos incrementos e da atualização do Node para 26.15.0 pelo usuário.  
+**Etapa 07 — Frontend Implementation:** Em andamento desde 2026-12-10. Plano em `docs/deliverables/stage-07-implementation/implementation-plan.md` (versão 0.2); decisões IM07-01 a IM07-20 aprovadas (não são o aceite do gate). **Incremento 07.0 (fundação) concluído em 2026-12-10**, commit `090f3ca` aprovado pelo usuário. Próximo: Incremento 07.1 (tokens em CSS e ponte tipada), em sessão nova.  
 **Gate da Etapa 07 ("Build estável"):** Não avaliado. Interpretação aprovada em IM07-01.
 
 ## Evidência
@@ -73,7 +73,7 @@ Este é o único documento que declara o estado vigente das etapas e dos gates. 
 
 ## Limites
 
-Não há aplicação implementada nem repositório Git; ambos começam no Incremento 07.0. A estrutura `src/` documentada é alvo, não diretório existente. Não existem `package.json`, lockfile nem arquivos executáveis de configuração. Os tokens da Etapa 02 foram aprovados como especificação; sua materialização em CSS permanece para a Etapa 07.
+Desde o Incremento 07.0 existem o repositório Git local (branch `main`, sem remoto), o `package.json` com lockfile, as configurações executáveis, os hooks e a árvore `src/` com `app/` mínimo. Ainda não há tokens em CSS, componentes nem seções. A estrutura `src/` documentada é alvo, não diretório existente. Não existem `package.json`, lockfile nem arquivos executáveis de configuração. Os tokens da Etapa 02 foram aprovados como especificação; sua materialização em CSS permanece para a Etapa 07.
 
 ## Memória do projeto
 
