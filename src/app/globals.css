@@ -1,1 +1,22 @@
+/*
+ * Único CSS de entrada (D10; ADR-012). O tema padrão do Tailwind é zerado em primitive.css
+ * (IM07-25); o @theme recebe só tokens semânticos, mais a exceção dos breakpoints (IM07-24).
+ */
 @import "tailwindcss";
+@import "../styles/tokens/primitive.css";
+@import "../styles/tokens/semantic.css";
+
+/* Estilos base: só html e body, só com tokens semânticos. */
+@layer base {
+  html {
+    background-color: var(--color-surface-canvas);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+  }
+
+  body {
+    font-size: var(--text-body-md);
+    line-height: var(--text-body-md--line-height);
+    font-weight: var(--text-body-md--font-weight);
+  }
+}

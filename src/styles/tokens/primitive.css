@@ -1,0 +1,135 @@
+/*
+ * Tokens primitivos — único lugar com valores literais (ADR-015; design-tokens.md 1.2).
+ * Nomes: prefixo --primitive- + caminho do token da Etapa 02 (IM07-21, IM07-22).
+ * Não são expostos ao Tailwind: ficam fora do @theme e não geram utilitários.
+ * Uso fora de src/styles/tokens/ é rejeitado pelo lint (IM07-27).
+ */
+
+/*
+ * Exceção IM07-24: as media queries não aceitam var(), então os breakpoints entram no @theme
+ * com o valor literal. É o único @theme com literais. Também zera o tema padrão do Tailwind
+ * (IM07-25): este é o primeiro @theme processado depois do tema padrão.
+ */
+@theme static {
+  --*: initial;
+
+  /* design-tokens.md §10 */
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
+}
+
+:root {
+  /* Cor — §5.1 */
+  --primitive-color-neutral-0: #ffffff;
+  --primitive-color-neutral-50: #f7f6f2;
+  --primitive-color-neutral-100: #eeece6;
+  --primitive-color-neutral-200: #d9d6ce;
+  --primitive-color-neutral-400: #a6a39a;
+  --primitive-color-neutral-600: #6b6962;
+  --primitive-color-neutral-800: #33332f;
+  --primitive-color-neutral-900: #22221f;
+  --primitive-color-earth-700: #70503d;
+  --primitive-color-mineral-700: #46564a;
+  --primitive-color-feedback-success: #365b45;
+  --primitive-color-feedback-warning: #79521f;
+  --primitive-color-feedback-danger: #8c3d34;
+
+  /* Família tipográfica — §6.1. As fontes web (--primitive-font-source-*) são definidas por
+   * next/font em fonts.ts; aqui ficam as alternativas de sistema da pilha aprovada. */
+  --primitive-font-fallback-serif: Georgia, serif;
+  --primitive-font-fallback-sans: Arial, Helvetica, sans-serif;
+  --primitive-font-family-mono: ui-monospace, monospace;
+
+  /* Peso — §6.2 */
+  --primitive-font-weight-400: 400;
+  --primitive-font-weight-500: 500;
+  --primitive-font-weight-600: 600;
+
+  /* Tamanho e entrelinha — §6.2 */
+  --primitive-type-display-xl-size: clamp(3.5rem, 8vw, 7rem);
+  --primitive-type-display-xl-line-height: 0.98;
+  --primitive-type-display-lg-size: clamp(3rem, 6vw, 5.5rem);
+  --primitive-type-display-lg-line-height: 1.02;
+  --primitive-type-heading-xl-size: clamp(2.25rem, 4vw, 4rem);
+  --primitive-type-heading-xl-line-height: 1.08;
+  --primitive-type-heading-lg-size: clamp(1.75rem, 3vw, 2.75rem);
+  --primitive-type-heading-lg-line-height: 1.12;
+  --primitive-type-heading-md-size: 1.5rem;
+  --primitive-type-heading-md-line-height: 1.2;
+  --primitive-type-body-lg-size: 1.25rem;
+  --primitive-type-body-lg-line-height: 1.55;
+  --primitive-type-body-md-size: 1rem;
+  --primitive-type-body-md-line-height: 1.6;
+  --primitive-type-body-sm-size: 0.875rem;
+  --primitive-type-body-sm-line-height: 1.5;
+  --primitive-type-label-md-size: 0.8125rem;
+  --primitive-type-label-md-line-height: 1.3;
+
+  /* Espaçamento — §7.1 */
+  --primitive-space-0: 0;
+  --primitive-space-1: 0.25rem;
+  --primitive-space-2: 0.5rem;
+  --primitive-space-3: 0.75rem;
+  --primitive-space-4: 1rem;
+  --primitive-space-5: 1.25rem;
+  --primitive-space-6: 1.5rem;
+  --primitive-space-8: 2rem;
+  --primitive-space-10: 2.5rem;
+  --primitive-space-12: 3rem;
+  --primitive-space-16: 4rem;
+  --primitive-space-20: 5rem;
+  --primitive-space-24: 6rem;
+  --primitive-space-32: 8rem;
+
+  /* Layout — §7.2 */
+  --primitive-layout-page-gutter: clamp(1.25rem, 5vw, 5rem);
+  --primitive-layout-content-max: 90rem;
+  --primitive-layout-reading-max: 42rem;
+  --primitive-layout-section-space: clamp(5rem, 12vw, 12rem);
+  --primitive-layout-grid-columns-mobile: 4;
+  --primitive-layout-grid-columns-tablet: 8;
+  --primitive-layout-grid-columns-desktop: 12;
+  --primitive-layout-grid-gap: clamp(1rem, 2vw, 2rem);
+
+  /* Radius — §8.1 */
+  --primitive-radius-none: 0;
+  --primitive-radius-xs: 0.125rem;
+  --primitive-radius-sm: 0.25rem;
+  --primitive-radius-md: 0.5rem;
+  --primitive-radius-full: 9999px;
+
+  /* Shadow — §8.2 */
+  --primitive-shadow-none: none;
+  --primitive-shadow-subtle: 0 1px 2px rgb(34 34 31 / 8%);
+  --primitive-shadow-overlay: 0 12px 32px rgb(34 34 31 / 16%);
+
+  /* Larguras de traço — §8.3 (TC-02). Um primitivo por valor: border.width.default usa 1px;
+   * focus.ring.width e focus.ring.offset usam 2px. */
+  --primitive-stroke-1: 1px;
+  --primitive-stroke-2: 2px;
+
+  /* Z-index — §9 */
+  --primitive-z-base: 0;
+  --primitive-z-content: 1;
+  --primitive-z-sticky: 10;
+  --primitive-z-header: 20;
+  --primitive-z-menu: 30;
+  --primitive-z-scrim: 40;
+  --primitive-z-dialog: 50;
+  --primitive-z-toast: 60;
+  --primitive-z-system: 100;
+
+  /* Motion — §11.1; 0ms vem da §11.2 (reduced motion) */
+  --primitive-duration-0: 0ms;
+  --primitive-duration-instant: 100ms;
+  --primitive-duration-fast: 180ms;
+  --primitive-duration-normal: 320ms;
+  --primitive-duration-slow: 600ms;
+  --primitive-duration-narrative: 900ms;
+  --primitive-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --primitive-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --primitive-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}

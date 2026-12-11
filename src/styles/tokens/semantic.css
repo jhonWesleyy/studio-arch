@@ -1,0 +1,154 @@
+/*
+ * Tokens semânticos (ADR-015; design-tokens.md 1.2). Só referenciam primitivos: nenhum literal.
+ * Nome da custom property: o namespace do Tailwind substitui a categoria do token (IM07-21).
+ * @theme static: utilitários apontam para a variável semântica, nunca para o primitivo, e todas
+ * as variáveis saem no :root, inclusive as não usadas em classes, lidas pela ponte (IM07-25).
+ */
+@theme static {
+  /* Cor — §5.2 (com TC-01) */
+  --color-surface-canvas: var(--primitive-color-neutral-50);
+  --color-surface-raised: var(--primitive-color-neutral-0);
+  --color-surface-subtle: var(--primitive-color-neutral-100);
+  --color-surface-inverse: var(--primitive-color-neutral-900);
+  --color-text-primary: var(--primitive-color-neutral-900);
+  --color-text-secondary: var(--primitive-color-neutral-600);
+  --color-text-inverse: var(--primitive-color-neutral-50);
+  --color-border-subtle: var(--primitive-color-neutral-200);
+  --color-border-strong: var(--primitive-color-neutral-600);
+  --color-action-primary: var(--primitive-color-earth-700);
+  --color-action-secondary: var(--primitive-color-mineral-700);
+  --color-focus-ring: var(--primitive-color-earth-700);
+  --color-focus-ring-inverse: var(--primitive-color-neutral-50);
+  --color-status-success: var(--primitive-color-feedback-success);
+  --color-status-warning: var(--primitive-color-feedback-warning);
+  --color-status-danger: var(--primitive-color-feedback-danger);
+
+  /* Família — §6.1. Serif: fonte web, fonte substituta ajustada (Times New Roman, TC-04, gerada
+   * por next/font em fonts.ts), Georgia, serif. Sans: fonte web, Arial ajustada, pilha aprovada. */
+  --font-display: var(--primitive-font-source-serif-4), var(--primitive-font-fallback-serif);
+  --font-sans: var(--primitive-font-source-sans-3), var(--primitive-font-fallback-sans);
+  --font-mono: var(--primitive-font-family-mono);
+
+  /* Escala de texto — §6.2 */
+  --text-display-xl: var(--primitive-type-display-xl-size);
+  --text-display-xl--line-height: var(--primitive-type-display-xl-line-height);
+  --text-display-xl--font-weight: var(--primitive-font-weight-400);
+  --text-display-lg: var(--primitive-type-display-lg-size);
+  --text-display-lg--line-height: var(--primitive-type-display-lg-line-height);
+  --text-display-lg--font-weight: var(--primitive-font-weight-400);
+  --text-heading-xl: var(--primitive-type-heading-xl-size);
+  --text-heading-xl--line-height: var(--primitive-type-heading-xl-line-height);
+  --text-heading-xl--font-weight: var(--primitive-font-weight-400);
+  --text-heading-lg: var(--primitive-type-heading-lg-size);
+  --text-heading-lg--line-height: var(--primitive-type-heading-lg-line-height);
+  --text-heading-lg--font-weight: var(--primitive-font-weight-400);
+  --text-heading-md: var(--primitive-type-heading-md-size);
+  --text-heading-md--line-height: var(--primitive-type-heading-md-line-height);
+  --text-heading-md--font-weight: var(--primitive-font-weight-500);
+  --text-body-lg: var(--primitive-type-body-lg-size);
+  --text-body-lg--line-height: var(--primitive-type-body-lg-line-height);
+  --text-body-lg--font-weight: var(--primitive-font-weight-400);
+  --text-body-md: var(--primitive-type-body-md-size);
+  --text-body-md--line-height: var(--primitive-type-body-md-line-height);
+  --text-body-md--font-weight: var(--primitive-font-weight-400);
+  --text-body-sm: var(--primitive-type-body-sm-size);
+  --text-body-sm--line-height: var(--primitive-type-body-sm-line-height);
+  --text-body-sm--font-weight: var(--primitive-font-weight-400);
+  --text-label-md: var(--primitive-type-label-md-size);
+  --text-label-md--line-height: var(--primitive-type-label-md-line-height);
+  --text-label-md--font-weight: var(--primitive-font-weight-600);
+
+  /* Espaçamento — §7.1. Alias semântico 1:1 da escala space.*, sem valor novo (IM07-23). */
+  --spacing-0: var(--primitive-space-0);
+  --spacing-1: var(--primitive-space-1);
+  --spacing-2: var(--primitive-space-2);
+  --spacing-3: var(--primitive-space-3);
+  --spacing-4: var(--primitive-space-4);
+  --spacing-5: var(--primitive-space-5);
+  --spacing-6: var(--primitive-space-6);
+  --spacing-8: var(--primitive-space-8);
+  --spacing-10: var(--primitive-space-10);
+  --spacing-12: var(--primitive-space-12);
+  --spacing-16: var(--primitive-space-16);
+  --spacing-20: var(--primitive-space-20);
+  --spacing-24: var(--primitive-space-24);
+  --spacing-32: var(--primitive-space-32);
+
+  /* Layout — §7.2 */
+  --spacing-page-gutter: var(--primitive-layout-page-gutter);
+  --spacing-section-space: var(--primitive-layout-section-space);
+  --spacing-grid-gap: var(--primitive-layout-grid-gap);
+  --container-content-max: var(--primitive-layout-content-max);
+  --container-reading-max: var(--primitive-layout-reading-max);
+
+  /* Radius — §8.1 */
+  --radius-none: var(--primitive-radius-none);
+  --radius-xs: var(--primitive-radius-xs);
+  --radius-sm: var(--primitive-radius-sm);
+  --radius-md: var(--primitive-radius-md);
+  --radius-full: var(--primitive-radius-full);
+
+  /* Shadow — §8.2 */
+  --shadow-none: var(--primitive-shadow-none);
+  --shadow-subtle: var(--primitive-shadow-subtle);
+  --shadow-overlay: var(--primitive-shadow-overlay);
+
+  /* Borda — §8.3 (TC-02) */
+  --border-width-default: var(--primitive-stroke-1);
+
+  /* Z-index — §9 */
+  --z-index-base: var(--primitive-z-base);
+  --z-index-content: var(--primitive-z-content);
+  --z-index-sticky: var(--primitive-z-sticky);
+  --z-index-header: var(--primitive-z-header);
+  --z-index-menu: var(--primitive-z-menu);
+  --z-index-scrim: var(--primitive-z-scrim);
+  --z-index-dialog: var(--primitive-z-dialog);
+  --z-index-toast: var(--primitive-z-toast);
+  --z-index-system: var(--primitive-z-system);
+
+  /* Motion — §11.1 */
+  --transition-duration-instant: var(--primitive-duration-instant);
+  --transition-duration-fast: var(--primitive-duration-fast);
+  --transition-duration-normal: var(--primitive-duration-normal);
+  --transition-duration-slow: var(--primitive-duration-slow);
+  --transition-duration-narrative: var(--primitive-duration-narrative);
+  --ease-standard: var(--primitive-ease-standard);
+  --ease-enter: var(--primitive-ease-enter);
+  --ease-exit: var(--primitive-ease-exit);
+}
+
+/*
+ * Semânticos fora do @theme (IM07-24): sem namespace do Tailwind adequado. Consumidos pela ponte
+ * (motion) ou por @utility a definir no 07.2 (anel de foco, colunas da grade).
+ */
+:root {
+  /* §8.3 (TC-02) */
+  --focus-ring-width: var(--primitive-stroke-2);
+  --focus-ring-offset: var(--primitive-stroke-2);
+
+  /* §7.2 */
+  --layout-grid-columns-mobile: var(--primitive-layout-grid-columns-mobile);
+  --layout-grid-columns-tablet: var(--primitive-layout-grid-columns-tablet);
+  --layout-grid-columns-desktop: var(--primitive-layout-grid-columns-desktop);
+
+  /* §11.1: motion.distance.subtle = 0.5rem = space.2 */
+  --motion-distance-subtle: var(--primitive-space-2);
+}
+
+/*
+ * Reduced motion — §11.2 (IM07-29). Durações vão a 0ms e o deslocamento a 0. A mesma variável é
+ * lida pelo CSS e pela ponte (lib/design-tokens/), então as duas camadas seguem a mesma
+ * preferência, inclusive se ela mudar durante a visita (O-2). Fora de camada: prevalece sobre os
+ * valores do @theme, emitidos em @layer theme.
+ */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-duration-instant: var(--primitive-duration-0);
+    --transition-duration-fast: var(--primitive-duration-0);
+    --transition-duration-normal: var(--primitive-duration-0);
+    --transition-duration-slow: var(--primitive-duration-0);
+    --transition-duration-narrative: var(--primitive-duration-0);
+    --motion-distance-subtle: var(--primitive-space-0);
+  }
+}
