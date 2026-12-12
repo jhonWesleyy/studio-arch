@@ -1,7 +1,7 @@
 # Etapa 03 — Design System
 
-**Status:** aprovado pelo usuário; gate de coerência visual aceito em 2026-11-14 (registro G3); acréscimo de 2026-11-30 (G4) na seção 17  
-**Versão:** 1.1  
+**Status:** aprovado pelo usuário; gate de coerência visual aceito em 2026-11-14 (registro G3); acréscimos de 2026-11-30 (G4) e de 2026-12-12 (Etapa 07, IM07-36) na seção 17  
+**Versão:** 1.2  
 **Etapa:** 03 — Design System  
 **Gate:** coerência visual aprovada pelo usuário  
 **Aprovador do gate:** usuário, proprietário do projeto
@@ -361,6 +361,7 @@ Decisão do usuário em 2026-11-14: **ACEITO** (seção 16).
 | 0.3 | 2026-11-14 | Registradas as decisões do usuário: DS03-01 a DS03-04 aprovados, TC-01 e TC-02 aprovados e incorporados aos tokens (versão 1.1), TC-03 adiado. Regras de foco, borda, alvo de toque e grade passam a citar os tokens aprovados. Critérios de aceite conferidos; dossiê do gate na seção 13. |
 | 1.0 | 2026-11-14 | Gate de coerência visual aceito pelo usuário (G3). Conteúdo da versão 0.3 aprovado sem ajustes; registro na seção 16. |
 | 1.1 | 2026-11-30 | Acréscimo ao baseline G3 pelo aceite G4: classificação dos itens condicionais atualizada nas seções 4.1 e 4.2 (`SkipLink` e `Radio` confirmados; `IconButton` e `Checkbox` retirados); nota sobre TC-03 não criado na seção 8; nova seção 17. Nada aprovado em G3 foi alterado além da classificação dos itens condicionais. |
+| 1.2 | 2026-12-12 | Acréscimo ao baseline G3 aprovado pelo usuário na Etapa 07 (IM07-36, Incremento 07.2): raio do anel de foco, registrado na seção 17. A seção 6 não foi reescrita. |
 
 ## 16. Registro do aceite do gate
 
@@ -377,7 +378,7 @@ Decisão do usuário em 2026-11-14: **ACEITO** (seção 16).
 
 ## 17. Acréscimos ao baseline G3
 
-Acréscimo registrado no aceite do gate da Etapa 04 (G4, 2026-11-30), a partir da decisão UX04-13 (`docs/deliverables/stage-04-ux-architecture/ux-architecture.md`, seção 12). Resolve os itens que o registro G3 (seção 16) enviou à Etapa 04. Não altera variantes, estados, tokens nem regras aprovadas em G3.
+Acréscimo registrado no aceite do gate da Etapa 04 (G4, 2026-11-30), a partir da decisão UX04-13 (`docs/deliverables/stage-04-ux-architecture/ux-architecture.md`, seção 12). Resolve os itens que o registro G3 (seção 16) enviou à Etapa 04. Não altera variantes, estados, tokens nem regras aprovadas em G3. A linha "Raio do anel de foco" (2026-12-12) foi acrescentada depois, na Etapa 07 (IM07-36, `claude/governance/APPROVED_DECISIONS.md`), e é a única que ajusta uma regra aprovada em G3 (seção 6), sem reescrevê-la.
 
 | Item | Data | Resultado | Motivo (Etapa 04) |
 |---|---|---|---|
@@ -386,5 +387,6 @@ Acréscimo registrado no aceite do gate da Etapa 04 (G4, 2026-11-30), a partir d
 | `IconButton` | 2026-11-30 | Retirado; sai do inventário | Menu com rótulo de texto (UX04-06); sem lightbox (UX04-04) |
 | `Checkbox` | 2026-11-30 | Retirado; sai do inventário | Aviso de privacidade sem checkbox; nenhum campo de escolha independente |
 | TC-03 (scrim) | 2026-11-30 | Não criado | Nenhum texto sobre fotografia (UX04-12); menu em superfície opaca. Volta a ser avaliado só com nova proposta TC nas Etapas 05 ou 06 |
+| Raio do anel de foco | 2026-12-12 | O contorno de foco segue o raio do próprio controle (`radius.sm` no `Button`) no lugar do `radius.xs` da seção 6, que não é reescrita. Aprovado pelo usuário na Etapa 07 (IM07-36) | Motivo (Etapa 07, não Etapa 04): o foco é desenhado com `outline`, que segue o raio do elemento e continua visível em modo de alto contraste, ao contrário de `box-shadow`; o `outline` não tem raio próprio |
 
 As regras já escritas para `IconButton` e `Checkbox` nas demais seções (por exemplo, alvo de toque em DS03-02) ficam sem aplicação enquanto esses itens estiverem fora do inventário. Um item retirado volta somente com uso demonstrado e proposta registrada (seção 4.1). Registro: `claude/governance/APPROVED_DECISIONS.md` (UX04-13 e G4).

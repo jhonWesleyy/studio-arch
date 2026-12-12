@@ -2,7 +2,7 @@
 
 Este é o único documento que declara o estado vigente das etapas e dos gates. Os demais apontam para cá. Em status de aprovação, prevalece `claude/governance/APPROVED_DECISIONS.md`.
 
-**Atualizado em:** 2026-12-11  
+**Atualizado em:** 2026-12-12  
 **Etapa 01 — Arquitetura Base:** Concluída  
 **Gate da Etapa 01:** Aceito em 2026-11-13 pelo usuário, proprietário do projeto (registro G1)  
 **Gate da Etapa 02:** Aceito em 2026-11-13 pelo usuário, proprietário do projeto (registro G2)  
@@ -15,14 +15,14 @@ Este é o único documento que declara o estado vigente das etapas e dos gates. 
 **Etapa 05 — Motion Architecture:** Concluída  
 **Gate da Etapa 06 ("Performance validada"):** Aceito com condições em 2026-12-10 pelo usuário, proprietário do projeto (registro G6)  
 **Etapa 06 — 3D Architecture:** Concluída  
-**Etapa 07 — Frontend Implementation:** Em andamento desde 2026-12-10. Plano em `docs/deliverables/stage-07-implementation/implementation-plan.md` (versão 0.3); decisões IM07-01 a IM07-32 e TC-04 aprovadas (não são o aceite do gate). **Incremento 07.0 (fundação) concluído em 2026-12-10**, commit `090f3ca`. **Incremento 07.1 (tokens em CSS e ponte tipada) concluído em 2026-12-11**, commit `40450aa`, aprovados pelo usuário. Próximo: Incremento 07.2 (componentes do Design System), em sessão nova.  
+**Etapa 07 — Frontend Implementation:** Em andamento desde 2026-12-10. Plano em `docs/deliverables/stage-07-implementation/implementation-plan.md` (versão 0.4); decisões IM07-01 a IM07-45, TC-04 e TC-05 aprovadas (não são o aceite do gate). **Incremento 07.0 (fundação) concluído em 2026-12-10**, commit `090f3ca`. **Incremento 07.1 (tokens em CSS e ponte tipada) concluído em 2026-12-11**, commit `40450aa`. **Incremento 07.2 (componentes do Design System) concluído em 2026-12-12**, commit `f04ade9`, aprovados pelo usuário. Próximo: Incremento 07.3 (layout, rotas, navegação no cliente e SEO), em sessão nova.  
 **Gate da Etapa 07 ("Build estável"):** Não avaliado. Interpretação aprovada em IM07-01.
 
 ## Evidência
 
 - Entregável `docs/deliverables/stage-01-architecture/architecture-base.md` na versão 1.0: política de versões, fronteiras de motion e 3D, detalhes da árvore, estrutura do Design System, convenções de código (incluindo erros e testes), grafo de dependências com `app/` como raiz de composição, contrato de configuração e decisões adiadas. Aceite na seção 10.
-- Entregável da Etapa 02 em `docs/deliverables/stage-02-design-tokens/design-tokens.md`, versão 1.2: sistema de tokens aprovado pelo usuário no gate G2, com os acréscimos TC-01 e TC-02 aprovados em 2026-11-14 e TC-04 aprovado em 2026-12-11 (seção 16); CSS e código de aplicação continuam adiados para a Etapa 07.
-- Entregável da Etapa 03 em `docs/deliverables/stage-03-design-system/design-system.md`, versão 1.1: Design System aprovado pelo usuário no gate G3 (2026-11-14), com decisões DS03-01 a DS03-04, TC-01 e TC-02. Aceite na seção 16. Acréscimo de 2026-11-30 (G4, seção 17): `SkipLink` e `Radio` confirmados; `IconButton` e `Checkbox` retirados; TC-03 não criado. Componentes React e CSS continuam adiados para a Etapa 07.
+- Entregável da Etapa 02 em `docs/deliverables/stage-02-design-tokens/design-tokens.md`, versão 1.3: sistema de tokens aprovado pelo usuário no gate G2, com os acréscimos TC-01 e TC-02 aprovados em 2026-11-14, TC-04 aprovado em 2026-12-11 e TC-05 aprovado em 2026-12-12 (seção 16); materializado em CSS na Etapa 07 (Incremento 07.1).
+- Entregável da Etapa 03 em `docs/deliverables/stage-03-design-system/design-system.md`, versão 1.2: Design System aprovado pelo usuário no gate G3 (2026-11-14), com decisões DS03-01 a DS03-04, TC-01 e TC-02. Aceite na seção 16. Acréscimo de 2026-11-30 (G4, seção 17): `SkipLink` e `Radio` confirmados; `IconButton` e `Checkbox` retirados; TC-03 não criado. Acréscimo de 2026-12-12 (IM07-36, seção 17): o anel de foco segue o raio do controle. Componentes React e CSS continuam adiados para a Etapa 07.
 - Entregável da Etapa 04 em `docs/deliverables/stage-04-ux-architecture/ux-architecture.md`, versão 1.0: arquitetura de UX aprovada pelo usuário no gate G4 (2026-11-30), com decisões UX04-01 a UX04-15 e revisão de coerência (seção 15.1). Aceite na seção 18.
 - Entregável da Etapa 05 em `docs/deliverables/stage-05-motion-architecture/motion-architecture.md`, versão 1.0: especificação de motion aprovada pelo usuário no gate G5 (2026-12-04), com decisões MO05-B e MO05-01 a MO05-07, revisão de custo de carregamento (seção 14.1) e revisão de coerência (seção 14.2). Aceite na seção 17. Nenhum token novo nem ADR novo; código e CSS continuam adiados para a Etapa 07.
 - Entregável da Etapa 06 em `docs/deliverables/stage-06-3d-architecture/3d-architecture.md`, versão 1.0: arquitetura 3D aprovada pelo usuário no gate G6 (2026-12-10), aceito com quatro condições. Inclui IN-01 a IN-04, 3D06-B (G-02 descartado; G-08 adotado com rolagem; volume abstrato; canvas local), 3D06-01 a 3D06-09, 3D06-08.1 e complemento, UXA-01 e UXA-01.1. Revisões nas seções 16.1 a 16.6 (agentes 06 e 07, revisão de acessibilidade independente e conferência das correções). Aceite na seção 19. Nenhum token novo nem ADR novo. `ux-architecture.md` passou à versão 1.1 só com uma nota de remissão na seção 7.5.
@@ -75,7 +75,8 @@ Este é o único documento que declara o estado vigente das etapas e dos gates. 
 
 - **Desde o Incremento 07.0:** repositório Git local (branch `main`, sem remoto), `package.json` com `pnpm-lock.yaml`, configurações executáveis (TypeScript, ESLint, Prettier, Next.js, PostCSS), hooks (Husky e lint-staged) e a árvore `src/` documentada, com `app/` mínimo e as demais pastas ainda vazias.
 - **Desde o Incremento 07.1:** tokens da Etapa 02 (1.2) materializados em CSS em `src/styles/tokens/`, fontes locais, ponte tipada em `src/lib/design-tokens/`, detecção de reduced motion em `src/lib/accessibility/`, Vitest e regra local de tokens no ESLint.
-- **Ainda não existem:** componentes, seções e features, código de motion (`src/motion/`) e de 3D (`src/three/`).
+- **Desde o Incremento 07.2:** componentes `Button`, `Link` e `SkipLink` em `src/components/primitives/` e `Container`, `Section` e `Grid` em `src/components/layout/`, com testes de componente e axe (jsdom, Testing Library); utilitários e variantes em `src/styles/utilities.css`; token TC-05; fronteira interna de `components/` no ESLint; Tailwind lendo só `src/`, com teste do CSS gerado; `next dev` sem `AGENTS.md`. Os componentes ainda não são usados por nenhuma página.
+- **Ainda não existem:** layout com cabeçalho e rodapé, rotas além de `/`, SEO, seções e features, código de motion (`src/motion/`) e de 3D (`src/three/`).
 
 ## Memória do projeto
 

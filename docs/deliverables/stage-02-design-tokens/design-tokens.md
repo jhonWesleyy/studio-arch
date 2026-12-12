@@ -1,7 +1,7 @@
 # Etapa 02 — Sistema de Design Tokens
 
-**Status:** aprovado pelo usuário; gate aceito em 2026-11-13; acréscimos TC-01 e TC-02 aprovados em 2026-11-14; acréscimo TC-04 aprovado em 2026-12-11  
-**Versão:** 1.2  
+**Status:** aprovado pelo usuário; gate aceito em 2026-11-13; acréscimos TC-01 e TC-02 aprovados em 2026-11-14; acréscimo TC-04 aprovado em 2026-12-11; acréscimo TC-05 aprovado em 2026-12-12  
+**Versão:** 1.3  
 **Etapa:** 02 — Design Tokens  
 **Aprovador do gate:** usuário, proprietário do projeto
 
@@ -319,5 +319,6 @@ Acréscimos aprovados pelo usuário depois do gate G2, a partir de lacunas encon
 | TC-01 | 2026-11-14 | `color.focus.ring-inverse` → `neutral.50` | 5.2 | `color.focus.ring` reprova sobre `color.surface.inverse` (2,21:1; WCAG 1.4.11) |
 | TC-02 | 2026-11-14 | `border.width.default` = `1px`; `focus.ring.width` = `2px`; `focus.ring.offset` = `2px` | 8.3 | Faltavam tokens de largura de borda e de anel de foco |
 | TC-04 | 2026-12-11 | Pilha de fallback de `font.family.display` passa a ser: fonte substituta ajustada (Times New Roman), Georgia, `serif` | 6.1 | Evitar CLS na troca da fonte (Etapa 07, Incremento 07.1). A seção 6.1 não é reescrita; `font.family.sans` continua com Arial ajustada, já na pilha aprovada |
+| TC-05 | 2026-12-12 | Semântico `text.decoration.thickness-emphasis` → primitivo de traço de `2px` já existente (o mesmo de `focus.ring.width`), sem valor literal novo; uso: sublinhado mais evidente do `Link inline` no hover | 8.3 | O `design-system.md` (seção 5.2) pede sublinhado mais evidente no hover do `Link inline` e não havia token de espessura de sublinhado (Etapa 07, Incremento 07.2). A seção 8.3 não é reescrita |
 
 TC-03 (token de scrim) foi adiado para a Etapa 04 e não faz parte do baseline. Registro: `claude/governance/APPROVED_DECISIONS.md`; proposta original em [`design-system.md`](../stage-03-design-system/design-system.md), seção 11.2.

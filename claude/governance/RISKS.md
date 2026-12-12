@@ -1,6 +1,6 @@
 # Riscos atuais
 
-**Atualizado em:** 2026-12-10
+**Atualizado em:** 2026-12-12
 
 | Risco | Impacto | Mitigação |
 |---|---|---|
@@ -18,7 +18,7 @@
 | Revisão técnica feita pelo mesmo assistente que redigiu o entregável | Falta de segundo revisor independente | O aceite do gate cabe ao usuário, que pode pedir revisão adicional. |
 | Contexto e ADRs divergirem após novas decisões | Fontes concorrentes e perda de rastreabilidade | Atualizar ADR, contexto mestre e governança juntos, com histórico. |
 
-Os riscos aceitos nos gates G4, G5 e G6 estão registrados nos respectivos entregáveis: `docs/deliverables/stage-04-ux-architecture/ux-architecture.md`, seção 18; `docs/deliverables/stage-05-motion-architecture/motion-architecture.md`, seção 17; `docs/deliverables/stage-06-3d-architecture/3d-architecture.md`, seção 17 (riscos 1 a 11, aceitos com as quatro condições do G6). Riscos da Etapa 07: `docs/deliverables/stage-07-implementation/implementation-plan.md`, seção 9 (inclui, desde o 07.0, o ESLint 9.39.5 fora de suporte, o hook dependente do nvm no PATH e a telemetria do Next.js).
+Os riscos aceitos nos gates G4, G5 e G6 estão registrados nos respectivos entregáveis: `docs/deliverables/stage-04-ux-architecture/ux-architecture.md`, seção 18; `docs/deliverables/stage-05-motion-architecture/motion-architecture.md`, seção 17; `docs/deliverables/stage-06-3d-architecture/3d-architecture.md`, seção 17 (riscos 1 a 11, aceitos com as quatro condições do G6). Riscos da Etapa 07: `docs/deliverables/stage-07-implementation/implementation-plan.md`, seção 11 (inclui, desde o 07.0, o ESLint 9.39.5 fora de suporte, o hook dependente do nvm no PATH e a telemetria do Next.js; desde o 07.2, os avisos de segurança do Next desligados e os limites dos testes em jsdom).
 
 ## Riscos encerrados
 

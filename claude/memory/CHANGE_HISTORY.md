@@ -1,5 +1,17 @@
 # Histórico de alterações
 
+## 2026-12-12 — Etapa 07: Incremento 07.2 (componentes do Design System) concluído
+
+- **Decisões do usuário:** IM07-33 a IM07-43 (destinos dos componentes, superfície inversa, variantes de hover e active, preenchimento de lacunas com tokens existentes, escolha do elemento do `Link` pelo `href` com `//…` externo, `loading`, fronteira interna de `components/`, dependências de teste, visualização temporária, utilitários); **TC-05** (`text.decoration.thickness-emphasis`, sublinhado do `Link inline` no hover); IM07-44 (`next.config.ts` com `agentRules` e `agentUpgrade` desligados); IM07-45 (Tailwind só em `src/`, exclusão do `ring` e verificação do CSS gerado).
+- **Documentos:** `design-tokens.md` 1.2 → 1.3 (seção 16); `design-system.md` 1.1 → 1.2 (acréscimo da IM07-36 na seção 17, cabeçalho e histórico; seção 6 inalterada); `implementation-plan.md` 0.3 → 0.4 (seções 5, 8, 9 a 12); `APPROVED_DECISIONS.md`, `CURRENT_STATUS.md`, `NEXT_ACTIONS.md` e `RISKS.md` atualizados.
+- **Versões:** `jsdom` 31.2.0, `@testing-library/react` 16.3.3, `@testing-library/dom` 10.4.2, `@testing-library/user-event` 14.6.15, `axe-core` 4.14.1, conferidas no registro; nenhuma bloqueada pela idade mínima; nenhum script de build liberado. JSX compilou sem `@vitejs/plugin-react`. ESLint 10 ainda incompatível.
+- **Criado:** seis componentes com testes e axe, utilitários e variantes em CSS, token TC-05, teste do `usePrefersReducedMotion` no cliente (pendência do 07.1 fechada), fronteira interna de `components/` e teste do CSS gerado.
+- **Defeito encontrado:** o Tailwind lia todo o projeto; o CSS servido tinha o utilitário `ring` com cores literais (desde `40450aa`) e classes arbitrárias citadas em `docs/` (desde `de10aa1`). Corrigido e coberto por teste (IM07-45).
+- **Achados:** `mode: "file"` obsoleto no `eslint-plugin-boundaries` 7 e `checkInternals` necessário; tipos do `next/link` incompatíveis com repasse de atributos opcionais (`LinkProps` restrito); `next dev` cria `AGENTS.md` mesmo com só `agentRules: false`; `.next/dev` com tipos de rota apagada quebra o `typecheck`.
+- **Verificação:** lint, typecheck, format:check, build e test com exit 0 em três execuções (231 testes); sete provas de violação rejeitadas e apagadas; visualização aprovada pelo usuário e apagada; hashes dos documentos conferidos.
+- **Commits:** `f04ade9` (código, com o hook). Este registro entra no commit seguinte, sujeito à aprovação do usuário.
+- **Próximo:** Incremento 07.3, em sessão nova.
+
 ## 2026-12-11 — Etapa 07: Incremento 07.1 (tokens em CSS e ponte tipada) concluído
 
 - **Decisões do usuário:** IM07-21 a IM07-32 (convenção de nomes, níveis, exceções do `@theme`, reset do tema, Vitest, regra local de lint, fontes, reduced motion, ponte só no cliente, dependências); IM07-23 registrada como interpretação, sem TC; **TC-04** (pilha de fallback de `font.family.display` com fonte substituta ajustada Times New Roman antes de Georgia), registrado como acréscimo ao baseline G2.

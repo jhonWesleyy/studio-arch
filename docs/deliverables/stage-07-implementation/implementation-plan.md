@@ -1,7 +1,7 @@
 # Etapa 07 — Frontend Implementation: plano de implementação
 
-**Status:** Em andamento. Incrementos 07.0 (fundação, seção 7) e 07.1 (tokens, seção 8) concluídos; próximo: 07.2.  
-**Versão:** 0.3 — 2026-12-11  
+**Status:** Em andamento. Incrementos 07.0 (fundação, seção 7), 07.1 (tokens, seção 8) e 07.2 (componentes, seção 9) concluídos; próximo: 07.3.  
+**Versão:** 0.4 — 2026-12-12  
 **Idioma:** pt-BR  
 **Responsável:** Frontend Architecture Agent (agente 05), coordenado pelo Project Orchestrator (agente 00), com revisão do Technical Review Agent (agente 07).
 
@@ -136,8 +136,26 @@ Aprovadas em 2026-12-10, em resposta às perguntas da Fase 1. Registro em `claud
 | IM07-31 | Ponte só no cliente por verificação em tempo de execução, sem o pacote `client-only` |
 | IM07-32 | Dependências do 07.1: `vitest` 5.1.2, `vite` 8.4.2 (peer do Vitest), `@fontsource-variable/source-serif-4` 5.3.2 e `@fontsource-variable/source-sans-3` 5.3.2, versão exata |
 | TC-04 | Acréscimo ao baseline G2: pilha de fallback de `font.family.display` passa a ser fonte substituta ajustada (Times New Roman), Georgia, `serif`; motivo: evitar CLS na troca da fonte. Seção 6.1 não reescrita; `font.family.sans` com Arial ajustada, já na pilha aprovada |
+| IM07-33 | Destinos dos componentes do 07.2: `Button`, `Link` e `SkipLink` em `components/primitives/`; `Container`, `Section` e `Grid` em `components/layout/`. Um arquivo por componente, exports nomeados, sem barrel. `SkipLink` montado por `app/` (design-system.md §17) |
+| IM07-34 | Superfície inversa: `Section` grava `data-surface="inverse"`; `@custom-variant inverse` aplica as cores de texto, borda e foco aos descendentes (design-system.md §5.2; TC-01). `Section` aninhada com outra superfície não é suportada; `Button primary` não é suportado em superfície inversa (nenhum uso na UX04-11) |
+| IM07-35 | `@custom-variant hover-fine` (hover só com ponteiro fino, exceto `disabled` e `aria-disabled`) e `@custom-variant press` (active, com as mesmas exceções) |
+| IM07-36 | Lacunas da especificação preenchidas com tokens existentes: padding horizontal do `Button` `space.6` e gap `space.2`; hover do `Button secondary` em superfície inversa = sublinhado do rótulo; anel de foco por `outline` segue o raio do controle (`radius.sm` no `Button`) no lugar do `radius.xs` da §6, registrado como acréscimo na §17 do `design-system.md` (versão 1.2), sem alterar a §6 |
+| IM07-37 | Aprovação do TC-05 (hover do `Link inline` com sublinhado mais evidente, design-system.md §5.2) |
+| IM07-38 | `Link` escolhe o elemento pelo `href`: `/…` (exceto `//…`) usa `next/link`, sem recarga (3D06-09); `#…` usa `<a>`; `//…`, `http(s):`, `mailto:`, `tel:` e demais são externos, com `<a>` e sem `target="_blank"` por padrão. Caso `//…` testado |
+| IM07-39 | `Button` `loading`: `aria-disabled="true"` e guarda de clique só quando `loading` é verdadeiro; usado só em árvore cliente (formulário do 07.5); o andamento é anunciado pela região de status do formulário (07.5) |
+| IM07-40 | Fronteira interna de `components/`: `shared` → `layout` → `primitives`; `primitives/` em modo arquivo (um componente não importa outro; só `action-styles.ts`, mapa de classes compartilhado por `Button` e `Link`); teste importa só o próprio componente |
+| IM07-41 | Dependências do 07.2, versão exata: `jsdom` 31.2.0, `@testing-library/react` 16.3.3, `@testing-library/dom` 10.4.2 (peer), `@testing-library/user-event` 14.6.15, `axe-core` 4.14.1 (MPL-2.0, só desenvolvimento). Sem `jest-dom` nem `vitest-axe`; ambiente jsdom por arquivo. Sem `@vitejs/plugin-react`: se o JSX não compilar, sem mudar o `tsconfig.json` nem instalar nada, volta ao usuário |
+| IM07-42 | Visualização dos componentes por rota temporária fora do Git (`src/app/preview-07-2/`), com `pnpm dev`; parada para o usuário; apagada só depois do ok do usuário, antes do commit |
+| IM07-43 | `@utility` (`focus-ring`, `grid-columns-layout`) e `@custom-variant` (`inverse`, `hover-fine`, `press`) em `src/styles/utilities.css`, importado por `globals.css` |
+| TC-05 | Acréscimo ao baseline G2: semântico `text.decoration.thickness-emphasis` → primitivo de traço de `2px` já existente (`--primitive-stroke-2`), sem literal novo; uso: sublinhado do `Link inline` no hover (design-system.md §5.2, "sublinhado mais evidente") |
+| IM07-44 | `next.config.ts` com `agentRules: false` e `experimental.agentUpgrade: false`: o `next dev` não escreve `AGENTS.md` na raiz, reservada (CLAUDE.md). Opções documentadas no Next.js 16.5.1 (`node_modules/next/dist/docs/app/api-reference/config/next-config-js/agentRules.md` e `agentUpgrade.md`); `agentUpgrade: false` também desliga os avisos de atualização e de segurança do Next no `next dev` e no `next build`. Motivo de manter as duas: teste de 2026-12-12 só com `agentRules: false` — o `next dev` criou o `AGENTS.md` com o bloco de atualização ("Generated upgrade instructions in AGENTS.md"). Compensação: conferência de segurança (`pnpm audit` e atualizações de segurança do Next 16) como passo fixo do começo de cada incremento (`NEXT_ACTIONS.md`). `AGENTS.md` criado pelo `next dev` apagado, sem commit |
+| IM07-45 | Tailwind lê só `src/` (`@import "tailwindcss" source("../")` em `globals.css`; documentação do Tailwind v4.3, "Detecting classes in source files" > "Setting your base path") e verificação automática do CSS gerado (`src/styles/tokens/generated-css.test.ts`, no `pnpm test`): falha com classe arbitrária, fração ou cor literal fora dos primitivos. Inclui `@source not inline("ring")` (mesma página, "Explicitly excluding classes"), aprovado explicitamente pelo usuário, porque "ring" dos nomes de token gerava utilitário com largura e cores literais. Corrige o defeito registrado na seção 8 |
 
 IM07-21 a IM07-32 e TC-04 foram aprovados pelo usuário em 2026-12-11, em resposta à Fase 1 do Incremento 07.1. A IM07-28 foi aprovada como mudança de pilha registrada como TC-04, não como IM; a IM07-23 é interpretação, sem TC.
+
+IM07-33 a IM07-43 e TC-05 foram aprovados pelo usuário em 2026-12-12, em resposta à Fase 1 do Incremento 07.2. A IM07-36 também foi registrada como acréscimo na seção 17 do `design-system.md` (versão 1.2), e o TC-05 na seção 16 do `design-tokens.md` (versão 1.3), sem reescrever as seções 6 e 8.3 desses documentos.
+
+IM07-44 e IM07-45 foram aprovados pelo usuário em 2026-12-12, na parada da visualização da Fase 2 do Incremento 07.2.
 
 **Limitações conhecidas da regra de tokens (IM07-27).** A regra lê o código-fonte, não o CSS gerado:
 
@@ -160,7 +178,7 @@ Fontes: registro npm (`registry.npmjs.org`; `pnpm view`, consultado em 2026-12-1
 | typescript | 6.0.3 | última da linha 6.0; latest 7.0.2 descartado (IM07-14) |
 | tailwindcss / @tailwindcss/postcss | 4.3.5 | |
 | postcss | 8.5.34 | |
-| eslint | **9.39.5** | não a 10.16.0: ver abaixo e risco da seção 10 (IM07-19) |
+| eslint | **9.39.5** | não a 10.16.0: ver abaixo e risco da seção 11 (IM07-19) |
 | eslint-config-next | 16.5.1 | peer `eslint >=9.0.0`, `typescript >=4.8.4 <6.1.0` |
 | eslint-plugin-boundaries | 7.4.5 | peer `eslint >=6.0.0`; compatível, sem necessidade de `no-restricted-imports` |
 | eslint-config-prettier | 10.2.0 | |
@@ -238,7 +256,7 @@ View Transitions: o guia do Next.js (`nextjs.org/docs/app/guides/view-transition
 
 - O teste de primitivos órfãos mostrou que `color.neutral.400` e `color.neutral.800` (aprovados na §5.1) não têm semântico na §5.2. Mantidos com o valor aprovado; o teste os lista como exceção explícita.
 - `vitest.config.ts` renomeado para `vitest.config.mts`, para eliminar o aviso de ESM do Vite.
-- `usePrefersReducedMotion`: sem DOM, testado só o valor do servidor (`true`); `get` e `subscribe` testados com `matchMedia` simulado, inclusive a mudança durante a visita. O teste do hook montado no cliente vai para o 07.2 (seção 9).
+- `usePrefersReducedMotion`: sem DOM, testado só o valor do servidor (`true`); `get` e `subscribe` testados com `matchMedia` simulado, inclusive a mudança durante a visita. O teste do hook montado no cliente foi para o 07.2 e foi feito (seção 9).
 - Limitações da regra de tokens registradas na seção 5.
 
 **Verificação (resultado real):**
@@ -258,14 +276,81 @@ View Transitions: o guia do Next.js (`nextjs.org/docs/app/guides/view-transition
 | Hook no commit `40450aa` | lint-staged com ESLint e Prettier em 13 arquivos TS, ESLint e Prettier em 3 arquivos CSS, Prettier em 1 JSON; depois `tsc --noEmit`; exit 0 |
 | Documentos | Hashes SHA-256 de `docs/`, `claude/`, `CLAUDE.md` e `README.md` comparados antes e depois: só mudaram os quatro registros autorizados (`implementation-plan.md`, `design-tokens.md`, `APPROVED_DECISIONS.md`, `CURRENT_STATUS.md`) |
 
-## 9. Pendências
+**Defeito encontrado no 07.2: CSS gerado com classes e cores fora dos tokens.** Encontrado em 2026-12-12 ao inspecionar o CSS do build. O Tailwind detectava classes em todo o projeto (padrão do Tailwind v4: tudo que não está no `.gitignore`), inclusive em `docs/` e `claude/`, e o lint (IM07-27) lê só o código-fonte, não o CSS gerado. Efeitos, conferidos com `git grep` nos commits:
+
+- desde o commit `40450aa` (07.1): a palavra "ring" dos nomes de token (por exemplo, `focus.ring` em `src/`) gerava o utilitário `ring`, sem uso, com largura literal e cores literais internas do Tailwind (`#0000`, `#fff`);
+- desde o commit `de10aa1` (registros do 07.1): os exemplos de violação citados neste documento geravam `p-[3px]`, `mt-[7px]`, `bg-[#fff]` (com `background-color: #fff`), `[propriedade:valor]`, `w-1/2` e `aspect-16/9`.
+
+Nenhuma dessas classes era usada em marcação, mas todas iam para o CSS servido. Corrigido no 07.2 (IM07-45): detecção restrita a `src/`, exclusão do `ring` e `src/styles/tokens/generated-css.test.ts`, que compila `globals.css` com o mesmo plugin PostCSS do build e falha com classe arbitrária, fração ou cor literal fora dos primitivos. Prova: com o `globals.css` anterior à correção, o teste falhou em 3 dos 4 casos, listando as 6 classes e as 13 declarações acima; com a correção, os 4 passam.
+
+## 9. Registro do Incremento 07.2 — componentes do Design System (concluído em 2026-12-12)
+
+**Commit:** `f04ade9` — `feat(07.2): componentes do Design System, fronteira de components/ e verificação do CSS`, aprovado pelo usuário, só com código e configuração (28 arquivos). Os registros entram no commit seguinte.
+
+**Decisões:** IM07-33 a IM07-45 e TC-05 (seção 5), aprovadas em 2026-12-12. `design-tokens.md` passou à versão 1.3 (TC-05 na seção 16; seção 8.3 inalterada) e `design-system.md` à versão 1.2 (acréscimo da IM07-36 na seção 17, cabeçalho e histórico; seção 6 inalterada).
+
+**Ambiente:** `node -v` falhou no começo da sessão porque o nvm não estava carregado no shell; com o nvm, v26.15.0. pnpm 12.28.0. **ESLint 10:** reconferido; continua incompatível (`eslint-config-next` 16.5.1 ainda é o latest; `eslint-plugin-react` 7.37.5 até `^9.7`, `eslint-plugin-import` 2.32.0 e `eslint-plugin-jsx-a11y` 6.10.2 até `^9`). Mantido o 9.39.5.
+
+**Versões instaladas** (registro npm, `pnpm view`, 2026-12-12, imediatamente antes da instalação; `pnpm add -D -E`, sem `--force` nem overrides; nenhuma bloqueada pela idade mínima de publicação, nenhuma exceção; lockfile aprovado pela política de cadeia de suprimentos; nenhuma dependência pediu script de build):
+
+| Pacote | Versão | Publicação | Licença | Motivo |
+|---|---|---|---|---|
+| jsdom | 31.2.0 | 2026-12-11 | MIT | Ambiente DOM dos testes de componente, por arquivo (`@vitest-environment jsdom`) |
+| @testing-library/react | 16.3.3 | 2026-08-27 | MIT | Testes de componente (IM07-07) |
+| @testing-library/dom | 10.4.2 | 2026-09-13 | MIT | Dependência obrigatória (peer) do pacote acima |
+| @testing-library/user-event | 14.6.15 | 2026-12-10 | MIT | Teclado (Tab, Enter, Espaço) |
+| axe-core | 4.14.1 | 2026-11-16 | MPL-2.0 | Acessibilidade nos testes de componente; só desenvolvimento, não vai para o site |
+
+O JSX compilou nos testes sem `@vitejs/plugin-react` e sem mudança no `tsconfig.json`.
+
+**Criado ou alterado:**
+
+- `src/components/primitives/`: `action-styles.ts` (mapa de classes de Button e Link), `button.tsx`, `link.tsx`, `skip-link.tsx`; `src/components/layout/`: `container.tsx`, `section.tsx`, `grid.tsx`; testes ao lado de cada um; `src/components/fixtures/axe.ts` (auxiliar só de teste). Removidos os `.gitkeep` das duas pastas. Nenhum componente com `"use client"`.
+- `src/styles/utilities.css`: `@utility focus-ring` e `grid-columns-layout`; `@custom-variant inverse`, `hover-fine` e `press`. Importado por `globals.css`.
+- `src/styles/tokens/semantic.css`: `--text-decoration-thickness-emphasis` (TC-05); oráculo em `tokens.test.ts`.
+- `src/app/globals.css`: `source("../")` e `@source not inline("ring")` (IM07-45). `src/styles/tokens/generated-css.test.ts`: verificação do CSS gerado.
+- `src/lib/accessibility/use-prefers-reduced-motion.test.tsx`: hook montado no cliente, com mudança da preferência durante a visita, desmontagem e hidratação (pendência do 07.1, fechada).
+- `eslint.config.mjs`: camadas internas de `components/` com descritores de arquivo (`boundaries/files`) e `checkInternals: true` (IM07-40). `next.config.ts`: `agentRules: false` e `experimental.agentUpgrade: false` (IM07-44).
+
+**Ajustes feitos durante o incremento:**
+
+- A opção `mode: "file"` do `eslint-plugin-boundaries` 7 está obsoleta (aviso do próprio plugin); a regra por arquivo usa descritores de arquivo. Sem `checkInternals`, imports entre arquivos do mesmo elemento não eram avaliados (duas provas passavam); com ele, falham.
+- `LinkProps` restrito a `href`, `appearance`, `aria-current` e `children`: os tipos do `next/link` não aceitam atributos opcionais repassados com `exactOptionalPropertyTypes`.
+- O teste do CSS gerado ficou em `src/styles/tokens/`, único lugar onde a regra de lint permite citar `--primitive-`.
+- Defeito do CSS gerado encontrado e corrigido (seção 8, final).
+- O `next dev` da visualização criou `AGENTS.md` na raiz; teste com só `agentRules: false` mostrou que o arquivo volta com o bloco de atualização, então as duas opções ficaram (IM07-44). O `next dev` também gera tipos de rota em `.next/dev/types`: depois de apagar a rota de visualização, o `typecheck` falhou até `.next/dev` ser apagado.
+
+**Visualização (IM07-42):** rota temporária `src/app/preview-07-2/` com todas as variantes e estados, Section inverse com Button secondary, Button quiet e Link, alvo `#conteudo` e Grid de 12 células (4 → 8 colunas em 768 px, 8 → 12 em 1024 px, com fonte padrão de 16 px). Aprovada pelo usuário em 2026-12-12; servidor parado e rota apagada, sem resto no `git status`.
+
+**Verificação (resultado real):**
+
+| Verificação | Resultado |
+|---|---|
+| `pnpm lint`, `typecheck`, `format:check`, `build`, `test` | exit 0 nos cinco, em três execuções seguidas, de novo após as correções da IM07-44 e da IM07-45; `test`: 13 arquivos, 231 testes |
+| Testes de componente | Renderização, variantes, estados (disabled, loading), teclado (Tab, Enter, Espaço), nome acessível, axe sem violações; `Link` interno por `next/link` (`/`, `/projetos/…`, `/#projetos`, `/privacidade`) e `<a>` para `#…`, `https:`, `//…`, `mailto:` e `tel:` |
+| Provas de fronteira e tokens (temporárias) | 7 erros no `pnpm lint` (exit 1): primitivo importando primitivo; primitivo importando `layout/`; `layout/` importando o mapa de classes; teste importando outro componente; componente importando `features/`; componente importando `content/`; `p-[3px]` num componente. Imports legítimos passaram. Arquivos apagados; `git status` sem resto |
+| Prova do teste do CSS gerado | Com o `globals.css` anterior à correção: 3 de 4 casos falharam (6 classes e 13 declarações com cor literal); com a correção, 4 de 4 passaram. CSS do build sem classes com `[` ou `/` |
+| Hook no commit `f04ade9` | lint-staged com ESLint e Prettier em 20 arquivos TS, ESLint e Prettier em 4 CSS, Prettier em 1 JSON; depois `tsc --noEmit`; exit 0 |
+| Documentos | Hashes SHA-256 de `docs/`, `claude/`, `CLAUDE.md` e `README.md` comparados com o início da sessão: só mudaram os registros autorizados (`implementation-plan.md`, `design-tokens.md`, `design-system.md`, `APPROVED_DECISIONS.md`, `CURRENT_STATUS.md`, `NEXT_ACTIONS.md`; `CHANGE_HISTORY.md` neste registro) |
+
+**Limitações conhecidas:**
+
+- O jsdom não calcula layout nem cor: contraste (regra `color-contrast` do axe desligada nos testes), altura real de 48 px, foco visível e hover só foram vistos na visualização; verificação automática no 07.3 (Playwright com axe) e no QA (Etapa 09).
+- `loading` do `Button` só em árvore cliente (IM07-39); o anúncio do andamento é da região de status do formulário (07.5).
+- `Section` aninhada com outra superfície e `Button primary` em superfície inversa não são suportados (IM07-34).
+- `Button` sem `className`: largura total em telas pequenas (design-system.md §9) fica para quando um uso a pedir (07.5), como proposta.
+- O teste do CSS gerado compila `globals.css` com o mesmo plugin do build, não lê a saída do `.next`.
+- `experimental.agentUpgrade: false` desliga os avisos de atualização e de segurança do Next (compensado pela conferência no começo de cada incremento).
+
+## 10. Pendências
 
 | Pendência | Destino |
 |---|---|
-| Completar a regra de fronteira: entradas públicas de `motion/` e `three/`, camadas internas de `components/`, imports de GSAP e Three.js | 07.1 em diante, antes do primeiro código de cada camada (IM07-10) |
-| Teste do `usePrefersReducedMotion` no cliente (montado, com mudança da preferência durante a visita): sem DOM no 07.1, só o valor do servidor foi testado; `get` e `subscribe` testados com `matchMedia` simulado | 07.2, com Testing Library e ambiente DOM (IM07-07) |
-| `@utility` do anel de foco (`--focus-ring-width`, `--focus-ring-offset`) e das colunas da grade (`--layout-grid-columns-*`) | 07.2 (IM07-24) |
-| Revisão da compatibilidade do `eslint-config-next` com o ESLint 10 (reconferida no 07.1: ainda incompatível) | Começo de cada incremento; migração só com aprovação do usuário |
+| Completar a regra de fronteira: entradas públicas de `motion/` e `three/`, imports de GSAP e Three.js (camadas internas de `components/` concluídas no 07.2) | Antes do primeiro código de cada camada (IM07-10) |
+| Conferência de segurança: `pnpm audit` e atualizações de segurança do Next 16 (avisos do Next desligados, IM07-44) | Começo de cada incremento; atualização só com aprovação do usuário |
+| Verificação automática de contraste, altura de 48 px e foco visível dos componentes (o jsdom não verifica) | 07.3 (Playwright com axe) e Etapa 09 |
+| Largura total do `Button` em telas pequenas, se o formulário pedir | 07.5, como proposta |
+| Revisão da compatibilidade do `eslint-config-next` com o ESLint 10 (reconferida no 07.2: ainda incompatível) | Começo de cada incremento; migração só com aprovação do usuário |
 | Provedor real de e-mail | Usuário, antes da Etapa 10 (IM07-09) |
 | Plataforma de CI | Etapa 10 (IM07-18) |
 | URL base real (domínio) e `content:check` | Antes do deploy, Etapa 10 (IM07-03, IM07-05; R-3) |
@@ -273,7 +358,7 @@ View Transitions: o guia do Next.js (`nextjs.org/docs/app/guides/view-transition
 | C-11 (número de etapas do método) | Escritório; condição 2 do G6 |
 | Estabilidade das View Transitions no framework | 07.6 (condição de MO05-01) |
 
-## 10. Riscos
+## 11. Riscos
 
 | Risco | Mitigação |
 |---|---|
@@ -289,9 +374,11 @@ View Transitions: o guia do Next.js (`nextjs.org/docs/app/guides/view-transition
 | Pacote 3D acima de 220 KB com as versões reais | Medição no 07.7; volta ao usuário (risco 1 do G6) |
 | Navegação no cliente não cumprida | Teste no 07.3; volta ao usuário antes do controle (condição 4 do G6) |
 | Implementação do 3D antes do C-11 | IM07-04: cena parametrizada, testada com 3 e 5 etapas |
+| `experimental.agentUpgrade: false` desliga os avisos de atualização e de segurança do Next | Conferência de segurança no começo de cada incremento (IM07-44; `NEXT_ACTIONS.md`) |
+| Testes de componente em jsdom não verificam contraste, layout nem foco visível | Visualização aprovada no 07.2; Playwright com axe no 07.3; QA na Etapa 09 |
 | Revisão pelo mesmo assistente que implementa | Gate decidido pelo usuário, que pode pedir revisão independente |
 
-## 11. Histórico
+## 12. Histórico
 
 | Versão | Data | Alterações |
 |---|---|---|
@@ -299,3 +386,4 @@ View Transitions: o guia do Next.js (`nextjs.org/docs/app/guides/view-transition
 | 0.1 (ajuste) | 2026-12-10 | Plano de incrementos aprovado pelo usuário (IM07-20); marcação de proposta retirada; Node 26.15.0 informado pelo usuário |
 | 0.2 | 2026-12-10 | Incremento 07.0 concluído (commit `090f3ca`): versões fixadas com fontes e datas (seção 6), ESLint 9.39.5 e `@types/node` 26.6.11 com justificativa, nota do `postcss.config.mjs`, registro e verificação do 07.0 (seção 7), incidente da telemetria, regra entre features fechada, riscos do ESLint 9, do nvm no hook e da telemetria. Seções 7 a 9 renumeradas para 8 a 10 |
 | 0.3 | 2026-12-11 | Incremento 07.1 concluído (commit `40450aa`): decisões IM07-21 a IM07-32 e TC-04 (seção 5), limitações da regra de tokens, versões instaladas, registro e verificação do 07.1 (seção 8), pendências do teste do hook no cliente e dos `@utility` de foco e grade. Seções 8 a 10 renumeradas para 9 a 11 |
+| 0.4 | 2026-12-12 | Incremento 07.2 concluído (commit `f04ade9`): decisões IM07-33 a IM07-45 e TC-05 (seção 5), defeito do CSS gerado registrado (seção 8, final), versões instaladas, registro, verificação e limitações do 07.2 (seção 9), pendências e riscos atualizados. Seções 9 a 11 renumeradas para 10 a 12 |
