@@ -75,7 +75,8 @@ describe("reduced motion: detecção (D15; O-2)", () => {
 });
 
 describe("usePrefersReducedMotion", () => {
-  // Sem DOM no 07.1: só o valor do servidor. O comportamento no cliente fica para o 07.2.
+  // Ambiente Node: só o valor do servidor. O hook montado no cliente, com mudança da preferência,
+  // está em use-prefers-reduced-motion.test.tsx (jsdom, 07.2).
   it("no servidor devolve true", () => {
     const Probe = () => createElement("output", null, String(usePrefersReducedMotion()));
     expect(renderToString(createElement(Probe))).toBe("<output>true</output>");

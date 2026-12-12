@@ -8,13 +8,41 @@ import boundaries from "eslint-plugin-boundaries";
 const elements = [
   { type: "app", pattern: "src/app" },
   { type: "feature", pattern: "src/features/*", capture: ["feature"] },
-  { type: "components", pattern: "src/components" },
+  // Camadas internas de components/ (architecture-base.md §§4.5 e 5.4, item 6; IM07-40):
+  // shared → layout → primitives. Em primitives/, a regra vale por arquivo (categorias abaixo).
+  { type: "primitives", pattern: "src/components/primitives" },
+  { type: "layout", pattern: "src/components/layout" },
+  { type: "shared", pattern: "src/components/shared" },
+  // Auxiliares só de teste dos componentes (axe), fora do código de produção (D14).
+  { type: "component-fixtures", pattern: "src/components/fixtures" },
   { type: "lib", pattern: "src/lib" },
   { type: "motion", pattern: "src/motion" },
   { type: "three", pattern: "src/three" },
   { type: "types", pattern: "src/types" },
   { type: "styles", pattern: "src/styles" },
   { type: "content", pattern: "src/content" },
+];
+
+// Categorias de arquivo (IM07-40). Em primitives/, um componente não importa outro: só o mapa de
+// classes compartilhado (action-styles.ts); cada teste importa só o componente de mesmo nome.
+const files = [
+  {
+    category: "primitive-test",
+    pattern: "src/components/primitives/*.test.tsx",
+    capture: ["component"],
+    stopMatching: true,
+  },
+  { category: "test", pattern: "src/**/*.test.{ts,tsx}", stopMatching: true },
+  {
+    category: "primitive-styles",
+    pattern: "src/components/primitives/action-styles.ts",
+    stopMatching: true,
+  },
+  {
+    category: "primitive-component",
+    pattern: "src/components/primitives/*.tsx",
+    capture: ["component"],
+  },
 ];
 
 // ---------------------------------------------------------------------------------------------
@@ -350,6 +378,13 @@ const arch = {
   },
 };
 
+// Alvos de import dentro de components/ (IM07-40).
+const PRIMITIVE = { element: { type: "primitives" }, file: { categories: "primitive-component" } };
+const PRIMITIVE_STYLES = {
+  element: { type: "primitives" },
+  file: { categories: "primitive-styles" },
+};
+
 const allow = (from, to) => ({
   from: { element: { type: from } },
   allow: { to: { element: { types: to } } },
@@ -365,21 +400,28 @@ export default defineConfig([
     plugins: { boundaries },
     settings: {
       "boundaries/elements": elements,
+      "boundaries/files": files,
     },
     rules: {
       // Grafo da seção 5.4 no nível das camadas, com a regra "nenhuma feature importa outra feature"
-      // (item 3). A completar nos incrementos seguintes: entradas públicas de motion/ (providers) e
-      // three/ (entrada lazy), camadas internas de components/ e imports de GSAP e Three.js
-      // (D5, D16, D17; IM07-10).
+      // (item 3) e as camadas internas de components/ (item 6; IM07-40, 07.2). A completar nos
+      // incrementos seguintes: entradas públicas de motion/ (providers) e three/ (entrada lazy) e
+      // imports de GSAP e Three.js (D5, D16, D17; IM07-10).
       "boundaries/dependencies": [
         2,
         {
           default: "disallow",
+          // Também os imports entre arquivos do mesmo elemento (por exemplo, dois arquivos de
+          // primitives/): sem isso, a regra por arquivo de primitives/ não seria avaliada.
+          checkInternals: true,
           policies: [
+            // app/ e features/ importam só componentes (nunca testes, fixtures nem o mapa de classes).
+            { from: { element: { types: ["app", "feature"] } }, allow: { to: PRIMITIVE } },
             allow("app", [
               "app",
               "feature",
-              "components",
+              "layout",
+              "shared",
               "motion",
               "three",
               "lib",
@@ -399,8 +441,53 @@ export default defineConfig([
                 },
               },
             },
-            allow("feature", ["components", "motion", "three", "lib", "content", "types"]),
-            allow("components", ["components", "lib", "types"]),
+            allow("feature", ["layout", "shared", "motion", "three", "lib", "content", "types"]),
+            // components/: primitives → nada (só o mapa de classes compartilhado); layout →
+            // primitives; shared → layout e primitives. Todas podem importar lib/ e types/.
+            {
+              from: {
+                element: { type: "primitives" },
+                file: { categories: "primitive-component" },
+              },
+              allow: { to: [PRIMITIVE_STYLES, { element: { types: ["lib", "types"] } }] },
+            },
+            {
+              from: { element: { type: "primitives" }, file: { categories: "primitive-styles" } },
+              allow: { to: { element: { types: ["lib", "types"] } } },
+            },
+            {
+              from: { element: { type: "primitives" }, file: { categories: "primitive-test" } },
+              allow: {
+                to: [
+                  {
+                    element: { type: "primitives" },
+                    file: {
+                      categories: "primitive-component",
+                      captured: { component: "{{ from.file.captured.component }}" },
+                    },
+                  },
+                  { element: { types: ["component-fixtures", "lib", "types"] } },
+                ],
+              },
+            },
+            {
+              from: { element: { type: "layout" } },
+              allow: { to: [PRIMITIVE, { element: { types: ["layout", "lib", "types"] } }] },
+            },
+            {
+              from: { element: { type: "layout" }, file: { categories: "test" } },
+              allow: { to: { element: { type: "component-fixtures" } } },
+            },
+            {
+              from: { element: { type: "shared" } },
+              allow: {
+                to: [PRIMITIVE, { element: { types: ["shared", "layout", "lib", "types"] } }],
+              },
+            },
+            {
+              from: { element: { type: "shared" }, file: { categories: "test" } },
+              allow: { to: { element: { type: "component-fixtures" } } },
+            },
             allow("motion", ["motion", "lib", "types"]),
             allow("three", ["three", "lib", "types"]),
             allow("lib", ["lib", "types"]),

@@ -1,0 +1,56 @@
+/*
+ * Utilitários e variantes do Design System (IM07-24, IM07-34, IM07-35, IM07-43). Só tokens
+ * semânticos: nenhum literal visual. Importado por src/app/globals.css depois dos tokens.
+ */
+
+/*
+ * Superfície inversa (design-system.md §5.2; TC-01; IM07-34). Section grava data-surface; a
+ * variante vale para os descendentes. :is() soma a especificidade do atributo, então inverse:*
+ * prevalece sobre a classe sem variante da mesma propriedade, sem depender da ordem do CSS.
+ * Limite: Section aninhada com outra superfície não é suportada.
+ */
+@custom-variant inverse (&:is([data-surface="inverse"] *));
+
+/* Hover só com ponteiro fino, nunca em controle desabilitado ou ocupado (§6; IM07-35). */
+@custom-variant hover-fine {
+  @media (pointer: fine) {
+    &:hover:not(:disabled, [aria-disabled="true"]) {
+      @slot;
+    }
+  }
+}
+
+/* Active: mesma mudança do hover, também no toque; nunca em controle desabilitado (§6; IM07-35). */
+@custom-variant press (&:active:not(:disabled, [aria-disabled="true"]));
+
+/*
+ * Anel de foco (§6, §7.2; TC-01, TC-02; IM07-24). Outline segue o raio do próprio elemento e
+ * continua visível em modo de alto contraste (acréscimo da §17 do design-system.md, IM07-36).
+ * Sobre a superfície inversa, a cor passa a color.focus.ring-inverse.
+ */
+@utility focus-ring {
+  outline-style: solid;
+  outline-width: var(--focus-ring-width);
+  outline-offset: var(--focus-ring-offset);
+  outline-color: var(--color-focus-ring);
+
+  &:is([data-surface="inverse"] *) {
+    outline-color: var(--color-focus-ring-inverse);
+  }
+}
+
+/*
+ * Colunas da grade (§5.4; DS03-04; IM07-24): 4 abaixo de breakpoint.md, 8 entre md e lg, 12 a
+ * partir de lg. O número de colunas vem dos tokens; minmax(0, 1fr) é a divisão estrutural.
+ */
+@utility grid-columns-layout {
+  grid-template-columns: repeat(var(--layout-grid-columns-mobile), minmax(0, 1fr));
+
+  @variant md {
+    grid-template-columns: repeat(var(--layout-grid-columns-tablet), minmax(0, 1fr));
+  }
+
+  @variant lg {
+    grid-template-columns: repeat(var(--layout-grid-columns-desktop), minmax(0, 1fr));
+  }
+}

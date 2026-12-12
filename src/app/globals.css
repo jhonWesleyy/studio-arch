@@ -2,9 +2,21 @@
  * Único CSS de entrada (D10; ADR-012). O tema padrão do Tailwind é zerado em primitive.css
  * (IM07-25); o @theme recebe só tokens semânticos, mais a exceção dos breakpoints (IM07-24).
  */
-@import "tailwindcss";
+/*
+ * Detecção de classes só em src/ (base relativa a este arquivo): docs/ e claude/ citam classes
+ * proibidas como exemplo e não podem gerar CSS. Tailwind v4.3, "Detecting classes in source
+ * files" > "Setting your base path". Defeito do 07.1 corrigido no 07.2 (implementation-plan.md).
+ */
+@import "tailwindcss" source("../");
+/*
+ * "ring" aparece nos nomes de token (focus.ring) e seria extraído como utilitário, com largura e
+ * cores literais; o anel de foco é o @utility focus-ring. Tailwind v4.3, mesma página,
+ * "Explicitly excluding classes".
+ */
+@source not inline("ring");
 @import "../styles/tokens/primitive.css";
 @import "../styles/tokens/semantic.css";
+@import "../styles/utilities.css";
 
 /* Estilos base: só html e body, só com tokens semânticos. */
 @layer base {

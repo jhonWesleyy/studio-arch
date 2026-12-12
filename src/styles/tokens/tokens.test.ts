@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { createResolver, readDeclarations, readTokenFile } from "./fixtures/css-tokens";
 
-// Verifica o CSS contra design-tokens.md 1.2 (com TC-01, TC-02 e TC-04) e as regras do ADR-015.
+// Verifica o CSS contra design-tokens.md 1.3 (com TC-01, TC-02, TC-04 e TC-05) e as regras do ADR-015.
 // Os valores abaixo são o oráculo do teste, transcritos do entregável; não são usados em runtime.
 
 const expected: Record<string, string> = {
@@ -93,6 +93,8 @@ const expected: Record<string, string> = {
   "--border-width-default": "1px",
   "--focus-ring-width": "2px",
   "--focus-ring-offset": "2px",
+  // §16 (TC-05)
+  "--text-decoration-thickness-emphasis": "2px",
   // §9
   "--z-index-base": "0",
   "--z-index-content": "1",
@@ -132,7 +134,7 @@ const semanticNames = [
   ...primitive.filter((d) => d.block === "theme" && d.name !== "--*").map((d) => d.name),
 ];
 
-describe("tokens: valores de design-tokens.md 1.2", () => {
+describe("tokens: valores de design-tokens.md 1.3", () => {
   it("todo semântico do CSS está no oráculo e vice-versa", () => {
     expect([...semanticNames].sort()).toEqual(Object.keys(expected).sort());
   });
