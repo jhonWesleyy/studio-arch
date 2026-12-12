@@ -1,11 +1,13 @@
 # Próximas ações
 
-**Atualizado em:** 2026-12-10 (Incremento 07.0 concluído)
+**Atualizado em:** 2026-12-11 (Incremento 07.1 concluído)
 
-0. **Etapa 07 em andamento.** Plano: `docs/deliverables/stage-07-implementation/implementation-plan.md` 0.2; decisões IM07-01 a IM07-20. **07.0 concluído** (commit `090f3ca`).
-   - **Próximo: Incremento 07.1 — tokens em CSS e ponte tipada, em sessão nova.** Entradas: `design-tokens.md` 1.1 (com TC-01 e TC-02), ADR-015, `architecture-base.md` §§4.5 e 6.4, IM07-10 e IM07-16. Saída: tokens nos três níveis, `@theme` só com semânticos, teste de sincronia CSS ↔ ponte, regra contra valores arbitrários e primitivos, fontes Source Serif 4 e Source Sans 3 do Fontsource servidas localmente, detecção de reduced motion em `lib/accessibility/` (plano, seções 3 e 4).
-   - **No começo do 07.1:** carregar o nvm no shell (`node -v` = 26.15.0); revisar se o `eslint-config-next` já aceita o ESLint 10 (migração só com aprovação); usar os scripts do `package.json` (telemetria desligada) ou `NEXT_TELEMETRY_DISABLED=1` em comandos avulsos do Next.
-   - Regra de fronteira a completar antes do primeiro código de cada camada: entradas públicas de `motion/` e `three/`, camadas internas de `components/`, GSAP e Three.js (IM07-10). A regra entre features já está fechada.
+0. **Etapa 07 em andamento.** Plano: `docs/deliverables/stage-07-implementation/implementation-plan.md` 0.3; decisões IM07-01 a IM07-32 e TC-04. **07.0 concluído** (commit `090f3ca`); **07.1 concluído** (commit `40450aa`).
+   - **Próximo: Incremento 07.2 — componentes do Design System, em sessão nova.** Entradas: `design-system.md` 1.1; DS03-01 a 04; D16; IM07-07; tokens do 07.1 (`src/styles/tokens/`, convenção IM07-21). Saída: `Button`, `Link`, `SkipLink`, `Container`, `Section`, `Grid` com testes de componente e axe verdes (plano, seções 3 e 4).
+   - **Levar para o 07.2:** teste do `usePrefersReducedMotion` montado no cliente, com mudança da preferência durante a visita (pendência do 07.1: sem DOM, só o valor do servidor foi testado); instalar Testing Library e o ambiente DOM com aprovação do usuário (IM07-07); `@utility` do anel de foco (`--focus-ring-width`, `--focus-ring-offset`) e das colunas da grade (`--layout-grid-columns-*`) (IM07-24); camadas internas de `components/` na regra de fronteira antes do primeiro componente (IM07-10).
+   - **No começo do 07.2:** carregar o nvm no shell (`node -v` = 26.15.0); revisar se o `eslint-config-next` já aceita o ESLint 10 (migração só com aprovação); usar os scripts do `package.json` (telemetria desligada) ou `NEXT_TELEMETRY_DISABLED=1` em comandos avulsos do Next.
+   - Regras de tokens ativas (IM07-27): classes só com tokens (sem `[…]`, `(…)`, números fora da escala `space.*`, frações nem classes montadas dinamicamente); primitivos e cores literais só em `src/styles/tokens/`. Limitações em `implementation-plan.md` §5. Um auxiliar de classes novo entra em `CLASS_HELPERS` do `eslint.config.mjs`.
+   - Regra de fronteira a completar antes do primeiro código de cada camada: entradas públicas de `motion/` e `three/`, camadas internas de `components/`, GSAP e Three.js (IM07-10).
    - Pendências registradas: provedor de e-mail (usuário, antes da Etapa 10; IM07-09); plataforma de CI (Etapa 10; IM07-18); URL real e `content:check` antes do deploy (IM07-03, IM07-05).
 1. Etapa 07 — requisitos herdados (detalhados por incremento no plano, seção 4).
    Pendências da Etapa 07 vindas da Etapa 06 (`3d-architecture.md` 1.0, seções 14 e 19):

@@ -2,7 +2,7 @@
 
 Este é o único documento que declara o estado vigente das etapas e dos gates. Os demais apontam para cá. Em status de aprovação, prevalece `claude/governance/APPROVED_DECISIONS.md`.
 
-**Atualizado em:** 2026-12-10  
+**Atualizado em:** 2026-12-11  
 **Etapa 01 — Arquitetura Base:** Concluída  
 **Gate da Etapa 01:** Aceito em 2026-11-13 pelo usuário, proprietário do projeto (registro G1)  
 **Gate da Etapa 02:** Aceito em 2026-11-13 pelo usuário, proprietário do projeto (registro G2)  
@@ -15,13 +15,13 @@ Este é o único documento que declara o estado vigente das etapas e dos gates. 
 **Etapa 05 — Motion Architecture:** Concluída  
 **Gate da Etapa 06 ("Performance validada"):** Aceito com condições em 2026-12-10 pelo usuário, proprietário do projeto (registro G6)  
 **Etapa 06 — 3D Architecture:** Concluída  
-**Etapa 07 — Frontend Implementation:** Em andamento desde 2026-12-10. Plano em `docs/deliverables/stage-07-implementation/implementation-plan.md` (versão 0.2); decisões IM07-01 a IM07-20 aprovadas (não são o aceite do gate). **Incremento 07.0 (fundação) concluído em 2026-12-10**, commit `090f3ca` aprovado pelo usuário. Próximo: Incremento 07.1 (tokens em CSS e ponte tipada), em sessão nova.  
+**Etapa 07 — Frontend Implementation:** Em andamento desde 2026-12-10. Plano em `docs/deliverables/stage-07-implementation/implementation-plan.md` (versão 0.3); decisões IM07-01 a IM07-32 e TC-04 aprovadas (não são o aceite do gate). **Incremento 07.0 (fundação) concluído em 2026-12-10**, commit `090f3ca`. **Incremento 07.1 (tokens em CSS e ponte tipada) concluído em 2026-12-11**, commit `40450aa`, aprovados pelo usuário. Próximo: Incremento 07.2 (componentes do Design System), em sessão nova.  
 **Gate da Etapa 07 ("Build estável"):** Não avaliado. Interpretação aprovada em IM07-01.
 
 ## Evidência
 
 - Entregável `docs/deliverables/stage-01-architecture/architecture-base.md` na versão 1.0: política de versões, fronteiras de motion e 3D, detalhes da árvore, estrutura do Design System, convenções de código (incluindo erros e testes), grafo de dependências com `app/` como raiz de composição, contrato de configuração e decisões adiadas. Aceite na seção 10.
-- Entregável da Etapa 02 em `docs/deliverables/stage-02-design-tokens/design-tokens.md`, versão 1.1: sistema de tokens aprovado pelo usuário no gate G2, com os acréscimos TC-01 e TC-02 aprovados em 2026-11-14 (seção 16); CSS e código de aplicação continuam adiados para a Etapa 07.
+- Entregável da Etapa 02 em `docs/deliverables/stage-02-design-tokens/design-tokens.md`, versão 1.2: sistema de tokens aprovado pelo usuário no gate G2, com os acréscimos TC-01 e TC-02 aprovados em 2026-11-14 e TC-04 aprovado em 2026-12-11 (seção 16); CSS e código de aplicação continuam adiados para a Etapa 07.
 - Entregável da Etapa 03 em `docs/deliverables/stage-03-design-system/design-system.md`, versão 1.1: Design System aprovado pelo usuário no gate G3 (2026-11-14), com decisões DS03-01 a DS03-04, TC-01 e TC-02. Aceite na seção 16. Acréscimo de 2026-11-30 (G4, seção 17): `SkipLink` e `Radio` confirmados; `IconButton` e `Checkbox` retirados; TC-03 não criado. Componentes React e CSS continuam adiados para a Etapa 07.
 - Entregável da Etapa 04 em `docs/deliverables/stage-04-ux-architecture/ux-architecture.md`, versão 1.0: arquitetura de UX aprovada pelo usuário no gate G4 (2026-11-30), com decisões UX04-01 a UX04-15 e revisão de coerência (seção 15.1). Aceite na seção 18.
 - Entregável da Etapa 05 em `docs/deliverables/stage-05-motion-architecture/motion-architecture.md`, versão 1.0: especificação de motion aprovada pelo usuário no gate G5 (2026-12-04), com decisões MO05-B e MO05-01 a MO05-07, revisão de custo de carregamento (seção 14.1) e revisão de coerência (seção 14.2). Aceite na seção 17. Nenhum token novo nem ADR novo; código e CSS continuam adiados para a Etapa 07.
@@ -73,7 +73,9 @@ Este é o único documento que declara o estado vigente das etapas e dos gates. 
 
 ## Limites
 
-Desde o Incremento 07.0 existem o repositório Git local (branch `main`, sem remoto), o `package.json` com lockfile, as configurações executáveis, os hooks e a árvore `src/` com `app/` mínimo. Ainda não há tokens em CSS, componentes nem seções. A estrutura `src/` documentada é alvo, não diretório existente. Não existem `package.json`, lockfile nem arquivos executáveis de configuração. Os tokens da Etapa 02 foram aprovados como especificação; sua materialização em CSS permanece para a Etapa 07.
+- **Desde o Incremento 07.0:** repositório Git local (branch `main`, sem remoto), `package.json` com `pnpm-lock.yaml`, configurações executáveis (TypeScript, ESLint, Prettier, Next.js, PostCSS), hooks (Husky e lint-staged) e a árvore `src/` documentada, com `app/` mínimo e as demais pastas ainda vazias.
+- **Desde o Incremento 07.1:** tokens da Etapa 02 (1.2) materializados em CSS em `src/styles/tokens/`, fontes locais, ponte tipada em `src/lib/design-tokens/`, detecção de reduced motion em `src/lib/accessibility/`, Vitest e regra local de tokens no ESLint.
+- **Ainda não existem:** componentes, seções e features, código de motion (`src/motion/`) e de 3D (`src/three/`).
 
 ## Memória do projeto
 

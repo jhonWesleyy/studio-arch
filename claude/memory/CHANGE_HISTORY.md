@@ -1,5 +1,17 @@
 # Histórico de alterações
 
+## 2026-12-11 — Etapa 07: Incremento 07.1 (tokens em CSS e ponte tipada) concluído
+
+- **Decisões do usuário:** IM07-21 a IM07-32 (convenção de nomes, níveis, exceções do `@theme`, reset do tema, Vitest, regra local de lint, fontes, reduced motion, ponte só no cliente, dependências); IM07-23 registrada como interpretação, sem TC; **TC-04** (pilha de fallback de `font.family.display` com fonte substituta ajustada Times New Roman antes de Georgia), registrado como acréscimo ao baseline G2.
+- **Documentos:** `design-tokens.md` 1.1 → 1.2 (só cabeçalho e seção 16; seção 6.1 inalterada; sem seção de histórico no documento). `implementation-plan.md` 0.2 → 0.3. `APPROVED_DECISIONS.md`, `CURRENT_STATUS.md` (evidência da Etapa 02 na 1.2) e `NEXT_ACTIONS.md` atualizados.
+- **Versões:** `vitest` 5.1.2, `vite` 8.4.2, `@fontsource-variable/source-serif-4` e `@fontsource-variable/source-sans-3` 5.3.2, conferidas no registro; nenhuma bloqueada pela idade mínima; nenhum script de build liberado. ESLint 10 ainda incompatível (mantido o 9.39.5).
+- **Criado:** tokens primitivos e semânticos em CSS, fontes locais por `next/font/local`, estilos base de `html` e `body`, ponte tipada, detecção de reduced motion, testes (sincronia, valores, níveis, reduced motion, contraste) e plugin local de lint para classes, primitivos e CSS.
+- **Achado:** `color.neutral.400` e `color.neutral.800` são primitivos aprovados sem semântico; mantidos e listados como exceção no teste.
+- **Verificação:** lint, typecheck, format:check, build e test com exit 0 em três execuções (178 testes); seis provas de violação rejeitadas e apagadas; hashes dos documentos conferidos.
+- **Commits:** `40450aa` (código, com o hook rodando ESLint também em CSS). Este registro entra no commit seguinte, sujeito à aprovação do usuário.
+- **Pendências:** teste do hook `usePrefersReducedMotion` no cliente e `@utility` de foco e grade, no 07.2.
+- **Próximo:** Incremento 07.2, em sessão nova.
+
 ## 2026-12-10 — Etapa 07: Incremento 07.0 (fundação) concluído
 
 - **IM07-20:** plano de incrementos 07.0 a 07.8 aprovado pelo usuário.

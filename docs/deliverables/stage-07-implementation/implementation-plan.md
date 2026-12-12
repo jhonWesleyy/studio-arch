@@ -1,7 +1,7 @@
 # Etapa 07 — Frontend Implementation: plano de implementação
 
-**Status:** Em andamento. Incremento 07.0 (fundação) concluído em 2026-12-10 (seção 7); próximo: 07.1.  
-**Versão:** 0.2 — 2026-12-10  
+**Status:** Em andamento. Incrementos 07.0 (fundação, seção 7) e 07.1 (tokens, seção 8) concluídos; próximo: 07.2.  
+**Versão:** 0.3 — 2026-12-11  
 **Idioma:** pt-BR  
 **Responsável:** Frontend Architecture Agent (agente 05), coordenado pelo Project Orchestrator (agente 00), com revisão do Technical Review Agent (agente 07).
 
@@ -123,6 +123,29 @@ Aprovadas em 2026-12-10, em resposta às perguntas da Fase 1. Registro em `claud
 | IM07-18 | CI: verificações locais (hooks e scripts) até a Etapa 10; plataforma de CI é pendência da Etapa 10 |
 | IM07-19 | ESLint 10 com `eslint-config-next`: compatibilidade conferida antes de instalar; se incompatível, a maior versão compatível, com aviso ao usuário |
 | IM07-20 | Plano de incrementos 07.0 a 07.8 aprovado como está: ordem e escopo da seção 3 |
+| IM07-21 | Convenção de nomes dos tokens em CSS: o namespace do Tailwind substitui a categoria do token (`color.surface.canvas` → `--color-surface-canvas`; `motion.duration.fast` → `--transition-duration-fast`; `layout.content-max` → `--container-content-max`); primitivos com prefixo `--primitive-`; a ponte usa o nome da Etapa 02 como chave |
+| IM07-22 | Categorias de nível único (tipografia, raio, sombra, z-index, motion, layout, larguras do TC-02): o literal fica num primitivo de mesmo caminho e o nome da Etapa 02 vira o semântico que aponta para ele (ADR-015: literais só no nível primitivo) |
+| IM07-23 | **Interpretação**, sem TC: `--spacing-N` é alias semântico 1:1 do primitivo `space.N`, sem valor novo. Concilia o ADR-015 (componentes só consomem semânticos) com o `design-system.md` 1.1, que usa `space.*` direto |
+| IM07-24 | Exceções ao "`@theme` só com semânticos": breakpoints com valor literal num `@theme` de `primitive.css` (media queries não aceitam `var()`); `focus.ring.width`/`offset`, `layout.grid.columns.*` e `motion.distance.subtle` como semânticos fora do `@theme`, no `:root`; pesos tipográficos só dentro dos tokens `text-*` |
+| IM07-25 | Tema padrão do Tailwind zerado com `--*: initial`; semânticos em `@theme static`, sem `inline` (utilitários apontam para o semântico; todas as variáveis no `:root` para a ponte) |
+| IM07-26 | Vitest entra no 07.1 (coerente com a IM07-07), ambiente Node; script `test`; teste de sincronia CSS ↔ ponte e oráculo de valores do `design-tokens.md` só dentro do teste |
+| IM07-27 | Regra local de lint, sem dependência nova (`@eslint/css` não adotado): classes sem valores arbitrários, numéricos fora dos tokens ou montados dinamicamente, inclusive em template literals e em auxiliares (`cn`, `clsx` e similares); primitivos e cores literais proibidos fora de `src/styles/tokens/`, também em CSS, por parser de texto local |
+| IM07-28 | Fontes por `next/font/local` com os arquivos variáveis do Fontsource (latin, eixo de peso); sans com Arial ajustada. A pilha do serif é o TC-04 |
+| IM07-29 | Reduced motion no CSS: durações semânticas a `0ms` e `motion.distance.subtle` a `0` sob `prefers-reduced-motion: reduce`; `lib/accessibility/` com `REDUCED_MOTION_QUERY`, `getPrefersReducedMotion`, `subscribeReducedMotion` e `usePrefersReducedMotion` (servidor = `true`) |
+| IM07-30 | Sem `component.css`: o `design-system.md` 1.1 não define token de componente |
+| IM07-31 | Ponte só no cliente por verificação em tempo de execução, sem o pacote `client-only` |
+| IM07-32 | Dependências do 07.1: `vitest` 5.1.2, `vite` 8.4.2 (peer do Vitest), `@fontsource-variable/source-serif-4` 5.3.2 e `@fontsource-variable/source-sans-3` 5.3.2, versão exata |
+| TC-04 | Acréscimo ao baseline G2: pilha de fallback de `font.family.display` passa a ser fonte substituta ajustada (Times New Roman), Georgia, `serif`; motivo: evitar CLS na troca da fonte. Seção 6.1 não reescrita; `font.family.sans` com Arial ajustada, já na pilha aprovada |
+
+IM07-21 a IM07-32 e TC-04 foram aprovados pelo usuário em 2026-12-11, em resposta à Fase 1 do Incremento 07.1. A IM07-28 foi aprovada como mudança de pilha registrada como TC-04, não como IM; a IM07-23 é interpretação, sem TC.
+
+**Limitações conhecidas da regra de tokens (IM07-27).** A regra lê o código-fonte, não o CSS gerado:
+
+- classes montadas em tempo de execução (concatenação com variáveis, valores vindos de props, de `content/` ou de dados) não são verificáveis; um fragmento terminado em hífen ou colado a uma expressão de template literal é rejeitado como "classe montada dinamicamente", mas um nome completo guardado em variável e passado adiante só é verificado no ponto em que aparece como texto num contexto de classe (`className`, `class`, `cn`, `clsx`, `cx`, `cva`, `twMerge`, `twJoin`, `tw`, `classNames`);
+- fora desses contextos, só o padrão inequívoco de valor arbitrário (`-[` , `-(`, `[propriedade:valor]`) é rejeitado; números fora da escala e frações só são verificados nos contextos de classe;
+- auxiliares com outro nome não são reconhecidos: um auxiliar novo entra na lista `CLASS_HELPERS` do `eslint.config.mjs`;
+- no CSS fora de `src/styles/tokens/`: rejeita `--primitive-`, cores literais (hexadecimal e funções de cor) e classes inválidas em `@apply`; nomes de cor (`red`, `white`) e outros literais (comprimentos, durações) não são verificados;
+- frações (`w-1/2`, `aspect-16/9`) e números fora da escala `space.*` são rejeitados em todos os utilitários, exceto contagens estruturais (`col-span`, `col-start`, `col-end`, `row-*`, `order`, `line-clamp`, `flex`, `grow`, `shrink`) e `opacity-0`/`opacity-100`; uma exceção nova exige decisão do usuário.
 
 ## 6. Versões fixadas no 07.0 (2026-12-10)
 
@@ -137,7 +160,7 @@ Fontes: registro npm (`registry.npmjs.org`; `pnpm view`, consultado em 2026-12-1
 | typescript | 6.0.3 | última da linha 6.0; latest 7.0.2 descartado (IM07-14) |
 | tailwindcss / @tailwindcss/postcss | 4.3.5 | |
 | postcss | 8.5.34 | |
-| eslint | **9.39.5** | não a 10.16.0: ver abaixo e risco da seção 9 (IM07-19) |
+| eslint | **9.39.5** | não a 10.16.0: ver abaixo e risco da seção 10 (IM07-19) |
 | eslint-config-next | 16.5.1 | peer `eslint >=9.0.0`, `typescript >=4.8.4 <6.1.0` |
 | eslint-plugin-boundaries | 7.4.5 | peer `eslint >=6.0.0`; compatível, sem necessidade de `no-restricted-imports` |
 | eslint-config-prettier | 10.2.0 | |
@@ -146,7 +169,7 @@ Fontes: registro npm (`registry.npmjs.org`; `pnpm view`, consultado em 2026-12-1
 | @types/react / @types/react-dom | 19.3.3 / 19.3.0 | |
 | @types/node | **26.6.11** | não a 26.6.12, publicada em 2026-12-10 e bloqueada pela idade mínima de publicação do pnpm; a 26.6.12 exigia exceção num `pnpm-workspace.yaml`, que foi apagado (decisão do usuário) |
 
-**ESLint 10 incompatível (IM07-19).** O `eslint-config-next` 16.5.1 depende de `eslint-plugin-react` 7.37.5 (peer até `^9.7`), `eslint-plugin-import` 2.32.0 (até `^9`) e `eslint-plugin-jsx-a11y` 6.10.2 (até `^9`). Fixada a maior versão compatível, 9.39.5. O registro marca essa versão como "no longer supported"; mantida por decisão do usuário (risco na seção 9).
+**ESLint 10 incompatível (IM07-19).** O `eslint-config-next` 16.5.1 depende de `eslint-plugin-react` 7.37.5 (peer até `^9.7`), `eslint-plugin-import` 2.32.0 (até `^9`) e `eslint-plugin-jsx-a11y` 6.10.2 (até `^9`). Fixada a maior versão compatível, 9.39.5. O registro marca essa versão como "no longer supported"; mantida por decisão do usuário (risco na seção 10).
 
 **Scripts de build de dependências (IM07-17).** Nenhuma dependência pediu para rodar script de instalação (`node_modules/.modules.yaml` sem builds ignorados; `sharp` 0.35.6, `@tailwindcss/oxide` e `unrs-resolver` sem script de instalação no registro). Nada foi liberado.
 
@@ -183,12 +206,66 @@ View Transitions: o guia do Next.js (`nextjs.org/docs/app/guides/view-transition
 
 **Incidente: telemetria do Next.js.** O primeiro `pnpm build` rodou com a telemetria do Next.js ligada (a saída exibiu o aviso de telemetria, que envia dados anônimos de uso a um serviço externo). Não é possível confirmar se houve envio. Os builds seguintes rodaram com `NEXT_TELEMETRY_DISABLED=1`, e os scripts `dev`, `build` e `start` passaram a desligá-la (aprovado pelo usuário). Nenhuma configuração global foi gravada (`next telemetry disable` não foi usado).
 
-## 8. Pendências
+## 8. Registro do Incremento 07.1 — tokens em CSS e ponte tipada (concluído em 2026-12-11)
+
+**Commit:** `40450aa` — `feat(07.1): tokens em CSS, ponte tipada e regra de tokens`, aprovado pelo usuário, só com código e configuração (22 arquivos). Os registros entram no commit seguinte.
+
+**Decisões:** IM07-21 a IM07-32 e TC-04 (seção 5), aprovadas em 2026-12-11. `design-tokens.md` passou à versão 1.2 só com o acréscimo TC-04 (cabeçalho e seção 16; seção 6.1 inalterada; o documento não tem seção de histórico).
+
+**Versões instaladas** (registro npm, `pnpm view`, 2026-12-11, imediatamente antes da instalação; `pnpm add -D -E`, sem `--force` nem overrides; nenhuma bloqueada pela idade mínima de publicação, nenhuma exceção, sem `pnpm-workspace.yaml`; lockfile aprovado pela política de cadeia de suprimentos; nenhuma dependência pediu script de build):
+
+| Pacote | Versão | Publicação | Licença | Motivo |
+|---|---|---|---|---|
+| vitest | 5.1.2 | 2026-11-25 | MIT | Testes de sincronia, valores, contraste e reduced motion (IM07-26) |
+| vite | 8.4.2 | 2026-12-08 | MIT | Dependência obrigatória (peer) do Vitest 5 |
+| @fontsource-variable/source-serif-4 | 5.3.2 | 2026-12-06 | OFL-1.1 | Arquivo `latin-wght-normal` (50,9 KB) via `next/font/local` |
+| @fontsource-variable/source-sans-3 | 5.3.2 | 2026-12-06 | OFL-1.1 | Arquivo `latin-wght-normal` (28,9 KB) via `next/font/local` |
+
+**ESLint 10:** reconferido no começo do incremento; continua incompatível (`eslint-plugin-react` 7.37.5 até `^9.7`; `eslint-plugin-import` 2.32.0 e `eslint-plugin-jsx-a11y` 6.10.2 até `^9`). Mantido o 9.39.5.
+
+**Criado ou alterado:**
+
+- `src/styles/tokens/primitive.css`: primitivos `--primitive-*` no `:root` (únicos literais) e `@theme static` com `--*: initial` e os breakpoints (IM07-24, IM07-25).
+- `src/styles/tokens/semantic.css`: `@theme static` só com `var(--primitive-*)`; semânticos fora do `@theme` (anel de foco, colunas da grade, distância de motion); bloco de reduced motion (IM07-29).
+- `src/styles/tokens/fonts.ts`: `next/font/local`, `display: swap`, substitutas ajustadas Times New Roman (serif, TC-04) e Arial (sans).
+- `src/app/globals.css` (única entrada; estilos base só em `html` e `body`, com semânticos) e `src/app/layout.tsx` (variáveis das fontes no `<html>`).
+- `src/lib/design-tokens/` (`tokens.ts`, `read-token.ts`) e `src/lib/accessibility/` (`reduced-motion.ts`, `use-prefers-reduced-motion.ts`).
+- Testes: `src/styles/tokens/tokens.test.ts`, `contrast.test.ts`, `fixtures/css-tokens.ts`; `src/lib/design-tokens/tokens.test.ts`, `read-token.test.ts`; `src/lib/accessibility/reduced-motion.test.ts`. `vitest.config.mts` na raiz.
+- `eslint.config.mjs`: plugin local `arch` (`no-arbitrary-classes`, `no-primitive-tokens`, `css-tokens` com parser de texto para `src/**/*.css`) e política de fronteira de `styles`. `package.json`: script `test` (`vitest run`); `lint-staged` com ESLint também em `*.css`.
+- Sem `component.css` (IM07-30). Removidos os `.gitkeep` de `styles/tokens/`, `lib/design-tokens/` e `lib/accessibility/`.
+
+**Ajustes feitos durante o incremento:**
+
+- O teste de primitivos órfãos mostrou que `color.neutral.400` e `color.neutral.800` (aprovados na §5.1) não têm semântico na §5.2. Mantidos com o valor aprovado; o teste os lista como exceção explícita.
+- `vitest.config.ts` renomeado para `vitest.config.mts`, para eliminar o aviso de ESM do Vite.
+- `usePrefersReducedMotion`: sem DOM, testado só o valor do servidor (`true`); `get` e `subscribe` testados com `matchMedia` simulado, inclusive a mudança durante a visita. O teste do hook montado no cliente vai para o 07.2 (seção 9).
+- Limitações da regra de tokens registradas na seção 5.
+
+**Verificação (resultado real):**
+
+| Verificação | Resultado |
+|---|---|
+| `pnpm lint`, `typecheck`, `format:check`, `build`, `test` | exit 0 nos cinco, em três execuções seguidas; `test`: 5 arquivos, 178 testes |
+| CSS gerado | Sem cores do tema padrão; semânticos com `var(--primitive-*)`; bloco `prefers-reduced-motion`; `@font-face` das duas fontes servidas de `/_next/static/media` e substitutas `local(Times New Roman)` e `local(Arial)` com métricas ajustadas |
+| Prova 1: classe arbitrária no JSX (`p-[3px]`) | Rejeitada: "valor arbitrário" |
+| Prova 2: template literal (`mt-[7px] z-37 ${…"w-1/2"…}`) | Três erros: arbitrário, número fora dos tokens, fração; `p-4` aceito |
+| Prova 3: `cn("p-4", on && "bg-[#fff]", "duration-150")` | Dois erros |
+| Prova 4: `--primitive-` num `.tsx` | Rejeitada (`arch/no-primitive-tokens`) |
+| Prova 5: CSS fora de `styles/tokens/` com primitivo e `#ffffff` | Dois erros (`arch/css-tokens`) |
+| Provas 1 a 5 | `eslint` com 9 erros e exit 1; `pnpm lint` com exit 1 |
+| Prova 6: nome fora de sincronia na ponte (`color.surface.ghost`) | 2 testes falharam ("existe no CSS" e "todos os semânticos de cores estão na ponte") |
+| Limpeza | Arquivos das provas apagados e ponte restaurada; `git status` sem resto |
+| Hook no commit `40450aa` | lint-staged com ESLint e Prettier em 13 arquivos TS, ESLint e Prettier em 3 arquivos CSS, Prettier em 1 JSON; depois `tsc --noEmit`; exit 0 |
+| Documentos | Hashes SHA-256 de `docs/`, `claude/`, `CLAUDE.md` e `README.md` comparados antes e depois: só mudaram os quatro registros autorizados (`implementation-plan.md`, `design-tokens.md`, `APPROVED_DECISIONS.md`, `CURRENT_STATUS.md`) |
+
+## 9. Pendências
 
 | Pendência | Destino |
 |---|---|
 | Completar a regra de fronteira: entradas públicas de `motion/` e `three/`, camadas internas de `components/`, imports de GSAP e Three.js | 07.1 em diante, antes do primeiro código de cada camada (IM07-10) |
-| Revisão da compatibilidade do `eslint-config-next` com o ESLint 10 | Começo de cada incremento; migração só com aprovação do usuário |
+| Teste do `usePrefersReducedMotion` no cliente (montado, com mudança da preferência durante a visita): sem DOM no 07.1, só o valor do servidor foi testado; `get` e `subscribe` testados com `matchMedia` simulado | 07.2, com Testing Library e ambiente DOM (IM07-07) |
+| `@utility` do anel de foco (`--focus-ring-width`, `--focus-ring-offset`) e das colunas da grade (`--layout-grid-columns-*`) | 07.2 (IM07-24) |
+| Revisão da compatibilidade do `eslint-config-next` com o ESLint 10 (reconferida no 07.1: ainda incompatível) | Começo de cada incremento; migração só com aprovação do usuário |
 | Provedor real de e-mail | Usuário, antes da Etapa 10 (IM07-09) |
 | Plataforma de CI | Etapa 10 (IM07-18) |
 | URL base real (domínio) e `content:check` | Antes do deploy, Etapa 10 (IM07-03, IM07-05; R-3) |
@@ -196,7 +273,7 @@ View Transitions: o guia do Next.js (`nextjs.org/docs/app/guides/view-transition
 | C-11 (número de etapas do método) | Escritório; condição 2 do G6 |
 | Estabilidade das View Transitions no framework | 07.6 (condição de MO05-01) |
 
-## 9. Riscos
+## 10. Riscos
 
 | Risco | Mitigação |
 |---|---|
@@ -214,10 +291,11 @@ View Transitions: o guia do Next.js (`nextjs.org/docs/app/guides/view-transition
 | Implementação do 3D antes do C-11 | IM07-04: cena parametrizada, testada com 3 e 5 etapas |
 | Revisão pelo mesmo assistente que implementa | Gate decidido pelo usuário, que pode pedir revisão independente |
 
-## 10. Histórico
+## 11. Histórico
 
 | Versão | Data | Alterações |
 |---|---|---|
 | 0.1 | 2026-12-10 | Criação: escopo, interpretação do gate (IM07-01), plano de incrementos proposto, requisitos por incremento com origem, decisões IM07-01 a IM07-19 aprovadas pelo usuário, versões conferidas, pendências e riscos. Sem código nem Git |
 | 0.1 (ajuste) | 2026-12-10 | Plano de incrementos aprovado pelo usuário (IM07-20); marcação de proposta retirada; Node 26.15.0 informado pelo usuário |
 | 0.2 | 2026-12-10 | Incremento 07.0 concluído (commit `090f3ca`): versões fixadas com fontes e datas (seção 6), ESLint 9.39.5 e `@types/node` 26.6.11 com justificativa, nota do `postcss.config.mjs`, registro e verificação do 07.0 (seção 7), incidente da telemetria, regra entre features fechada, riscos do ESLint 9, do nvm no hook e da telemetria. Seções 7 a 9 renumeradas para 8 a 10 |
+| 0.3 | 2026-12-11 | Incremento 07.1 concluído (commit `40450aa`): decisões IM07-21 a IM07-32 e TC-04 (seção 5), limitações da regra de tokens, versões instaladas, registro e verificação do 07.1 (seção 8), pendências do teste do hook no cliente e dos `@utility` de foco e grade. Seções 8 a 10 renumeradas para 9 a 11 |
