@@ -24,6 +24,38 @@
     background-color: var(--color-surface-canvas);
     color: var(--color-text-primary);
     font-family: var(--font-sans);
+    /*
+     * Desconto do cabeçalho persistente (WCAG 2.4.11; motion-architecture.md §5; IM07-49): altura
+     * do cabeçalho (h-20 = space.20, em header-frame.tsx) + folga de space.4. Vale para âncoras,
+     * scrollIntoView e a rolagem que acompanha o foco (técnica W3C C43). Mudou a altura do
+     * cabeçalho, muda aqui; o teste de ponta a ponta confere os dois.
+     */
+    scroll-padding-top: calc(var(--spacing-20) + var(--spacing-4));
+    /*
+     * Espaço da barra de rolagem sempre reservado (barras clássicas): páginas curtas (404) e longas
+     * ficam com a mesma largura útil, sem deslocamento lateral na navegação entre elas. O menu
+     * aberto não esconde a rolagem do html (ver mobile-menu.tsx): o Chromium 160 não mantém a
+     * calha com overflow: hidden no html (teste de 2026-12-12).
+     */
+    scrollbar-gutter: stable;
+  }
+
+  /*
+   * Isenção do desconto (complemento da IM07-49): o cabeçalho fixo e o SkipLink (fixo no topo
+   * quando focado) ficam dentro da faixa do scroll-padding-top. Sem isto, dar foco a eles com a
+   * página rolada faz o navegador rolar a página para cima, para "revelá-los" (teste de 2026-12-12).
+   * A margem negativa de mesmo valor anula o desconto só nesses elementos.
+   */
+  :where(header *, [href="#conteudo"]) {
+    scroll-margin-top: calc(-1 * (var(--spacing-20) + var(--spacing-4)));
+  }
+
+  /*
+   * Destinos de âncora e do SkipLink (main#conteudo, headings com tabindex="-1", IM07-51) recebem
+   * foco por script ou pela âncora, mas não são interativos: sem anel de foco.
+   */
+  [tabindex="-1"]:focus {
+    outline: none;
   }
 
   body {

@@ -1,0 +1,79 @@
+import { notFound } from "next/navigation";
+import { Link } from "@/components/primitives/link";
+import { Container } from "@/components/layout/container";
+import { Section } from "@/components/layout/section";
+import { findProject, nextProject, projects } from "@/content/projects";
+
+// Página de projeto (UX §6.4; UX04-02, UX04-04). Estrutura mínima do 07.3: H1 e os três H2 da UX
+// §11.1; ficha, texto e imagens são do 07.4.
+
+type ProjectPageProps = {
+  params: Promise<{ slug: string }>;
+};
+
+// Só os slugs gerados no build existem; qualquer outro vira o 404 estático (IM07-46).
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return projects.map((project) => ({ slug: project.slug }));
+}
+
+export default async function ProjectPage({ params }: ProjectPageProps) {
+  const { slug } = await params;
+  const project = findProject(slug);
+  if (project === undefined) notFound();
+  const next = nextProject(slug);
+
+  return (
+    <>
+      <Section>
+        <Container>
+          <h1 className="font-display text-display-lg">{project.title}</h1>
+          <p className="mt-6 text-body-lg">{project.summary}</p>
+        </Container>
+      </Section>
+      <Section surface="subtle" aria-labelledby="ficha-titulo">
+        <Container width="reading">
+          <h2 id="ficha-titulo" className="font-display text-heading-xl">
+            Ficha técnica
+          </h2>
+          <p className="mt-6">[CONTEÚDO: local, ano, status, tipologia, área e créditos]</p>
+        </Container>
+      </Section>
+      <Section aria-labelledby="sobre-titulo">
+        <Container width="reading">
+          <h2 id="sobre-titulo" className="font-display text-heading-xl">
+            Sobre o projeto
+          </h2>
+          <p className="mt-6">[CONTEÚDO: descrição do projeto, 100 a 400 palavras]</p>
+        </Container>
+      </Section>
+      <Section surface="subtle" aria-labelledby="proximo-titulo">
+        <Container>
+          <h2 id="proximo-titulo" className="font-display text-heading-xl">
+            Próximo projeto
+          </h2>
+          <ul className="mt-8 flex flex-col items-start gap-4">
+            {next !== undefined && (
+              <li>
+                <Link href={`/projetos/${next.slug}`} appearance="standalone">
+                  {next.title}
+                </Link>
+              </li>
+            )}
+            <li>
+              <Link href="/#projetos" appearance="standalone">
+                Voltar a Projetos
+              </Link>
+            </li>
+            <li>
+              <Link href="/#contato" appearance="secondary">
+                Fale com o escritório
+              </Link>
+            </li>
+          </ul>
+        </Container>
+      </Section>
+    </>
+  );
+}

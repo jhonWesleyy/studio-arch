@@ -16,6 +16,8 @@ const elements = [
   // Auxiliares só de teste dos componentes (axe), fora do código de produção (D14).
   { type: "component-fixtures", pattern: "src/components/fixtures" },
   { type: "lib", pattern: "src/lib" },
+  // Entrada pública de motion/ (providers), antes de "motion" para casar primeiro (IM07-10, IM07-50).
+  { type: "motion-providers", pattern: "src/motion/providers" },
   { type: "motion", pattern: "src/motion" },
   { type: "three", pattern: "src/three" },
   { type: "types", pattern: "src/types" },
@@ -405,8 +407,8 @@ export default defineConfig([
     rules: {
       // Grafo da seção 5.4 no nível das camadas, com a regra "nenhuma feature importa outra feature"
       // (item 3) e as camadas internas de components/ (item 6; IM07-40, 07.2). A completar nos
-      // incrementos seguintes: entradas públicas de motion/ (providers) e three/ (entrada lazy) e
-      // imports de GSAP e Three.js (D5, D16, D17; IM07-10).
+      // incrementos seguintes: entrada lazy de three/ e imports de GSAP e Three.js (D5, D16, D17;
+      // IM07-10). Entrada pública de motion/ (providers) fechada no 07.3 (IM07-50).
       "boundaries/dependencies": [
         2,
         {
@@ -422,7 +424,8 @@ export default defineConfig([
               "feature",
               "layout",
               "shared",
-              "motion",
+              // De motion/, app/ importa só a entrada pública (providers; D17, IM07-50).
+              "motion-providers",
               "three",
               "lib",
               "content",
@@ -441,7 +444,16 @@ export default defineConfig([
                 },
               },
             },
-            allow("feature", ["layout", "shared", "motion", "three", "lib", "content", "types"]),
+            allow("feature", [
+              "layout",
+              "shared",
+              "motion",
+              "motion-providers",
+              "three",
+              "lib",
+              "content",
+              "types",
+            ]),
             // components/: primitives → nada (só o mapa de classes compartilhado); layout →
             // primitives; shared → layout e primitives. Todas podem importar lib/ e types/.
             {
@@ -489,6 +501,7 @@ export default defineConfig([
               allow: { to: { element: { type: "component-fixtures" } } },
             },
             allow("motion", ["motion", "lib", "types"]),
+            allow("motion-providers", ["motion-providers", "motion", "lib", "types"]),
             allow("three", ["three", "lib", "types"]),
             allow("lib", ["lib", "types"]),
             allow("content", ["content", "types"]),
