@@ -2,7 +2,7 @@
 
 Este é o único documento que declara o estado vigente das etapas e dos gates. Os demais apontam para cá. Em status de aprovação, prevalece `claude/governance/APPROVED_DECISIONS.md`.
 
-**Atualizado em:** 2026-12-12  
+**Atualizado em:** 2026-12-16  
 **Etapa 01 — Arquitetura Base:** Concluída  
 **Gate da Etapa 01:** Aceito em 2026-11-13 pelo usuário, proprietário do projeto (registro G1)  
 **Gate da Etapa 02:** Aceito em 2026-11-13 pelo usuário, proprietário do projeto (registro G2)  
@@ -15,7 +15,7 @@ Este é o único documento que declara o estado vigente das etapas e dos gates. 
 **Etapa 05 — Motion Architecture:** Concluída  
 **Gate da Etapa 06 ("Performance validada"):** Aceito com condições em 2026-12-10 pelo usuário, proprietário do projeto (registro G6)  
 **Etapa 06 — 3D Architecture:** Concluída  
-**Etapa 07 — Frontend Implementation:** Em andamento desde 2026-12-10. Plano em `docs/deliverables/stage-07-implementation/implementation-plan.md` (versão 0.4); decisões IM07-01 a IM07-45, TC-04 e TC-05 aprovadas (não são o aceite do gate). **Incremento 07.0 (fundação) concluído em 2026-12-10**, commit `090f3ca`. **Incremento 07.1 (tokens em CSS e ponte tipada) concluído em 2026-12-11**, commit `40450aa`. **Incremento 07.2 (componentes do Design System) concluído em 2026-12-12**, commit `f04ade9`, aprovados pelo usuário. Próximo: Incremento 07.3 (layout, rotas, navegação no cliente e SEO), em sessão nova.  
+**Etapa 07 — Frontend Implementation:** Em andamento desde 2026-12-10. Plano em `docs/deliverables/stage-07-implementation/implementation-plan.md` (versão 0.5); decisões IM07-01 a IM07-58 (com os complementos da IM07-48 e da IM07-49 e a correção da IM07-54), TC-04 e TC-05 aprovadas (não são o aceite do gate). **Incremento 07.0 (fundação) concluído em 2026-12-10**, commit `090f3ca`. **Incremento 07.1 (tokens em CSS e ponte tipada) concluído em 2026-12-11**, commit `40450aa`. **Incremento 07.2 (componentes do Design System) concluído em 2026-12-12**, commit `f04ade9`. **Incremento 07.3 (layout, rotas, navegação no cliente e SEO) concluído em 2026-12-16**, commits `39aed34`, `8741583` e `543e0d6`, aprovados pelo usuário; navegação interna sem recarga comprovada em teste, inclusive na volta pelo histórico (3D06-09). Pendência antes do 07.4: proposta de renomear o projeto de "Arch Studio" para "Studio Arch", com decisão e commit próprios. Próximo: Incremento 07.4 (seções em Server Components com conteúdo provisório), em sessão nova.  
 **Gate da Etapa 07 ("Build estável"):** Não avaliado. Interpretação aprovada em IM07-01.
 
 ## Evidência
@@ -43,7 +43,7 @@ Este é o único documento que declara o estado vigente das etapas e dos gates. 
   1. Orçamento especificado e revisado, mas não medido: validação na Etapa 08.
   2. O G-08 só vale com C-11 de três etapas ou mais; senão, volta ao usuário.
   3. Revisões só por leitura; correções das versões 0.8 e 0.9 sem conferência independente; verificação real na Etapa 09.
-  4. Navegação interna no cliente é requisito da Etapa 07 (3D06-09); se não puder ser cumprida, volta ao usuário antes da implementação do controle.
+  4. Navegação interna no cliente é requisito da Etapa 07 (3D06-09); se não puder ser cumprida, volta ao usuário antes da implementação do controle. *Comprovada em teste no Incremento 07.3 (IM07-54, com correção); o teste segue na suíte até o controle do 07.7.*
 - **Etapa 07:**
   - navegação no cliente com `<Link>`, sem forçar recarga;
   - teto de 220 KB com as versões reais;
@@ -76,7 +76,23 @@ Este é o único documento que declara o estado vigente das etapas e dos gates. 
 - **Desde o Incremento 07.0:** repositório Git local (branch `main`, sem remoto), `package.json` com `pnpm-lock.yaml`, configurações executáveis (TypeScript, ESLint, Prettier, Next.js, PostCSS), hooks (Husky e lint-staged) e a árvore `src/` documentada, com `app/` mínimo e as demais pastas ainda vazias.
 - **Desde o Incremento 07.1:** tokens da Etapa 02 (1.2) materializados em CSS em `src/styles/tokens/`, fontes locais, ponte tipada em `src/lib/design-tokens/`, detecção de reduced motion em `src/lib/accessibility/`, Vitest e regra local de tokens no ESLint.
 - **Desde o Incremento 07.2:** componentes `Button`, `Link` e `SkipLink` em `src/components/primitives/` e `Container`, `Section` e `Grid` em `src/components/layout/`, com testes de componente e axe (jsdom, Testing Library); utilitários e variantes em `src/styles/utilities.css`; token TC-05; fronteira interna de `components/` no ESLint; Tailwind lendo só `src/`, com teste do CSS gerado; `next dev` sem `AGENTS.md`. Os componentes ainda não são usados por nenhuma página.
-- **Ainda não existem:** layout com cabeçalho e rodapé, rotas além de `/`, SEO, seções e features, código de motion (`src/motion/`) e de 3D (`src/three/`).
+- **Desde o Incremento 07.3:**
+  - **Rotas:** `/`, `/projetos/[slug]` (dois projetos provisórios; slug desconhecido vira 404), `/privacidade`, 404, `error` e `global-error`.
+  - **Layout:** SkipLink, cabeçalho persistente com estado "topo"/"discreto", menu de telas pequenas em `<dialog>` com fallback sem JavaScript e rodapé, compostos em `src/app/_components/` com os componentes do 07.2.
+  - **Motion:** primeiro código em `src/motion/`, só o provider do cabeçalho em `motion/providers/`, sem GSAP; fronteira `app/` → só `motion/providers/`.
+  - **SEO:** metadados por página, canônicas, OpenGraph, Twitter Cards, sitemap, `robots.txt` sem `Disallow`, `noindex` (meta e `X-Robots-Tag`) enquanto a URL ou o conteúdo forem provisórios, JSON-LD com serialização segura.
+  - **Ambiente:** `NEXT_PUBLIC_SITE_URL` validada com Zod no build (`src/lib/env/`); `.env.development` e `.env.production` versionados só com `NEXT_PUBLIC_*`; URL provisória `https://arch-studio.invalid`.
+  - **Testes de ponta a ponta:** Playwright com axe em `tests/`, contra o build de produção (`pnpm test:e2e`): suíte no Chromium headless shell; testes de foco sob o cabeçalho também no WebKit 27.2. Navegadores no cache do Playwright (`~/Library/Caches/ms-playwright`, fora do Git, exceção aprovada).
+  - **Conteúdo:** só o mínimo provisório (nome "Arch Studio", dois projetos, seções da principal só com `id` e H2), com `provisorio: true` e marcadores `[CONTEÚDO: …]` visíveis.
+- **Limites do 07.3:**
+  - o Tab no `<dialog>` modal inclui a interface do navegador;
+  - foco sob o cabeçalho comprovado no WebKit 27.2 do Playwright (motor do Safari, macOS); Safari no iOS e no macOS reais continuam na Etapa 09;
+  - resto da suíte só no Chromium;
+  - o caso indexável só tem testes unitários, porque não há build indexável sem conteúdo real;
+  - `error` e `global-error` só testados por renderização;
+  - sem imagem de compartilhamento (C-15);
+  - o tipo `Organization` será revisto com o conteúdo real (`LocalBusiness`, se houver endereço, C-19).
+- **Ainda não existem:** as seis seções com conteúdo e as features (`src/features/`), o formulário de contato, código de motion além do provider do cabeçalho (GSAP) e de 3D (`src/three/`).
 
 ## Memória do projeto
 

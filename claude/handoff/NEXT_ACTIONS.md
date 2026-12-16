@@ -1,19 +1,39 @@
 # Próximas ações
 
-**Atualizado em:** 2026-12-12 (Incremento 07.2 concluído)
+**Atualizado em:** 2026-12-16 (Incremento 07.3 concluído)
 
-0. **Etapa 07 em andamento.** Plano: `docs/deliverables/stage-07-implementation/implementation-plan.md` 0.4; decisões IM07-01 a IM07-45, TC-04 e TC-05. **07.0 concluído** (commit `090f3ca`); **07.1 concluído** (commit `40450aa`); **07.2 concluído** (commit `f04ade9`).
-   - **Próximo: Incremento 07.3 — layout, rotas, navegação no cliente e SEO, em sessão nova.** Entradas: UX §§4, 7, 11; UX04-02, 05 a 07, 14; ADR-009; 3D06-09; MO05-02, 03; IM07-05; componentes do 07.2 (`src/components/`). Saída: todas as rotas respondem; navegação interna sem recarga comprovada em teste (condição 4 do G6; se falhar, volta ao usuário); metadados, sitemap, robots, canônicas e JSON-LD (plano, seções 3 e 4).
-   - **Levar para o 07.3:** `SkipLink` montado em `app/layout.tsx` como primeiro elemento focável, com `<main id="conteudo">` (UX §7.4); Playwright com axe instalado com aprovação do usuário (IM07-07), cobrindo o que o jsdom não verifica nos componentes (contraste, altura de 48 px, foco visível); cabeçalho e rodapé com `Link` (rodapé em superfície `inverse`, UX04-07, UX04-11); regra de fronteira das entradas públicas de `motion/` antes do provider do cabeçalho (IM07-10).
-   - **No começo de cada incremento:** carregar o nvm no shell (`node -v` = 26.15.0); revisar se o `eslint-config-next` já aceita o ESLint 10 (migração só com aprovação); usar os scripts do `package.json` (telemetria desligada) ou `NEXT_TELEMETRY_DISABLED=1` em comandos avulsos do Next.
+0. **Etapa 07 em andamento.** Plano: `docs/deliverables/stage-07-implementation/implementation-plan.md` 0.5; decisões IM07-01 a IM07-58 (com os complementos da IM07-48 e da IM07-49 e a correção da IM07-54), TC-04 e TC-05. **07.0 concluído** (commit `090f3ca`); **07.1 concluído** (commit `40450aa`); **07.2 concluído** (commit `f04ade9`); **07.3 concluído** (commits `39aed34`, `8741583` e `543e0d6`).
+   - **Pendência anterior ao 07.4 — renomear o projeto de "Arch Studio" para "Studio Arch".** Tratar como proposta própria, com decisão do usuário e commit separados, antes de começar o 07.4. A proposta deve levantar todas as ocorrências (conteúdo provisório em `src/content/office.ts`, testes que conferem títulos e H1, URL provisória `https://arch-studio.invalid` nos `.env` e nos testes, documentos e registros) e dizer o que muda e o que fica (por exemplo, registros históricos e decisões já aprovadas). Nada é renomeado sem aprovação.
+   - **Próximo: Incremento 07.4 — seções em Server Components com conteúdo provisório, em sessão nova**, depois da pendência acima. Entradas: UX §§5, 6, 9, 10; UX04-01, 03, 04, 09, 11, 12; IM07-02, IM07-03; ADR-005, ADR-010; P-3. Saída: as seis seções na ordem e nas superfícies aprovadas, página completa e navegável sem JavaScript, ordem de foco da UX §7.5, marcadores de conteúdo visíveis, `content:check` separado do build, imagens otimizadas (plano, seções 3 e 4).
+   - **Levar para o 07.4:**
+     - a página principal hoje tem só o H1 e as seções com `id` e H2 (`src/app/page.tsx`), e o conteúdo mínimo está em `src/content/` (`provisorio: true`);
+     - `hasProvisionalContent` (`src/content/status.ts`) decide o `noindex` junto com a URL: conteúdo novo continua provisório e marcado;
+     - descrição para buscadores e imagem de compartilhamento (C-15): hoje marcador e Twitter Card `summary`;
+     - a suíte de ponta a ponta (`pnpm test:e2e`) cobre navegação no cliente, menu, foco sob o cabeçalho, rotas, sem JavaScript, axe e SEO; seções novas entram nos testes de axe, de foco e de "sem JavaScript";
+     - links internos sempre pelo `Link` do 07.2, para manter a navegação no cliente (3D06-09).
+   - **No começo de cada incremento:**
+     - carregar o nvm no shell: `source ~/.nvm/nvm.sh && nvm use 26.15.0`; `nvm use` sem versão falha, porque o projeto tem `.node-version`, não `.nvmrc`;
+     - conferir `node -v` = 26.15.0;
+     - revisar se o `eslint-config-next` já aceita o ESLint 10 (migração só com aprovação);
+     - usar os scripts do `package.json` (telemetria desligada) ou `NEXT_TELEMETRY_DISABLED=1` em comandos avulsos do Next.
    - **Passo fixo do começo de cada incremento — conferência de segurança (IM07-44):** `pnpm audit` e as atualizações de segurança do Next 16 (avisos do Next desligados por `experimental.agentUpgrade: false`). Achado vira proposta ao usuário; atualização só com aprovação.
-   - **Cuidado conhecido:** depois de apagar uma rota usada no `next dev`, apagar `.next/dev` antes do `typecheck` (o `next dev` gera tipos de rota em `.next/dev/types`, incluídos pelo `tsconfig.json`).
+   - **Verificação padrão:** `pnpm lint`, `typecheck`, `format:check`, `build`, `test` e `test:e2e`, três vezes seguidas. O `test:e2e` faz o próprio build e sobe o servidor na porta 3100. O `pnpm test` inclui o teste de build inválido (cerca de 1 a 3 s), que não escreve em `.next/`.
+   - **Navegadores do Playwright:** Chromium headless shell (`chromium_headless_shell-1259`) e WebKit 27.2 (`webkit-2405`) em `~/Library/Caches/ms-playwright`. Atualizar o Playwright exige novo download, só com aprovação. No WebKit do macOS, os testes de teclado usam `Alt+Tab` (auxiliar `focusKeys` em `tests/fixtures/test.ts`).
+   - **Cuidados conhecidos:**
+     - depois de apagar uma rota usada no `next dev`, apagar `.next/dev` antes do `typecheck` (o `next dev` gera tipos de rota em `.next/dev/types`, incluídos pelo `tsconfig.json`);
+     - `border-transparent` gera a cor literal `#0000`; usar uma cor de superfície;
+     - textos acentuados podem sair escapados no `.js` gerado (buscas no bundle com trechos sem acento).
    - Regras de tokens ativas (IM07-27): classes só com tokens (sem `[…]`, `(…)`, números fora da escala `space.*`, frações nem classes montadas dinamicamente); primitivos e cores literais só em `src/styles/tokens/`. Limitações em `implementation-plan.md` §5. Um auxiliar de classes novo entra em `CLASS_HELPERS` do `eslint.config.mjs`.
-   - Regra de fronteira a completar antes do primeiro código de cada camada: entradas públicas de `motion/` e `three/`, GSAP e Three.js (IM07-10). Camadas internas de `components/` concluídas no 07.2 (IM07-40).
-   - Pendências registradas: provedor de e-mail (usuário, antes da Etapa 10; IM07-09); plataforma de CI (Etapa 10; IM07-18); URL real e `content:check` antes do deploy (IM07-03, IM07-05).
+   - Regra de fronteira a completar antes do primeiro código de cada camada: entrada lazy de `three/`, GSAP e Three.js (IM07-10). Concluídas: camadas internas de `components/` (07.2, IM07-40) e `motion/providers/` (07.3, IM07-50).
+   - Pendências registradas:
+     - provedor de e-mail (usuário, antes da Etapa 10; IM07-09);
+     - plataforma de CI (Etapa 10; IM07-18);
+     - URL real e `content:check` antes do deploy (IM07-03, IM07-05);
+     - tipo `Organization` do JSON-LD a rever com o conteúdo real (`LocalBusiness`, C-19);
+     - Safari real (iOS e macOS) na Etapa 09.
 1. Etapa 07 — requisitos herdados (detalhados por incremento no plano, seção 4).
    Pendências da Etapa 07 vindas da Etapa 06 (`3d-architecture.md` 1.0, seções 14 e 19):
-   - **navegação no cliente com `<Link>`:** todos os links internos, sem forçar recarga, inclusive na volta pelo histórico (3D06-09). Se não puder ser cumprida, a decisão volta ao usuário antes da implementação do controle "Parar animação" (condição 4 do G6);
+   - **navegação no cliente com `<Link>`:** todos os links internos, sem forçar recarga, inclusive na volta pelo histórico (3D06-09). Se não puder ser cumprida, a decisão volta ao usuário antes da implementação do controle "Parar animação" (condição 4 do G6). *Comprovada em teste no 07.3 (IM07-54, com correção); manter o teste verde até o 07.7;*
    - **teto de 220 KB** do pacote 3D com as versões reais. Se for ultrapassado, volta ao usuário;
    - **medição da altura real da linha do controle** em qualquer tamanho de texto, fora do foco e da leitura enquanto o controle está inativo (N-3);
    - **observação dos 48 px:** verificar se a linha pode deixar de ser reservada quando a falta de cena elegível já é conhecida no carregamento;

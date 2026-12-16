@@ -1,5 +1,44 @@
 # Histórico de alterações
 
+## 2026-12-16 — Etapa 07: Incremento 07.3 (layout, rotas, navegação no cliente e SEO) concluído
+
+- **Decisões do usuário:**
+  - IM07-46 a IM07-57, em 2026-12-12, registradas no commit `97597c2`; quatro delas com ajustes (IM07-48, 53, 55 e 56);
+  - complemento da IM07-48 (troca do "Menu" por `useSyncExternalStore`), complemento da IM07-49 (isenção de `scroll-margin-top` no cabeçalho e no SkipLink) e correção da IM07-54 (sinal (c) = `performance.timeOrigin`), em 2026-12-13;
+  - IM07-58 (testes de foco sob o cabeçalho também no WebKit), em 2026-12-16.
+- **Documentos:**
+  - `implementation-plan.md` 0.4 → 0.5: seção 5; nova seção 10, com o registro e "Por que foi feito assim — 07.3"; pendências e riscos; seções 10 a 12 renumeradas para 11 a 13;
+  - `APPROVED_DECISIONS.md`, `CURRENT_STATUS.md` (inclusive Limites) e `NEXT_ACTIONS.md` atualizados;
+  - `RISKS.md`: risco da navegação no cliente separado do risco do pacote 3D e marcado como mitigado, comprovado em teste no 07.3 (IM07-54 corrigida); referência aos riscos do plano corrigida para a seção 12;
+  - correção de transcrição na linha da IM07-57, no plano e no `APPROVED_DECISIONS.md`: o registro de 2026-12-12 dizia "escape de `<` como `<`" (o shell tinha convertido a sequência ao gravar); passou a `\u003c`, sem mudar a decisão.
+- **Versões:**
+  - `@playwright/test` 1.66.0, `@axe-core/playwright` 4.14.1 e `zod` 4.6.7, conferidas no registro;
+  - idade mínima do pnpm sem configuração explícita (padrão de 1440 min do pnpm 12.28.0), nenhuma bloqueada e nenhum script de build liberado;
+  - navegadores: Chromium headless shell 160 (210 MB) e WebKit 27.2 (329 MB), no cache do Playwright, fora do Git (exceção aprovada; cache total de 1,1 GB, com 557 MB de outros projetos intocados).
+- **Criado:**
+  - rotas `/`, `/projetos/[slug]`, `/privacidade`, 404, `error` e `global-error`;
+  - cabeçalho com estado por IntersectionObserver;
+  - menu em `<dialog>` com fallback sem JavaScript, e rodapé;
+  - metadados, sitemap, `robots.txt` sem `Disallow`, `noindex` de fonte única, JSON-LD com escape;
+  - ambiente validado no build;
+  - suíte Playwright com axe contra o build de produção;
+  - fronteira `app/` → só `motion/providers/`.
+- **Achados:**
+  - o foco no cabeçalho rolava a página: isenção aprovada;
+  - o sinal (c) antigo não distinguia recarga: correção aprovada;
+  - `scrollbar-gutter: stable` não mantém a calha com `overflow: hidden` no Chromium 160: a trava passou para o próprio diálogo;
+  - o `refine` do Zod roda após falha de formato: corrigido;
+  - a fronteira barrou um teste em `lib/` que importava `app/`: teste movido;
+  - a roda do mouse no WebKit exige o ponteiro sobre a página;
+  - o `Tab` puro não passa pelos links no WebKit do macOS: `Alt+Tab`.
+- **Verificação:**
+  - `lint`, `typecheck`, `format:check`, `build`, `test` (280 testes) e `test:e2e` (55 testes: 44 no Chromium, 11 no WebKit) com exit 0 em três execuções seguidas;
+  - controles negativos da fronteira, da hidratação, da prova da navegação, da isenção do cabeçalho, da trava da rolagem, do Zod no bundle, do build inválido, do `X-Robots-Tag` e do `Alt+Tab`;
+  - visualizações conferidas pelo usuário;
+  - documentos sem mudança nos commits de código.
+- **Commits:** `39aed34` (Bloco A), `8741583` (Bloco B) e `543e0d6` (IM07-58), todos com o hook. Este registro entra no commit seguinte, sujeito à aprovação do usuário.
+- **Próximo:** proposta de renomear o projeto de "Arch Studio" para "Studio Arch" (decisão e commit separados); depois, Incremento 07.4, em sessão nova.
+
 ## 2026-12-12 — Etapa 07: Incremento 07.2 (componentes do Design System) concluído
 
 - **Decisões do usuário:** IM07-33 a IM07-43 (destinos dos componentes, superfície inversa, variantes de hover e active, preenchimento de lacunas com tokens existentes, escolha do elemento do `Link` pelo `href` com `//…` externo, `loading`, fronteira interna de `components/`, dependências de teste, visualização temporária, utilitários); **TC-05** (`text.decoration.thickness-emphasis`, sublinhado do `Link inline` no hover); IM07-44 (`next.config.ts` com `agentRules` e `agentUpgrade` desligados); IM07-45 (Tailwind só em `src/`, exclusão do `ring` e verificação do CSS gerado).

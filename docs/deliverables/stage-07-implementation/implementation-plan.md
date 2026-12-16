@@ -1,7 +1,7 @@
 # Etapa 07 — Frontend Implementation: plano de implementação
 
-**Status:** Em andamento. Incrementos 07.0 (fundação, seção 7), 07.1 (tokens, seção 8) e 07.2 (componentes, seção 9) concluídos; próximo: 07.3.  
-**Versão:** 0.4 — 2026-12-12  
+**Status:** Em andamento. Incrementos 07.0 (fundação, seção 7), 07.1 (tokens, seção 8), 07.2 (componentes, seção 9) e 07.3 (layout, rotas, navegação no cliente e SEO, seção 10) concluídos; próximo: 07.4.  
+**Versão:** 0.5 — 2026-12-16  
 **Idioma:** pt-BR  
 **Responsável:** Frontend Architecture Agent (agente 05), coordenado pelo Project Orchestrator (agente 00), com revisão do Technical Review Agent (agente 07).
 
@@ -161,7 +161,11 @@ Aprovadas em 2026-12-10, em resposta às perguntas da Fase 1. Registro em `claud
 | IM07-54 | Critério de prova da navegação no cliente (3D06-09; condição 4 do G6), em cada caso (ida principal → projeto, volta pelo histórico, âncora de outra página `/#contato`), com os três sinais juntos: (a) marcador gravado em `window` antes do clique continua existindo; (b) nenhuma requisição com `resourceType` `document`; (c) `performance.getEntriesByType('navigation').length === 1`. Na volta, também um segundo marcador gravado na página de projeto (descarta a restauração pelo bfcache após navegação real) e `scrollY` restaurado com tolerância de 1 px (só arredondamento de subpixel; `scrollY` anterior obrigatoriamente maior que 100). Na âncora, o topo do H2 abaixo da borda inferior do cabeçalho |
 | IM07-55 | `noindex` sem bloquear o rastreamento: `robots.txt` sem `Disallow`; meta robots pela Metadata API e cabeçalho `X-Robots-Tag` por `headers()` no `next.config.ts`. **Ajuste do usuário:** o `X-Robots-Tag` segue o mesmo critério da meta robots (URL provisória ou conteúdo provisório), vindo de uma única fonte, não fixo; `error.tsx` e `global-error.tsx` também com `noindex` (404 pelo próprio Next); testes dos dois casos (indexável e não indexável) |
 | IM07-56 | `zod` 4.6.7 (MIT) no 07.3, versão exata, com a mesma conferência de idade mínima da IM07-53; módulo único de ambiente em `src/lib/env/` (`architecture-base.md` §5.5) com `NEXT_PUBLIC_SITE_URL` obrigatória e validada, importado pelo `next.config.ts` para o `pnpm build` falhar quando a variável faltar ou for inválida; valor provisório `https://arch-studio.invalid` (TLD reservado, RFC 6761), que também define "URL provisória". `.env.development` (`http://localhost:3000`) e `.env.production` (`https://arch-studio.invalid`) versionados, como exceção ao `.gitignore` da IM07-11, só com chaves `NEXT_PUBLIC_*`, com teste que barra outras chaves. **Ajuste do usuário:** o teste de build inválido prova que falha antes de escrever em `.next/` (ou usa pasta isolada), não afeta o build da verificação e tem o tempo acrescentado informado |
-| IM07-57 | JSON-LD (UX04-14) com tipos do schema.org V30.1: `Organization` (não há tipo para escritório de arquitetura; `ProfessionalService` está descontinuado) e `WebSite` na principal; `CreativeWork` e `BreadcrumbList` (`ListItem`) nas páginas de projeto. Serialização com `JSON.stringify` e escape de `<` como `<` (guia JSON-LD do Next.js 16.5.1, `node_modules/next/dist/docs/app/guides/json-ld.md`), também de `>`, `&`, U+2028 e U+2029; teste com `</script>` no conteúdo |
+| IM07-57 | JSON-LD (UX04-14) com tipos do schema.org V30.1: `Organization` (não há tipo para escritório de arquitetura; `ProfessionalService` está descontinuado) e `WebSite` na principal; `CreativeWork` e `BreadcrumbList` (`ListItem`) nas páginas de projeto. Serialização com `JSON.stringify` e escape de `<` como `\u003c` (guia JSON-LD do Next.js 16.5.1, `node_modules/next/dist/docs/app/guides/json-ld.md`), também de `>`, `&`, U+2028 e U+2029; teste com `</script>` no conteúdo |
+| IM07-48 (complemento) | A troca `Link` → `Button` do "Menu" depois da hidratação usa `useSyncExternalStore` (valor do servidor `false`, do cliente `true`), sem efeito e sem `setState`. Substitui o `requestAnimationFrame` dentro do `useEffect`, que satisfazia a regra `react-hooks/set-state-in-effect` mas contornava a intenção dela. O controle negativo da hidratação foi repetido: com o valor do cliente forçado no servidor, os testes do menu falham com o erro de hidratação do React (#418) |
+| IM07-49 (complemento) | Isenção do desconto no próprio cabeçalho e no `SkipLink`: `scroll-margin-top` negativo, de mesmo valor do `scroll-padding-top`, em `:where(header *, [href="#conteudo"])`. Motivo: com a página rolada, dar foco a um elemento do cabeçalho fixo fazia o navegador rolar a página para cima, para "revelá-lo" da faixa descontada (de 600 para 232 px em tela larga e para 170 px em tela estreita, teste de 2026-12-12), o que também abria o menu com a página no topo. Teste de regressão nas duas larguras |
+| IM07-54 (correção) | O sinal (c) passa a ser "`performance.timeOrigin` igual ao gravado antes da navegação", no lugar de "`performance.getEntriesByType('navigation').length === 1`". Motivo: o controle negativo com navegação real (recarga) mostrou que o critério anterior não distingue recarga, porque cada documento novo também começa com uma entrada de navegação; a origem de tempo é própria de cada documento. Com recarga, o novo (c) falhou na ida e na volta, junto com (a) e (b). Os sinais (a) e (b), o segundo marcador contra o bfcache e a tolerância de 1 px na rolagem continuam como aprovados |
+| IM07-58 | Testes de foco sob o cabeçalho (`tests/foco-cabecalho.spec.ts`) também no WebKit do Playwright (WebKit 27.2, revisão `webkit-2405`, mesmo Playwright 1.66.0), nas duas larguras (1280×720 e 390×844), com Shift+Tab subindo a página e foco no cabeçalho com a página rolada; o resto da suíte continua só no Chromium (amplia a IM07-53). No WebKit do macOS, `Alt+Tab` e `Alt+Shift+Tab` no lugar de `Tab` e `Shift+Tab`. Controle negativo: com `Tab` puro no WebKit, 0 de 13 links recebem foco (o foco fica no `<body>`) e os 6 testes de teclado do arquivo falham. Commit separado `test(07.3)` |
 
 IM07-21 a IM07-32 e TC-04 foram aprovados pelo usuário em 2026-12-11, em resposta à Fase 1 do Incremento 07.1. A IM07-28 foi aprovada como mudança de pilha registrada como TC-04, não como IM; a IM07-23 é interpretação, sem TC.
 
@@ -171,10 +175,12 @@ IM07-44 e IM07-45 foram aprovados pelo usuário em 2026-12-12, na parada da visu
 
 IM07-46 a IM07-57 foram aprovados pelo usuário em 2026-12-12, em resposta à Fase 1 do Incremento 07.3: IM07-46, 47, 49, 50, 51, 52, 54 e 57 como propostos; IM07-48, 53, 55 e 56 com os ajustes registrados na tabela. Nenhum token novo: o desconto do cabeçalho usa só `space.*` (sem TC-06).
 
+Os complementos da IM07-48 e da IM07-49 e a correção da IM07-54 foram aprovados pelo usuário em 2026-12-13, na revisão do Bloco A do 07.3. A IM07-58 foi aprovada pelo usuário em 2026-12-16, depois do commit do Bloco B, com o download do WebKit. As linhas originais da IM07-48, da IM07-49 e da IM07-54 ficam como aprovadas em 2026-12-12; o complemento ou a correção prevalece no que altera.
+
 **Limitações aceitas do 07.3** (aprovadas com as decisões; entram também no registro do incremento):
 
 - o Tab dentro do `<dialog>` modal nativo inclui a interface do navegador no ciclo (o resto da página fica inerte);
-- o `scroll-padding` na rolagem que acompanha o foco não tem garantia no Safari; comprovação na Etapa 09, com WebKit;
+- o `scroll-padding` na rolagem que acompanha o foco: comprovado no WebKit 27.2 do Playwright (motor do Safari, macOS); Safari no iOS e no macOS reais continuam na Etapa 09 (redação aprovada pelo usuário em 2026-12-16, IM07-58; antes: "sem garantia no Safari; comprovação na Etapa 09, com WebKit");
 - o download só do Chromium headless shell (`--only-shell`) impede depurar os testes com o navegador visível;
 - o tipo `Organization` do JSON-LD será revisto com o conteúdo real (`LocalBusiness`, se houver endereço divulgado, C-19).
 
@@ -199,7 +205,7 @@ Fontes: registro npm (`registry.npmjs.org`; `pnpm view`, consultado em 2026-12-1
 | typescript | 6.0.3 | última da linha 6.0; latest 7.0.2 descartado (IM07-14) |
 | tailwindcss / @tailwindcss/postcss | 4.3.5 | |
 | postcss | 8.5.34 | |
-| eslint | **9.39.5** | não a 10.16.0: ver abaixo e risco da seção 11 (IM07-19) |
+| eslint | **9.39.5** | não a 10.16.0: ver abaixo e risco da seção 12 (IM07-19) |
 | eslint-config-next | 16.5.1 | peer `eslint >=9.0.0`, `typescript >=4.8.4 <6.1.0` |
 | eslint-plugin-boundaries | 7.4.5 | peer `eslint >=6.0.0`; compatível, sem necessidade de `no-restricted-imports` |
 | eslint-config-prettier | 10.2.0 | |
@@ -208,7 +214,7 @@ Fontes: registro npm (`registry.npmjs.org`; `pnpm view`, consultado em 2026-12-1
 | @types/react / @types/react-dom | 19.3.3 / 19.3.0 | |
 | @types/node | **26.6.11** | não a 26.6.12, publicada em 2026-12-10 e bloqueada pela idade mínima de publicação do pnpm; a 26.6.12 exigia exceção num `pnpm-workspace.yaml`, que foi apagado (decisão do usuário) |
 
-**ESLint 10 incompatível (IM07-19).** O `eslint-config-next` 16.5.1 depende de `eslint-plugin-react` 7.37.5 (peer até `^9.7`), `eslint-plugin-import` 2.32.0 (até `^9`) e `eslint-plugin-jsx-a11y` 6.10.2 (até `^9`). Fixada a maior versão compatível, 9.39.5. O registro marca essa versão como "no longer supported"; mantida por decisão do usuário (risco na seção 10).
+**ESLint 10 incompatível (IM07-19).** O `eslint-config-next` 16.5.1 depende de `eslint-plugin-react` 7.37.5 (peer até `^9.7`), `eslint-plugin-import` 2.32.0 (até `^9`) e `eslint-plugin-jsx-a11y` 6.10.2 (até `^9`). Fixada a maior versão compatível, 9.39.5. O registro marca essa versão como "no longer supported"; mantida por decisão do usuário (risco na seção 12).
 
 **Scripts de build de dependências (IM07-17).** Nenhuma dependência pediu para rodar script de instalação (`node_modules/.modules.yaml` sem builds ignorados; `sharp` 0.35.6, `@tailwindcss/oxide` e `unrs-resolver` sem script de instalação no registro). Nada foi liberado.
 
@@ -363,13 +369,142 @@ O JSX compilou nos testes sem `@vitejs/plugin-react` e sem mudança no `tsconfig
 - O teste do CSS gerado compila `globals.css` com o mesmo plugin do build, não lê a saída do `.next`.
 - `experimental.agentUpgrade: false` desliga os avisos de atualização e de segurança do Next (compensado pela conferência no começo de cada incremento).
 
-## 10. Pendências
+## 10. Registro do Incremento 07.3 — layout, rotas, navegação no cliente e SEO (concluído em 2026-12-16)
+
+**Commits**, todos aprovados pelo usuário, com o hook (lint-staged e `tsc --noEmit`, exit 0):
+
+| Commit | Data | Conteúdo |
+|---|---|---|
+| `97597c2` — `docs(07.3): registra as decisões IM07-46 a IM07-57` | 2026-12-12 | Só registros (Fase 2) |
+| `39aed34` — `feat(07.3): layout, rotas, menu, cabeçalho e prova da navegação no cliente` | 2026-12-15 | Bloco A: código, configuração e testes (35 arquivos) |
+| `8741583` — `feat(07.3): SEO, metadados, robots, sitemap, JSON-LD e ambiente validado` | 2026-12-16 | Bloco B: código, configuração e testes (38 arquivos) |
+| `543e0d6` — `test(07.3): foco sob o cabeçalho também no WebKit (IM07-58)` | 2026-12-16 | Configuração e testes (3 arquivos) |
+
+Os registros desta seção entram no commit seguinte.
+
+**Decisões:** IM07-46 a IM07-57 (seção 5), aprovadas em 2026-12-12; complementos da IM07-48 e da IM07-49 e correção da IM07-54, aprovados em 2026-12-13; IM07-58, aprovada em 2026-12-16. Nenhum token novo (sem TC-06) e nenhum ADR novo.
+
+**Ambiente e conferências do começo do incremento:** macOS 27.2 (arm64), Node 26.15.0 pelo nvm, pnpm 12.28.0. `pnpm audit` sem vulnerabilidades conhecidas; Next 16.5.1 é o latest, com todos os avisos de segurança do repositório do Next corrigidos até a 16.4.5. ESLint 10 reconferido: continua incompatível (`eslint-config-next` 16.5.1; mantido o 9.39.5).
+
+**Idade mínima de publicação do pnpm (ajuste da IM07-53):** não há configuração explícita (sem `pnpm-workspace.yaml`, sem `.npmrc` no projeto ou no usuário, sem configuração global nem variável `PNPM_CONFIG_*`). Vale o padrão do pnpm 12.28.0: `minimumReleaseAge` de 1440 min, não estrito.
+
+**Versões instaladas** (registro npm, `pnpm view`, imediatamente antes de cada instalação; `pnpm add -E`, sem `--force` nem overrides; nenhuma bloqueada pela idade mínima, nenhuma exceção; lockfile aprovado pela política de cadeia de suprimentos; nenhuma dependência pediu script de build):
+
+| Pacote | Versão | Publicação | Licença | Tipo | Motivo |
+|---|---|---|---|---|---|
+| @playwright/test | 1.66.0 | 2026-12-10 (cerca de 47 h antes da instalação) | Apache-2.0 | desenvolvimento | Ponta a ponta contra o build de produção (IM07-53) |
+| @axe-core/playwright | 4.14.1 | 2026-11-24 | MPL-2.0 | desenvolvimento | axe com contraste real |
+| zod | 4.6.7 | 2026-10-12 | MIT | produção (só build e servidor) | Validação do ambiente (IM07-56) |
+
+**Navegadores do Playwright** (fora do Git, exceção aprovada; `~/Library/Caches/ms-playwright`):
+
+| Item | Tamanho real | Origem |
+|---|---|---|
+| `chromium_headless_shell-1259` (Chrome Headless Shell 160.0.8195.19) | 210 MB | `playwright install --only-shell chromium` (IM07-53) |
+| `ffmpeg-1013` | 2,9 MB | Junto com o Chromium |
+| `webkit-2405` (WebKit 27.2) | 329 MB (84,7 MiB baixados) | `playwright install webkit` (IM07-58) |
+
+O cache já tinha 557 MB de outros projetos (`chromium-1243`, `chromium_headless_shell-1243`, `ffmpeg-1011` e uma pasta `b`), que ficaram intocados. Total depois do 07.3: 1,1 GB.
+
+**Criado ou alterado:**
+
+- Rotas: `src/app/page.tsx`, `projetos/[slug]/page.tsx` (`generateStaticParams`, `dynamicParams = false`), `privacidade/page.tsx`, `not-found.tsx`, `error.tsx`, `global-error.tsx`, `sitemap.ts` e `robots.ts`; `layout.tsx` com SkipLink, provider, cabeçalho, `<main id="conteudo">`, rodapé e metadados comuns.
+- `src/app/_components/`: `site-header.tsx`, `header-frame.tsx`, `mobile-menu.tsx`, `anchor-focus.tsx`, `site-footer.tsx`, `navigation.ts` e `json-ld.tsx`. `src/app/_seo/site-indexing.ts`: fonte única da decisão de indexação.
+- `src/motion/providers/header-state-provider.tsx`: primeiro arquivo de `motion/`, com a fronteira `app/` → só `motion/providers/` fechada antes (IM07-50).
+- `src/content/office.ts`, `projects.ts` e `status.ts`; `src/types/content.ts`.
+- `src/lib/env/` (`public-env-schema.ts`, `public-env.ts`) e `src/lib/seo/` (`indexing.ts`, `metadata.ts`, `json-ld.ts`).
+- `globals.css`: `scroll-padding-top`, isenção do cabeçalho e do SkipLink, `scrollbar-gutter: stable` e foco sem anel nos destinos com `tabindex="-1"`.
+- `next.config.ts`: importa a decisão de indexação (o que valida o ambiente ao carregar a configuração) e devolve as regras de `headers()`.
+- `.env.development` e `.env.production` versionados; `.gitignore` com as duas exceções e `blob-report/`.
+- `eslint.config.mjs`: elemento `motion-providers` e políticas. `package.json`: script `test:e2e`, três dependências. `playwright.config.ts`: projetos `chromium` (suíte inteira) e `webkit` (só foco sob o cabeçalho), `webServer` com `pnpm build && pnpm start -p 3100`.
+- Testes do Vitest: provider, ambiente (schema, arquivos `.env`, fronteira com o cliente, build inválido), indexação, `headers()` do `next.config.ts`, metadados, JSON-LD, componente `JsonLd` e páginas de erro.
+- Testes do Playwright em `tests/`: `navegacao-cliente`, `menu`, `menu-rolagem`, `foco-cabecalho`, `rotas`, `sem-javascript`, `acessibilidade`, `seo` e `bundle-cliente`, com a fixture `tests/fixtures/test.ts`, que reprova qualquer erro de console ou exceção na página.
+- Removidos os `.gitkeep` de `src/content/`, `src/motion/providers/` e `src/types/`.
+
+**Ajustes e achados durante o incremento:**
+
+- **Foco no cabeçalho rolava a página** (complemento da IM07-49). Também era a causa de o menu abrir com a página no topo: o clique foca o "Menu", que fica no cabeçalho.
+- **`scrollbar-gutter: stable` não mantém a calha com `overflow: hidden` no `html`** (Chromium 160, barra clássica de 16 px: largura útil de 374 para 390 px com e sem a propriedade). A trava da rolagem com o menu aberto passou a ser o próprio `<dialog>` em tela cheia como contêiner de rolagem, com `overscroll-contain`; a página de trás não perde a barra e não há deslocamento lateral. `scrollbar-gutter: stable` ficou para igualar a largura útil entre páginas curtas e longas. Controle: sem o `overscroll-contain`, a roda sobre o menu rola a página de 200 para 1000 px.
+- No Chromium headless do macOS a barra de rolagem tem largura zero; o teste da trava força a barra clássica (`--hide-scrollbars` desligado e `::-webkit-scrollbar` de 16 px).
+- **`border-transparent` gera `#0000`**, cor literal; o divisor do cabeçalho no estado "topo" usa `border-surface-canvas`.
+- **Troca do "Menu"**: primeiro com `requestAnimationFrame` dentro do `useEffect` (a regra `react-hooks/set-state-in-effect` barra `setState` direto); trocada por `useSyncExternalStore` a pedido do usuário (complemento da IM07-48).
+- **Sinal (c) da prova não discriminava recarga** (correção da IM07-54).
+- **Regra `document-title` do axe** desligada no Bloco A (sem `<title>` até a Metadata API) e religada no Bloco B.
+- **Filtro de console no 404:** o Chromium registra a resposta 404 do próprio documento como erro de console; só essa mensagem é retirada, nos testes de 404.
+- **`refine` do Zod roda mesmo depois de o formato falhar**: com valor vazio, o `new URL` lançava `TypeError` cru em vez da mensagem. Corrigido com `URL.canParse` antes.
+- **Precedência do valor vazio:** a variável do processo, mesmo vazia, prevalece sobre o `.env.production`; o caso "vazia" cobre a falta no build, e "ausente" fica no teste do schema.
+- **Imports no `next.config.ts`:** caminhos relativos para `src/` funcionaram; nenhuma regra mudou.
+- **Fronteira barrou um teste meu** em `lib/seo/` que importava o componente de `app/`; o teste de renderização foi para `app/_components/json-ld.test.tsx`, sem mudar a regra.
+- **Marcador acentuado no bundle:** "Ambiente inválido" só aparecia nos source maps (no `.js` o acento sai escapado); a busca no bundle usa trechos sem acento.
+- **Canônica da raiz:** o Next emite `https://arch-studio.invalid`, sem a barra final; sitemap e JSON-LD usam `https://arch-studio.invalid/`. É a mesma URL.
+- **Roda do mouse no WebKit:** o ponteiro começa fora da página e a roda não rola; o teste da altura do cabeçalho move o ponteiro para a página antes (só no teste; a asserção não mudou).
+- **`nvm use` sem versão** falha (o projeto tem `.node-version`, não `.nvmrc`); os comandos usam `nvm use 26.15.0`.
+
+**Provas e controles negativos** (arquivos temporários apagados e arquivos alterados restaurados e conferidos com `cmp`; nenhum resto no `git status`):
+
+| Prova | Resultado |
+|---|---|
+| Fronteira de `motion/` (IM07-50) | Imports de `app/` para dentro de `motion/` (fora de `providers/`): 2 erros no `pnpm lint` ("no policy allowing dependencies from elements of type "app" to elements of type "motion""); `app` → `providers`, `providers` → `motion` e `feature` → os dois passaram |
+| Hidratação do menu (IM07-48 e complemento) | Valor do cliente forçado no servidor: testes do menu falharam com `Minified React error #418`, com o `useEffect` e de novo com o `useSyncExternalStore` |
+| Prova da navegação no cliente (IM07-54) | Navegação real com recarga: ida `{"a":[false],"b":1,"c_novo":false,"c_antigo":1}`; volta `{"a":[false,false],"b":2,"c_novo":false,"c_antigo":1}`. (a), (b) e o novo (c) detectam a recarga; o (c) antigo não |
+| Foco no cabeçalho com a página rolada (IM07-49) | Sem a isenção: `scrollY` de 600 para 232 (1280 px) e 170 (390 px); com ela, fica em 600 |
+| Trava da rolagem do menu | Sem `overscroll-contain`, a roda rola a página de 200 para 1000 px; com ele, fica em 200 |
+| Zod fora do bundle do cliente (IM07-56) | Import proposital da validação num Client Component: o teste de fronteira falhou e a busca em `.next/static` encontrou 7 marcadores em vez de nenhum. Sem ele, 0 em `.next/static` e os 5 em `.next/server` (controle positivo) |
+| Build inválido (IM07-56) | Valor vazio, sem protocolo e com caminho: exit diferente de zero, "Failed to load next.config.ts" e a mensagem do Zod; impressão digital completa de `.next/` (caminhos, tamanhos e datas) igual antes e depois. Tempo acrescentado: cerca de 0,8 s com cache aquecido, 2,6 s a frio |
+| `X-Robots-Tag` nos dois casos (IM07-55) | `next.config.ts` real com a decisão substituída: não indexável → `noindex` em `/:path*`; indexável → nenhuma regra |
+| `Alt+Tab` no WebKit (IM07-58) | `Tab` puro: 0 de 13 links focados no WebKit (13 de 13 no Chromium); com o auxiliar forçado a `Tab`, os 6 testes de teclado do WebKit falharam |
+
+**Verificação final** (resultado real, 2026-12-16, três execuções seguidas, depois do controle negativo do `Alt+Tab`):
+
+| Verificação | Resultado |
+|---|---|
+| `pnpm lint`, `typecheck`, `format:check`, `build` | exit 0 nas três; build com 8 páginas estáticas |
+| `pnpm test` | exit 0 nas três; 24 arquivos, 280 testes |
+| `pnpm test:e2e` | exit 0 nas três; 55 testes (44 no Chromium, 11 no WebKit), de 6,0 a 6,9 s, sem novas tentativas (`retries: 0`) |
+| Etapas anteriores | Bloco A: 14 arquivos e 236 testes no Vitest, 31 de ponta a ponta. Bloco B: 280 e 40. Cada etapa também com três execuções seguidas |
+| Visualização | Bloco A e Bloco B no build de produção (`pnpm start`), páginas principal, de projeto, privacidade e 404, em tela larga e estreita, conferidas pelo usuário; servidor parado depois do ok |
+| Documentos | Nenhum documento mudou nos commits de código (`git diff --quiet HEAD` em `docs/`, `claude/`, `CLAUDE.md` e `README.md`) |
+
+**Limitações conhecidas** (além das aceitas na seção 5):
+
+- O caso indexável (sem meta robots e sem `X-Robots-Tag`) é provado só nos testes unitários da decisão e do `next.config.ts`: não há build indexável sem conteúdo real.
+- `error.tsx` e `global-error.tsx` são testados só por renderização no Vitest: não há como provocá-las no build de produção sem uma rota de teste.
+- Sem imagem de compartilhamento (C-15, 07.4): Twitter Card `summary`.
+- O 404 sai com duas metas `noindex` (a do critério e a injetada pelo Next); a do Next continua no caso indexável.
+- O auxiliar `focusKeys` depende da plataforma: `Alt+Tab` só no WebKit do macOS; em outro sistema, `Tab`.
+- O WebKit roda só os testes de foco sob o cabeçalho; o resto da suíte, só no Chromium. Safari real (iOS e macOS) na Etapa 09.
+- O teste da trava da rolagem depende de opções do Chromium (`--hide-scrollbars` desligado) e só roda nele.
+
+### Por que foi feito assim — 07.3
+
+**Exceções ao Server First.** Tudo começa como Server Component; um arquivo só vira Client quando precisa de algo que só existe no navegador. São seis exceções, cada uma com o motivo registrado. Duas são obrigatórias no Next: `error.tsx` e `global-error.tsx` são error boundaries do React, que capturam erros durante a renderização e guardam estado no navegador, o que só existe no cliente; o `global-error` ainda substitui o layout raiz quando ele falha. As outras quatro usam APIs do navegador: o provider do cabeçalho (IntersectionObserver), a moldura do cabeçalho (aplica o estado), o menu (`showModal()`) e o foco no heading de destino (escuta cliques). O conteúdo do cabeçalho continua Server e entra na moldura como `children`, então o JavaScript enviado é só o mínimo. Metadados, JSON-LD, sitemap e robots são todos Server.
+
+**Menu e fallback sem JavaScript.** O `<dialog>` com `showModal()` entrega de graça o que uma implementação própria teria de refazer e testar: fundo inerte, `Esc`, camada superior e devolução do foco ao botão que abriu. O servidor renderiza "Menu" como link para a navegação do rodapé, que tem as mesmas âncoras, então o site funciona sem JavaScript. Depois da hidratação ele vira botão. A troca usa `useSyncExternalStore`: no servidor e na hidratação o valor é `false` e no cliente, `true`. O React faz a troca numa renderização à parte, sem divergência de hidratação, e sem `useEffect` com `setState`, que a regra do React desaconselha. A trava da rolagem é o próprio diálogo como contêiner com `overscroll-contain`, e não `overflow: hidden` no `html`, porque a barra de rolagem sumiria e a página andaria para o lado.
+
+**Desconto do cabeçalho via CSS.** `scroll-padding-top` no `html` informa ao navegador que a faixa do topo está coberta, e vale para âncora, `scrollIntoView` e a rolagem que acompanha o foco (técnica W3C C43, critério 2.4.11 da WCAG). Não precisa de JavaScript, de cálculo por quadro nem de token novo: é `space.20` (altura do cabeçalho) mais `space.4` de folga. O próprio cabeçalho fica dentro da faixa descontada, então o navegador tentava "revelá-lo" e rolava a página quando ele recebia foco. Um `scroll-margin-top` negativo de mesmo valor anula o desconto só no cabeçalho e no SkipLink. O teste mede o resultado nos dois motores, Chromium e WebKit.
+
+**Provider do cabeçalho com IntersectionObserver.** O cabeçalho só precisa saber se a página está no topo. Uma sentinela invisível no topo, observada pelo IntersectionObserver, responde isso: o navegador avisa quando ela entra ou sai da tela, sem ouvir o evento de rolagem e sem cálculo a cada quadro (P-2). O servidor já envia o estado "topo", que é também o estado sem JavaScript. A transição usa o token de duração, que vai a 0 ms sob reduced motion só pelo CSS. O provider fica em `motion/providers/`, a única parte de `motion/` que `app/` pode importar, e essa regra foi fechada e provada antes do primeiro arquivo.
+
+**Critério de prova da navegação no cliente.** Para provar "sem recarga" não basta ver a URL mudar. São três sinais independentes juntos: (a) um marcador gravado em `window` antes do clique continua lá, ou seja, é o mesmo documento; (b) o navegador não fez nenhuma requisição de documento; (c) `performance.timeOrigin`, a origem de tempo do documento, não mudou. O (c) original contava entradas de navegação, e o controle negativo com recarga mostrou que ele não distinguia nada, porque todo documento novo começa com uma entrada; por isso foi trocado. Na volta pelo histórico, um segundo marcador, gravado na página de projeto, descarta o bfcache, que poderia devolver a página antiga com o primeiro marcador. A rolagem restaurada é conferida com 1 px de tolerância, só para arredondamento de subpixel. A prova vale porque o mesmo teste falha quando há recarga.
+
+**Escolha dos navegadores.** A suíte roda no Chromium headless shell, a versão mais leve (210 MB), porque a prova principal é do roteador do Next, não do motor. O ponto que dependia do motor era o `scroll-padding` na rolagem do foco, sem garantia documentada no Safari. Por isso só os testes de foco sob o cabeçalho também rodam no WebKit (329 MB), o motor do Safari, nas duas larguras e com Shift+Tab subindo a página. No WebKit do macOS o `Tab` sozinho não passa pelos links (preferência do sistema), então os testes usam `Alt+Tab`. O controle negativo mostrou isso: com `Tab` puro, 0 de 13 links receberam foco e os testes falharam. Safari real, no iOS e no macOS, fica para a Etapa 09.
+
+**`noindex` sem `Disallow`.** Se o `robots.txt` bloquear o rastreamento, o buscador não baixa a página e não vê o `noindex`; ainda pode indexar a URL só pelos links que apontam para ela. Por isso o `robots.txt` libera tudo, e o `noindex` vai pela meta robots (HTML) e pelo cabeçalho HTTP `X-Robots-Tag` (cobre também o sitemap e o que não é HTML). As duas saem de uma única decisão: URL provisória (`.invalid`) ou conteúdo provisório → não indexável. Quando o site for indexável, nenhuma das duas é enviada, em vez de mandar "index", que é o padrão. A decisão mora em `app/_seo/`, a raiz de composição, porque `lib/` não pode importar `content/`.
+
+**Validação do ambiente no build.** Variáveis `NEXT_PUBLIC_*` são embutidas no JavaScript na hora do build; uma URL errada só apareceria depois, em produção, nas canônicas e no sitemap. O `next.config.ts` importa o módulo que valida `NEXT_PUBLIC_SITE_URL` com o Zod, então o `pnpm build` falha ao carregar a configuração, com a mensagem do Zod, antes de escrever qualquer arquivo em `.next/`. O teste prova isso comparando a impressão digital da pasta antes e depois. O Zod roda só no build e no servidor: nenhum Client Component importa o módulo, e o bundle do cliente é varrido em busca dele, com um controle positivo no bundle do servidor. Os `.env` versionados só podem ter chaves `NEXT_PUBLIC_*`, e um teste barra qualquer outra.
+
+**Escape do JSON-LD.** O JSON-LD vai dentro de `<script type="application/ld+json">`, e `JSON.stringify` não escapa `<`. Um título com `</script>` fecharia a tag e permitiria injetar HTML (XSS). O guia de JSON-LD do Next recomenda escapar o `<` como `\u003c`; por cautela, ampliamos o escape para `>` (`\u003e`), `&` (`\u0026`) e os separadores U+2028 e U+2029, que o guia não exige. As sequências `\uXXXX` são JSON válido: o buscador lê o texto original. O teste usa `</script><script>` no conteúdo e confere que sai uma única tag `<script>` e que o `JSON.parse` devolve o objeto original.
+
+## 11. Pendências
 
 | Pendência | Destino |
 |---|---|
-| Completar a regra de fronteira: entradas públicas de `motion/` e `three/`, imports de GSAP e Three.js (camadas internas de `components/` concluídas no 07.2) | Antes do primeiro código de cada camada (IM07-10) |
+| Renomear o projeto de "Arch Studio" para "Studio Arch" (nome provisório da IM07-52 e demais ocorrências) | Antes do 07.4, como proposta própria do usuário, com decisão e commit separados |
+| Completar a regra de fronteira: entrada lazy de `three/`, imports de GSAP e Three.js (camadas internas de `components/` concluídas no 07.2; `motion/providers/` no 07.3) | Antes do primeiro código de cada camada (IM07-10) |
 | Conferência de segurança: `pnpm audit` e atualizações de segurança do Next 16 (avisos do Next desligados, IM07-44) | Começo de cada incremento; atualização só com aprovação do usuário |
-| Verificação automática de contraste, altura de 48 px e foco visível dos componentes (o jsdom não verifica) | 07.3 (Playwright com axe) e Etapa 09 |
+| Verificação automática de contraste, altura de 48 px e foco visível: **feita no 07.3** (Playwright com axe, Chromium; foco sob o cabeçalho também no WebKit). Falta o Safari real (iOS e macOS) | Etapa 09 |
+| Imagem de compartilhamento e descrição para buscadores (C-15); hoje Twitter Card `summary` e descrição como marcador | 07.4 e conteúdo do escritório |
+| Tipo `Organization` do JSON-LD: rever com o conteúdo real (`LocalBusiness`, se houver endereço divulgado, C-19) | Conteúdo do escritório |
 | Largura total do `Button` em telas pequenas, se o formulário pedir | 07.5, como proposta |
 | Revisão da compatibilidade do `eslint-config-next` com o ESLint 10 (reconferida no 07.2: ainda incompatível) | Começo de cada incremento; migração só com aprovação do usuário |
 | Provedor real de e-mail | Usuário, antes da Etapa 10 (IM07-09) |
@@ -379,7 +514,7 @@ O JSX compilou nos testes sem `@vitejs/plugin-react` e sem mudança no `tsconfig
 | C-11 (número de etapas do método) | Escritório; condição 2 do G6 |
 | Estabilidade das View Transitions no framework | 07.6 (condição de MO05-01) |
 
-## 11. Riscos
+## 12. Riscos
 
 | Risco | Mitigação |
 |---|---|
@@ -393,13 +528,15 @@ O JSX compilou nos testes sem `@vitejs/plugin-react` e sem mudança no `tsconfig
 | URL provisória em canônicas e sitemap | IM07-05: `noindex` e checagem antes do deploy |
 | Sem CI remoto até a Etapa 10 | Hooks locais e critério 2 do gate (três execuções seguidas) |
 | Pacote 3D acima de 220 KB com as versões reais | Medição no 07.7; volta ao usuário (risco 1 do G6) |
-| Navegação no cliente não cumprida | Teste no 07.3; volta ao usuário antes do controle (condição 4 do G6) |
+| Navegação no cliente não cumprida | **Comprovada em teste no 07.3** (IM07-54, com correção): ida, volta pelo histórico e âncora de outra página; o teste continua na suíte e reprova regressões antes do controle do 07.7 (condição 4 do G6) |
 | Implementação do 3D antes do C-11 | IM07-04: cena parametrizada, testada com 3 e 5 etapas |
 | `experimental.agentUpgrade: false` desliga os avisos de atualização e de segurança do Next | Conferência de segurança no começo de cada incremento (IM07-44; `NEXT_ACTIONS.md`) |
-| Testes de componente em jsdom não verificam contraste, layout nem foco visível | Visualização aprovada no 07.2; Playwright com axe no 07.3; QA na Etapa 09 |
+| Testes de componente em jsdom não verificam contraste, layout nem foco visível | Visualização aprovada no 07.2; Playwright com axe no 07.3 (feito); QA na Etapa 09 |
+| Ponta a ponta só no Chromium, exceto os testes de foco sob o cabeçalho (WebKit, IM07-58) | Safari real (iOS e macOS) e demais navegadores na Etapa 09 |
+| Navegadores do Playwright fora do Git (1,1 GB no cache, inclusive 557 MB de outros projetos) | Exceção aprovada; caminho e tamanhos registrados na seção 10 |
 | Revisão pelo mesmo assistente que implementa | Gate decidido pelo usuário, que pode pedir revisão independente |
 
-## 12. Histórico
+## 13. Histórico
 
 | Versão | Data | Alterações |
 |---|---|---|
@@ -409,3 +546,4 @@ O JSX compilou nos testes sem `@vitejs/plugin-react` e sem mudança no `tsconfig
 | 0.3 | 2026-12-11 | Incremento 07.1 concluído (commit `40450aa`): decisões IM07-21 a IM07-32 e TC-04 (seção 5), limitações da regra de tokens, versões instaladas, registro e verificação do 07.1 (seção 8), pendências do teste do hook no cliente e dos `@utility` de foco e grade. Seções 8 a 10 renumeradas para 9 a 11 |
 | 0.4 | 2026-12-12 | Incremento 07.2 concluído (commit `f04ade9`): decisões IM07-33 a IM07-45 e TC-05 (seção 5), defeito do CSS gerado registrado (seção 8, final), versões instaladas, registro, verificação e limitações do 07.2 (seção 9), pendências e riscos atualizados. Seções 9 a 11 renumeradas para 10 a 12 |
 | 0.4 (ajuste) | 2026-12-12 | Incremento 07.3, Fase 2: decisões IM07-46 a IM07-57 registradas na seção 5 (IM07-48, 53, 55 e 56 com ajustes do usuário) e limitações aceitas do 07.3. Sem TC-06. Nenhum código |
+| 0.5 | 2026-12-16 | Incremento 07.3 concluído (commits `39aed34`, `8741583` e `543e0d6`): complementos da IM07-48 e da IM07-49, correção da IM07-54 e IM07-58 (seção 5); limitação do Safari reescrita ("comprovado no WebKit 27.2 do Playwright"); registro, versões, navegadores, provas, verificação, limitações e "Por que foi feito assim — 07.3" (seção 10); pendências e riscos atualizados. Seções 10 a 12 renumeradas para 11 a 13; referências ao risco do ESLint corrigidas para a seção 12; transcrição do escape na linha da IM07-57 corrigida (o registro de 2026-12-12 dizia "escape de `<` como `<`"; a decisão aprovada é `\u003c`), sem mudar a decisão |
