@@ -1,7 +1,7 @@
 # Etapa 07 — Frontend Implementation: plano de implementação
 
-**Status:** Em andamento. Incrementos 07.0 (fundação, seção 7), 07.1 (tokens, seção 8), 07.2 (componentes, seção 9) e 07.3 (layout, rotas, navegação no cliente e SEO, seção 10) concluídos; próximo: 07.4.  
-**Versão:** 0.5 — 2026-12-16  
+**Status:** Em andamento. Incrementos 07.0 (fundação, seção 7), 07.1 (tokens, seção 8), 07.2 (componentes, seção 9) e 07.3 (layout, rotas, navegação no cliente e SEO, seção 10) concluídos; renomeação para "Studio Arch" concluída (IM07-59); próximo: 07.4.  
+**Versão:** 0.6 — 2026-12-16  
 **Idioma:** pt-BR  
 **Responsável:** Frontend Architecture Agent (agente 05), coordenado pelo Project Orchestrator (agente 00), com revisão do Technical Review Agent (agente 07).
 
@@ -502,7 +502,7 @@ O cache já tinha 557 MB de outros projetos (`chromium-1243`, `chromium_headless
 
 | Pendência | Destino |
 |---|---|
-| Renomear o projeto de "Arch Studio" para "Studio Arch" (nome provisório da IM07-52 e demais ocorrências) | Antes do 07.4, como proposta própria do usuário, com decisão e commit separados |
+| ~~Renomear o projeto de "Arch Studio" para "Studio Arch" (nome provisório da IM07-52 e demais ocorrências)~~ **Concluída em 2026-12-16** pela IM07-59 (seção 5), commit `d783282` | ~~Antes do 07.4, como proposta própria do usuário, com decisão e commit separados~~ Encerrada |
 | Completar a regra de fronteira: entrada lazy de `three/`, imports de GSAP e Three.js (camadas internas de `components/` concluídas no 07.2; `motion/providers/` no 07.3) | Antes do primeiro código de cada camada (IM07-10) |
 | Conferência de segurança: `pnpm audit` e atualizações de segurança do Next 16 (avisos do Next desligados, IM07-44) | Começo de cada incremento; atualização só com aprovação do usuário |
 | Verificação automática de contraste, altura de 48 px e foco visível: **feita no 07.3** (Playwright com axe, Chromium; foco sob o cabeçalho também no WebKit). Falta o Safari real (iOS e macOS) | Etapa 09 |
@@ -550,3 +550,4 @@ O cache já tinha 557 MB de outros projetos (`chromium-1243`, `chromium_headless
 | 0.4 | 2026-12-12 | Incremento 07.2 concluído (commit `f04ade9`): decisões IM07-33 a IM07-45 e TC-05 (seção 5), defeito do CSS gerado registrado (seção 8, final), versões instaladas, registro, verificação e limitações do 07.2 (seção 9), pendências e riscos atualizados. Seções 9 a 11 renumeradas para 10 a 12 |
 | 0.4 (ajuste) | 2026-12-12 | Incremento 07.3, Fase 2: decisões IM07-46 a IM07-57 registradas na seção 5 (IM07-48, 53, 55 e 56 com ajustes do usuário) e limitações aceitas do 07.3. Sem TC-06. Nenhum código |
 | 0.5 | 2026-12-16 | Incremento 07.3 concluído (commits `39aed34`, `8741583` e `543e0d6`): complementos da IM07-48 e da IM07-49, correção da IM07-54 e IM07-58 (seção 5); limitação do Safari reescrita ("comprovado no WebKit 27.2 do Playwright"); registro, versões, navegadores, provas, verificação, limitações e "Por que foi feito assim — 07.3" (seção 10); pendências e riscos atualizados. Seções 10 a 12 renumeradas para 11 a 13; referências ao risco do ESLint corrigidas para a seção 12; transcrição do escape na linha da IM07-57 corrigida (o registro de 2026-12-12 dizia "escape de `<` como `<`"; a decisão aprovada é `\u003c`), sem mudar a decisão |
+| 0.6 | 2026-12-16 | Renomeação anterior ao 07.4: IM07-59 (seção 5), "Studio Arch" como nome real do escritório, substituindo a IM07-52 só no nome; URL provisória `https://studio-arch.invalid`. Commits `1551b2e` (registro da decisão), `d783282` (renomeação) e o deste registro. Pendência da seção 11 encerrada; status atualizado. Registros históricos (IM07-52, IM07-56, seção 10) sem alteração |

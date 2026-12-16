@@ -1,5 +1,19 @@
 # Histórico de alterações
 
+## 2026-12-16 — Etapa 07: renomeação do projeto para "Studio Arch" (IM07-59)
+
+- **Decisão do usuário:** IM07-59, "Studio Arch" como nome real do escritório, decidido pelo proprietário para coincidir com a logo aprovada; substitui a IM07-52 só no ponto do nome ("Arch Studio"). C-01 dividido em C-01a (nome, resolvido) e C-01b (descritor de atividade, pendente). C-03 (logotipo/marca) continua aberto.
+- **Código e configuração:** `office.name` = "Studio Arch", com `provisorio: true` mantido; URL provisória `https://studio-arch.invalid` (`.env.production`, comentário do schema e testes); `package.json` `"name": "studio-arch"`; valores esperados dos testes Vitest e Playwright atualizados, sem mudança de lógica.
+- **Documentos:**
+  - `ux-architecture.md` 1.1 → 1.2 (seções 1, 9.1 e 10, com nota de revisão e histórico); tabela de conformidade do G4 mantida como registro;
+  - `implementation-plan.md` 0.5 → 0.6 (IM07-59 na seção 5, pendência da seção 11 encerrada);
+  - `README.md`, `CLAUDE.md`, `PROJECT_OVERVIEW.md` e `docs/templates/`;
+  - `APPROVED_DECISIONS.md`, `CURRENT_STATUS.md` e `NEXT_ACTIONS.md` atualizados.
+- **Sem alteração (registro):** linhas originais da IM07-52 e da IM07-56, registro do 07.3 no plano, entradas antigas deste histórico, `docs/archive/` e mensagens de commit.
+- **Verificação:** `pnpm audit` sem vulnerabilidades no começo; `lint`, `typecheck`, `format:check`, `test` (280 testes), `build` e `test:e2e` (55 testes: 44 no Chromium, 11 no WebKit) com exit 0; título da principal "Studio Arch — [CONTEÚDO: descritor de atividade]", `noindex` mantido e JSON-LD com `"name":"Studio Arch"`; grep final só com registros históricos (R8) e registros da IM07-59.
+- **Commits:** `1551b2e` (registro da decisão), `d783282` (renomeação) e o deste registro, todos com o hook.
+- **Próximo:** Incremento 07.4, em sessão nova.
+
 ## 2026-12-16 — Etapa 07: Incremento 07.3 (layout, rotas, navegação no cliente e SEO) concluído
 
 - **Decisões do usuário:**
