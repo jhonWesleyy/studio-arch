@@ -35,3 +35,15 @@ export async function gapBelowHeader(page: Page, element: Locator): Promise<numb
   if (header === null || box === null) throw new Error("elemento ou cabeçalho sem caixa");
   return box.y - (header.y + header.height);
 }
+
+/**
+ * Teclas de navegação por foco (IM07-58). No WebKit do macOS, o Tab sozinho pula os links (a
+ * preferência "Tab destaca cada item" do sistema vem desligada); Alt+Tab percorre todos, como no
+ * Safari com Option+Tab. Nos outros casos, Tab e Shift+Tab.
+ */
+export function focusKeys(browserName: string): { next: string; previous: string } {
+  const webkitOnMac = browserName === "webkit" && process.platform === "darwin";
+  return webkitOnMac
+    ? { next: "Alt+Tab", previous: "Alt+Shift+Tab" }
+    : { next: "Tab", previous: "Shift+Tab" };
+}
