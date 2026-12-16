@@ -6,9 +6,6 @@ import { expect, test, waitForHydration } from "./fixtures/test";
 
 const pages = ["/", "/projetos/casa-provisoria-1", "/privacidade"];
 
-// Bloco A do 07.3: o <title> vem com a Metadata API no Bloco B, que religa esta regra.
-const PENDING_RULES = ["document-title"];
-
 const viewports = [
   { name: "larga", width: 1280, height: 720 },
   { name: "estreita", width: 390, height: 844 },
@@ -22,7 +19,7 @@ for (const viewport of viewports) {
       test(`${path}: axe sem violações e alvos de 48 px`, async ({ page }) => {
         await page.goto(path);
         await waitForHydration(page);
-        const results = await new AxeBuilder({ page }).disableRules(PENDING_RULES).analyze();
+        const results = await new AxeBuilder({ page }).analyze();
         expect(results.violations.map((violation) => violation.id)).toEqual([]);
 
         // Controles e links fora de texto corrido: altura mínima de 48 px (DS03-02).
@@ -56,7 +53,7 @@ test.describe("menu aberto", () => {
     await waitForHydration(page);
     await page.getByRole("button", { name: "Menu" }).click();
     await expect(page.locator("dialog#menu-principal")).toHaveAttribute("open", "");
-    const results = await new AxeBuilder({ page }).disableRules(PENDING_RULES).analyze();
+    const results = await new AxeBuilder({ page }).analyze();
     expect(results.violations.map((violation) => violation.id)).toEqual([]);
   });
 });

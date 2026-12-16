@@ -1,7 +1,18 @@
+import type { Metadata } from "next";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
+import { office } from "@/content/office";
+import { pageMetadata, titleWithSiteName } from "@/lib/seo/metadata";
 
 // Política de privacidade (UX §4; UX04-02). Texto real e revisado é o C-09; até lá, marcador.
+
+export const metadata: Metadata = pageMetadata({
+  title: titleWithSiteName("Política de privacidade", office.name),
+  description: "[CONTEÚDO: descrição curta da política de privacidade]",
+  path: "/privacidade",
+  siteName: office.name,
+});
+
 export default function PrivacyPage() {
   return (
     <Section>

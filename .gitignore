@@ -10,9 +10,12 @@ out/
 next-env.d.ts
 *.tsbuildinfo
 
-# Ambiente (somente o exemplo é versionado)
+# Ambiente: só o exemplo e os arquivos com variáveis públicas NEXT_PUBLIC_* são versionados (IM07-56;
+# teste em src/lib/env/env-files.test.ts barra outras chaves)
 .env*
 !.env.example
+!.env.development
+!.env.production
 
 # Testes
 coverage/

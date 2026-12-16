@@ -1,8 +1,14 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Link } from "@/components/primitives/link";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
+import { office } from "@/content/office";
 import { findProject, nextProject, projects } from "@/content/projects";
+import { publicEnv } from "@/lib/env/public-env";
+import { breadcrumbNode, creativeWorkNode, jsonLdGraph } from "@/lib/seo/json-ld";
+import { pageMetadata, titleWithSiteName } from "@/lib/seo/metadata";
+import { JsonLd } from "../../_components/json-ld";
 
 // Página de projeto (UX §6.4; UX04-02, UX04-04). Estrutura mínima do 07.3: H1 e os três H2 da UX
 // §11.1; ficha, texto e imagens são do 07.4.
@@ -18,14 +24,47 @@ export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
 }
 
+function projectPath(slug: string): string {
+  return `/projetos/${slug}`;
+}
+
+// Título "[título do projeto] — [nome]" e resumo como descrição (UX §11.3).
+export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const project = findProject(slug);
+  if (project === undefined) return {};
+  return pageMetadata({
+    title: titleWithSiteName(project.title, office.name),
+    description: project.summary,
+    path: projectPath(slug),
+    siteName: office.name,
+  });
+}
+
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params;
   const project = findProject(slug);
   if (project === undefined) notFound();
   const next = nextProject(slug);
+  const { siteUrl } = publicEnv;
+  // Trilha Início → Projetos → projeto (UX §11.4).
+  const structuredData = jsonLdGraph(
+    creativeWorkNode({
+      siteUrl,
+      path: projectPath(slug),
+      name: project.title,
+      abstract: project.summary,
+    }),
+    breadcrumbNode([
+      { name: "Início", url: `${siteUrl}/` },
+      { name: "Projetos", url: `${siteUrl}/#projetos` },
+      { name: project.title, url: `${siteUrl}${projectPath(slug)}` },
+    ]),
+  );
 
   return (
     <>
+      <JsonLd data={structuredData} />
       <Section>
         <Container>
           <h1 className="font-display text-display-lg">{project.title}</h1>

@@ -1,4 +1,6 @@
 import type { NextConfig } from "next";
+import { siteIndexing } from "./src/app/_seo/site-indexing";
+import { robotsHeaderRules } from "./src/lib/seo/indexing";
 
 // O next dev não escreve AGENTS.md na raiz, reservada para a aplicação (CLAUDE.md). Opções
 // documentadas no Next.js 16.5 (node_modules/next/dist/docs/app/api-reference/config/
@@ -6,8 +8,14 @@ import type { NextConfig } from "next";
 // cria o AGENTS.md com o bloco de atualização (teste de 2026-12-12). agentUpgrade: false também
 // desliga os avisos de atualização e de segurança do Next; compensado pela conferência de
 // segurança no começo de cada incremento. Aprovado pelo usuário no Incremento 07.2 (IM07-44).
+//
+// Ambiente e indexação (IM07-55, IM07-56): importar site-indexing valida NEXT_PUBLIC_SITE_URL com o
+// Zod ao carregar a configuração, antes de o build escrever qualquer coisa em .next/; valor ausente
+// ou inválido faz o pnpm build falhar. O X-Robots-Tag sai da mesma decisão da meta robots e não é
+// enviado quando o site é indexável.
 const nextConfig: NextConfig = {
   agentRules: false,
+  headers: async () => robotsHeaderRules(siteIndexing),
   experimental: {
     agentUpgrade: false,
   },

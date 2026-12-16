@@ -16,6 +16,9 @@ type ErrorPageProps = {
 export default function ErrorPage({ reset }: ErrorPageProps) {
   return (
     <Section>
+      {/* Página de erro nunca indexável (IM07-55); o React 19 leva a meta para o <head>. */}
+      <meta name="robots" content="noindex" />
+      <title>Algo deu errado</title>
       <Container width="reading">
         <h1 className="font-display text-display-lg">Algo deu errado</h1>
         <p className="mt-6">[CONTEÚDO: mensagem da página de erro]</p>

@@ -11,6 +11,8 @@ export type Office = {
   positioning: string;
   /** E-mail e WhatsApp (C-08). Até o conteúdo real, só um marcador sem link. */
   contact: string;
+  /** Descrição para buscadores da página principal (UX §11.3; C-15). */
+  searchDescription: string;
 };
 
 /** Projeto (UX §9.3). */

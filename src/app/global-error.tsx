@@ -18,6 +18,11 @@ type GlobalErrorProps = {
 export default function GlobalError({ reset }: GlobalErrorProps) {
   return (
     <html lang="pt-BR" className={fontVariables}>
+      <head>
+        {/* Substitui o layout raiz: sem a Metadata API, título e noindex vêm daqui (IM07-55). */}
+        <meta name="robots" content="noindex" />
+        <title>Algo deu errado</title>
+      </head>
       <body>
         <main id="conteudo" tabIndex={-1}>
           <Section>

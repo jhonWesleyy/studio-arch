@@ -8,4 +8,5 @@ export const office: Office = {
   descriptor: "[CONTEÚDO: descritor de atividade]",
   positioning: "[CONTEÚDO: frase de posicionamento]",
   contact: "[CONTEÚDO: e-mail e WhatsApp]",
+  searchDescription: "[CONTEÚDO: descrição para buscadores (C-15)]",
 };
