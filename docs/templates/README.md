@@ -1,6 +1,6 @@
 # Templates reutilizáveis
 
-Modelos extraídos deste projeto para uso em outros. Nada aqui é instrução vigente do Arch Studio.
+Modelos extraídos deste projeto para uso em outros. Nada aqui é instrução vigente do Studio Arch.
 
 | Arquivo | Uso |
 |---|---|

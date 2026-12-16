@@ -1,6 +1,6 @@
 # Visão geral do projeto
 
-Arch Studio é um workspace de planejamento para uma landing page premium de escritório de arquitetura. O objetivo do produto é apresentar portfólio e posicionamento, comunicar autoridade e captar leads qualificados por meio de uma experiência editorial, minimalista e arquitetônica.
+Studio Arch é um workspace de planejamento para uma landing page premium de escritório de arquitetura. O objetivo do produto é apresentar portfólio e posicionamento, comunicar autoridade e captar leads qualificados por meio de uma experiência editorial, minimalista e arquitetônica.
 
 Este arquivo é um resumo. A fonte é `docs/PROJECT MASTER CONTEXT.md` (seções 01 a 05). O estado vigente das etapas está em `claude/context/CURRENT_STATUS.md`.
 

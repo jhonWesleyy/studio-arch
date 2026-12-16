@@ -22,7 +22,7 @@ function fingerprint(dir: string): string {
 describe("pnpm build com NEXT_PUBLIC_SITE_URL inválida", () => {
   it.each([
     ["vazia", ""],
-    ["sem protocolo", "arch-studio.com.br"],
+    ["sem protocolo", "studio-arch.com.br"],
     ["com caminho", "https://exemplo.com.br/site"],
   ])(
     "falha com a variável %s antes de escrever em .next/",

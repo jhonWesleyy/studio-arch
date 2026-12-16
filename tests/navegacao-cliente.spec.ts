@@ -59,7 +59,7 @@ test("ida (principal → projeto) e volta pelo histórico sem recarga, com rolag
   await page.evaluate(() => Reflect.set(window, "__marcadorProjeto", true));
   await page.goBack();
   await expect(page).toHaveURL("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Arch Studio");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Studio Arch");
   await expectClientNavigation(page, ["__marcadorPrincipal", "__marcadorProjeto"], watch);
 
   // Rolagem restaurada; tolerância de 1 px: só arredondamento de subpixel (IM07-54).

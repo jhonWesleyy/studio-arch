@@ -48,7 +48,7 @@ describe("arquivos .env versionados", () => {
       "http://localhost:3000",
     );
     expect(parsePublicEnv({ NEXT_PUBLIC_SITE_URL: production }).siteUrl).toBe(
-      "https://arch-studio.invalid",
+      "https://studio-arch.invalid",
     );
   });
 });

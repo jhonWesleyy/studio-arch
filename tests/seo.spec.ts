@@ -2,28 +2,28 @@ import type { Page } from "@playwright/test";
 import { expect, test } from "./fixtures/test";
 
 // SEO do build de produção (ADR-009; UX §11; IM07-55 a IM07-57). O build usa o .env.production:
-// URL provisória (https://arch-studio.invalid) e conteúdo provisório, portanto não indexável. O caso
+// URL provisória (https://studio-arch.invalid) e conteúdo provisório, portanto não indexável. O caso
 // indexável (sem meta robots e sem X-Robots-Tag) é provado nos testes unitários da decisão e do
 // next.config.ts, que não dá para construir aqui sem conteúdo real.
 
-const SITE = "https://arch-studio.invalid";
+const SITE = "https://studio-arch.invalid";
 
 const pages = [
   {
     path: "/",
-    title: "Arch Studio — [CONTEÚDO: descritor de atividade]",
+    title: "Studio Arch — [CONTEÚDO: descritor de atividade]",
     description: "[CONTEÚDO: descrição para buscadores (C-15)]",
     types: ["Organization", "WebSite"],
   },
   {
     path: "/projetos/casa-provisoria-1",
-    title: "[CONTEÚDO: título do projeto 1] — Arch Studio",
+    title: "[CONTEÚDO: título do projeto 1] — Studio Arch",
     description: "[CONTEÚDO: resumo do projeto 1]",
     types: ["CreativeWork", "BreadcrumbList"],
   },
   {
     path: "/privacidade",
-    title: "Política de privacidade — Arch Studio",
+    title: "Política de privacidade — Studio Arch",
     description: "[CONTEÚDO: descrição curta da política de privacidade]",
     types: [],
   },
@@ -91,7 +91,7 @@ test("404: status 404, noindex, título e nenhuma canônica nem JSON-LD", async 
 }) => {
   const response = await page.goto("/projetos/slug-inexistente");
   expect(response?.status()).toBe(404);
-  await expect(page).toHaveTitle("Página não encontrada — Arch Studio");
+  await expect(page).toHaveTitle("Página não encontrada — Studio Arch");
   await expect(meta(page, 'name="robots"').first()).toHaveAttribute("content", "noindex");
   expect(response?.headers()["x-robots-tag"]).toBe("noindex");
   await expect(page.locator('head link[rel="canonical"]')).toHaveCount(0);

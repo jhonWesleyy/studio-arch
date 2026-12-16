@@ -3,10 +3,10 @@ import { pageMetadata, titleWithSiteName } from "./metadata";
 
 describe("pageMetadata (ADR-009; UX §11.3)", () => {
   it("monta título absoluto, descrição, canônica, OpenGraph e Twitter Cards", () => {
-    const title = titleWithSiteName("Política de privacidade", "Arch Studio");
-    expect(title).toBe("Política de privacidade — Arch Studio");
+    const title = titleWithSiteName("Política de privacidade", "Studio Arch");
+    expect(title).toBe("Política de privacidade — Studio Arch");
     expect(
-      pageMetadata({ title, description: "D", path: "/privacidade", siteName: "Arch Studio" }),
+      pageMetadata({ title, description: "D", path: "/privacidade", siteName: "Studio Arch" }),
     ).toEqual({
       title: { absolute: title },
       description: "D",
@@ -14,7 +14,7 @@ describe("pageMetadata (ADR-009; UX §11.3)", () => {
       openGraph: {
         type: "website",
         locale: "pt_BR",
-        siteName: "Arch Studio",
+        siteName: "Studio Arch",
         title,
         description: "D",
         url: "/privacidade",

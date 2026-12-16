@@ -4,8 +4,8 @@ import { isProvisionalSiteUrl, parsePublicEnv } from "./public-env-schema";
 // Schema do ambiente público (IM07-56). O teste do build que falha está em build-env.test.ts.
 describe("parsePublicEnv", () => {
   it.each([
-    ["https://arch-studio.invalid", "https://arch-studio.invalid"],
-    ["https://arch-studio.invalid/", "https://arch-studio.invalid"],
+    ["https://studio-arch.invalid", "https://studio-arch.invalid"],
+    ["https://studio-arch.invalid/", "https://studio-arch.invalid"],
     ["http://localhost:3000", "http://localhost:3000"],
     ["https://www.exemplo.com.br", "https://www.exemplo.com.br"],
   ])("aceita %s e devolve a origem %s", (value, origin) => {
@@ -15,7 +15,7 @@ describe("parsePublicEnv", () => {
   it.each([
     ["ausente", undefined],
     ["vazia", ""],
-    ["sem protocolo", "arch-studio.com.br"],
+    ["sem protocolo", "studio-arch.com.br"],
     ["texto", "nada-de-url"],
     ["protocolo não http(s)", "ftp://exemplo.com.br"],
     ["com caminho", "https://exemplo.com.br/site"],
@@ -31,7 +31,7 @@ describe("parsePublicEnv", () => {
 
 describe("isProvisionalSiteUrl (IM07-05)", () => {
   it("é provisória só com o domínio reservado .invalid", () => {
-    expect(isProvisionalSiteUrl("https://arch-studio.invalid")).toBe(true);
+    expect(isProvisionalSiteUrl("https://studio-arch.invalid")).toBe(true);
     expect(isProvisionalSiteUrl("https://www.exemplo.com.br")).toBe(false);
     expect(isProvisionalSiteUrl("https://invalid.exemplo.com.br")).toBe(false);
   });

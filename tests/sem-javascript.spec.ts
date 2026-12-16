@@ -6,7 +6,7 @@ test.use({ javaScriptEnabled: false });
 
 test("links internos funcionam como links comuns (com recarga)", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Arch Studio");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Studio Arch");
   await page.getByRole("link", { name: "[CONTEÚDO: título do projeto 1]" }).click();
   await expect(page).toHaveURL("/projetos/casa-provisoria-1");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(

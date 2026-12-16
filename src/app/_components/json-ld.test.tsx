@@ -6,7 +6,7 @@ import { JsonLd } from "./json-ld";
 // A tag renderizada (IM07-57): "</script>" no conteúdo não fecha a <script>.
 const ATTACK = '</script><script>alert("x")</script><!-- & \u2028\u2029';
 const graph = jsonLdGraph(
-  organizationNode({ siteUrl: "https://arch-studio.invalid", name: ATTACK }),
+  organizationNode({ siteUrl: "https://studio-arch.invalid", name: ATTACK }),
 );
 
 describe("JsonLd", () => {

@@ -3,7 +3,7 @@ import { expect, test } from "./fixtures/test";
 // Rotas da UX04-02 servidas pelo build de produção (IM07-01, critério 3).
 
 const routes = [
-  { path: "/", h1: "Arch Studio" },
+  { path: "/", h1: "Studio Arch" },
   { path: "/projetos/casa-provisoria-1", h1: "[CONTEÚDO: título do projeto 1]" },
   { path: "/projetos/casa-provisoria-2", h1: "[CONTEÚDO: título do projeto 2]" },
   { path: "/privacidade", h1: "Política de privacidade" },

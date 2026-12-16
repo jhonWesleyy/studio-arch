@@ -28,7 +28,7 @@ const publicEnvSchema = z.object({
 });
 
 export type PublicEnv = {
-  /** Origem do site, sem barra final (ex.: https://arch-studio.invalid). */
+  /** Origem do site, sem barra final (ex.: https://studio-arch.invalid). */
   siteUrl: string;
 };
 

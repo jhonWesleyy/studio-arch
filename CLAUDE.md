@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repository is
 
-Planning and governance workspace for **Arch Studio**: a premium landing page for a high-end architecture firm, built through a staged, multi-agent process. Write project docs and stage deliverables in Brazilian Portuguese (pt-BR). Respond to the user in the language they use.
+Planning and governance workspace for **Studio Arch**: a premium landing page for a high-end architecture firm, built through a staged, multi-agent process. Write project docs and stage deliverables in Brazilian Portuguese (pt-BR). Respond to the user in the language they use.
 
 **There is no application code yet**, so there are no build, lint or test commands. Code is only written in ETAPA 07 (Frontend Implementation). Until then, the work is producing Markdown deliverables for the current stage.
 

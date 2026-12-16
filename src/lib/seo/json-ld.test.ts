@@ -8,7 +8,7 @@ import {
   webSiteNode,
 } from "./json-ld";
 
-const SITE = "https://arch-studio.invalid";
+const SITE = "https://studio-arch.invalid";
 const ATTACK = '</script><script>alert("x")</script><!-- & \u2028\u2029';
 
 describe("serializeJsonLd (IM07-57)", () => {
@@ -28,12 +28,12 @@ describe("serializeJsonLd (IM07-57)", () => {
 
 describe("nós do schema.org", () => {
   it("principal: Organization e WebSite, com o site publicado pela organização", () => {
-    const organization = organizationNode({ siteUrl: SITE, name: "Arch Studio" });
-    const site = webSiteNode({ siteUrl: SITE, name: "Arch Studio" });
+    const organization = organizationNode({ siteUrl: SITE, name: "Studio Arch" });
+    const site = webSiteNode({ siteUrl: SITE, name: "Studio Arch" });
     expect(organization).toEqual({
       "@type": "Organization",
       "@id": `${SITE}/#organizacao`,
-      name: "Arch Studio",
+      name: "Studio Arch",
       url: `${SITE}/`,
     });
     expect(site).toMatchObject({

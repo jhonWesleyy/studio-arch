@@ -1,4 +1,4 @@
-# Arch Studio — Landing page premium de arquitetura
+# Studio Arch — Landing page premium de arquitetura
 
 Workspace de estratégia, arquitetura e especificações para uma experiência digital de um escritório de arquitetura de alto padrão. Ainda não contém aplicação executável.
 
