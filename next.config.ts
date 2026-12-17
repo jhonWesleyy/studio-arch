@@ -15,6 +15,13 @@ import { robotsHeaderRules } from "./src/lib/seo/indexing";
 // enviado quando o site é indexável.
 const nextConfig: NextConfig = {
   agentRules: false,
+  // IM07-75: apenas arquivos locais, sem consulta na URL de origem.
+  images: {
+    localPatterns: [
+      { pathname: "/images/**", search: "" },
+      { pathname: "/brand/**", search: "" },
+    ],
+  },
   headers: async () => robotsHeaderRules(siteIndexing),
   experimental: {
     agentUpgrade: false,

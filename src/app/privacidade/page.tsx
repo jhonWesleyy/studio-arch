@@ -11,6 +11,7 @@ export const metadata: Metadata = pageMetadata({
   description: "[CONTEÚDO: descrição curta da política de privacidade]",
   path: "/privacidade",
   siteName: office.name,
+  ...(office.sharingImage && { image: office.sharingImage }),
 });
 
 export default function PrivacyPage() {

@@ -5,13 +5,14 @@ import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { office } from "@/content/office";
 import { findProject, nextProject, projects } from "@/content/projects";
+import { ProjectCover, ProjectGallery } from "@/features/projects/components/project-images";
 import { publicEnv } from "@/lib/env/public-env";
 import { breadcrumbNode, creativeWorkNode, jsonLdGraph } from "@/lib/seo/json-ld";
 import { pageMetadata, titleWithSiteName } from "@/lib/seo/metadata";
 import { JsonLd } from "../../_components/json-ld";
 
 // Página de projeto (UX §6.4; UX04-02, UX04-04). Estrutura mínima do 07.3: H1 e os três H2 da UX
-// §11.1; ficha, texto e imagens são do 07.4.
+// §11.1; capa e sequência no 07.3b (IM07-83). Ficha e texto completos no 07.4.
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;
@@ -38,6 +39,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
     description: project.summary,
     path: projectPath(slug),
     siteName: office.name,
+    image: project.sharingImage ?? project.cover,
   });
 }
 
@@ -54,6 +56,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       path: projectPath(slug),
       name: project.title,
       abstract: project.summary,
+      images: [project.cover, ...project.gallery],
     }),
     breadcrumbNode([
       { name: "Início", url: `${siteUrl}/` },
@@ -69,6 +72,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <Container>
           <h1 className="font-display text-display-lg">{project.title}</h1>
           <p className="mt-6 text-body-lg">{project.summary}</p>
+          <ProjectCover image={project.cover} />
         </Container>
       </Section>
       <Section surface="subtle" aria-labelledby="ficha-titulo">
@@ -85,6 +89,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             Sobre o projeto
           </h2>
           <p className="mt-6">[CONTEÚDO: descrição do projeto, 100 a 400 palavras]</p>
+        </Container>
+        <Container>
+          <ProjectGallery images={project.gallery} />
         </Container>
       </Section>
       <Section surface="subtle" aria-labelledby="proximo-titulo">

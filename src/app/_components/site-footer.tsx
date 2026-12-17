@@ -29,6 +29,9 @@ export function SiteFooter() {
               <div className="flex flex-col gap-2">
                 <p>[CONTEÚDO: frase curta institucional, opcional]</p>
                 <p>{office.contact}</p>
+                <p className="text-body-sm">
+                  Projeto conceitual de arquitetura desenvolvido para fins de portfólio.
+                </p>
               </div>
             </div>
             <nav aria-label="Rodapé" id={FOOTER_NAV_ID}>

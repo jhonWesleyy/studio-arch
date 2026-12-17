@@ -24,6 +24,7 @@ export const metadata: Metadata = pageMetadata({
   description: office.searchDescription,
   path: "/",
   siteName: office.name,
+  ...(office.sharingImage && { image: office.sharingImage }),
 });
 
 const siteNodes = { siteUrl: publicEnv.siteUrl, name: office.name };

@@ -1,3 +1,6 @@
+import type { EditorialImage } from "@/types/content";
+import { isShareableImage } from "./images";
+
 // Dados estruturados (ADR-009; UX04-14; IM07-57), vocabulário schema.org V30.1: Organization e
 // WebSite na principal; CreativeWork e BreadcrumbList (ListItem) nas páginas de projeto.
 
@@ -52,18 +55,25 @@ export function creativeWorkNode({
   path,
   name,
   abstract,
+  images = [],
 }: {
   siteUrl: string;
   path: string;
   name: string;
   abstract: string;
+  images?: readonly EditorialImage[];
 }): JsonLdNode {
   const url = `${siteUrl}${path}`;
+  const urls = new Set(
+    images.filter(isShareableImage).map((image) => new URL(image.src, siteUrl).href),
+  );
   return {
     "@type": "CreativeWork",
     "@id": `${url}#projeto`,
     name,
     abstract,
+    genre: "Projeto conceitual de arquitetura",
+    ...(urls.size > 0 && { image: [...urls] }),
     url,
     inLanguage: "pt-BR",
     creator: { "@id": organizationId(siteUrl) },
