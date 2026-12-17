@@ -1,15 +1,16 @@
 # Próximas ações
 
-**Atualizado em:** 2026-12-16 (Incremento 07.3 concluído; renomeação para "Studio Arch", IM07-59)
+**Atualizado em:** 2026-12-17 (Incremento 07.3a, sistema da marca, concluído; IM07-60)
 
-0. **Etapa 07 em andamento.** Plano: `docs/deliverables/stage-07-implementation/implementation-plan.md` 0.6; decisões IM07-01 a IM07-59 (com os complementos da IM07-48 e da IM07-49 e a correção da IM07-54), TC-04 e TC-05. **07.0 concluído** (commit `090f3ca`); **07.1 concluído** (commit `40450aa`); **07.2 concluído** (commit `f04ade9`); **07.3 concluído** (commits `39aed34`, `8741583` e `543e0d6`). **Renomeação para "Studio Arch" concluída** (IM07-59; commits `1551b2e`, `d783282` e o do registro): nome real do escritório, objeto `office` ainda `provisorio: true`, URL provisória `https://studio-arch.invalid`.
+0. **Etapa 07 em andamento.** Plano: `docs/deliverables/stage-07-implementation/implementation-plan.md` 0.8; decisões IM07-01 a IM07-60 (com os complementos da IM07-48, da IM07-49 e da IM07-60 e a correção da IM07-54), TC-04 e TC-05. **07.0 concluído** (commit `090f3ca`); **07.1 concluído** (commit `40450aa`); **07.2 concluído** (commit `f04ade9`); **07.3 concluído** (commits `39aed34`, `8741583` e `543e0d6`). **Renomeação para "Studio Arch" concluída** (IM07-59; commits `1551b2e`, `d783282` e o do registro): nome real do escritório, objeto `office` ainda `provisorio: true`, URL provisória `https://studio-arch.invalid`. **Next 16.5.2** (atualização de segurança, commit `dd34052`). **07.3a concluído** (IM07-60 e complemento; C-03 resolvido; commits `3784fe3`, `5e91992` e o do registro): marca em `public/brand/`, favicon `src/app/icon.svg`, logo principal no cabeçalho (24 px abaixo de `breakpoint.sm`, 32 px a partir dele, porque a 320 px os 32 px não cabiam com o "Menu") e secundária inversa no rodapé.
    - **Próximo: Incremento 07.4 — seções em Server Components com conteúdo provisório, em sessão nova**. Entradas: UX §§5, 6, 9, 10; UX04-01, 03, 04, 09, 11, 12; IM07-02, IM07-03; ADR-005, ADR-010; P-3. Saída: as seis seções na ordem e nas superfícies aprovadas, página completa e navegável sem JavaScript, ordem de foco da UX §7.5, marcadores de conteúdo visíveis, `content:check` separado do build, imagens otimizadas (plano, seções 3 e 4).
    - **Levar para o 07.4:**
      - a página principal hoje tem só o H1 e as seções com `id` e H2 (`src/app/page.tsx`), e o conteúdo mínimo está em `src/content/` (`provisorio: true`);
      - `hasProvisionalContent` (`src/content/status.ts`) decide o `noindex` junto com a URL: conteúdo novo continua provisório e marcado;
      - descrição para buscadores e imagem de compartilhamento (C-15): hoje marcador e Twitter Card `summary`;
      - a suíte de ponta a ponta (`pnpm test:e2e`) cobre navegação no cliente, menu, foco sob o cabeçalho, rotas, sem JavaScript, axe e SEO; seções novas entram nos testes de axe, de foco e de "sem JavaScript";
-     - links internos sempre pelo `Link` do 07.2, para manter a navegação no cliente (3D06-09).
+     - links internos sempre pelo `Link` do 07.2, para manter a navegação no cliente (3D06-09);
+     - marca (IM07-60): usar só os SVGs de `public/brand/`, sem editar; nenhuma cor literal fora deles; argila (`earth.700`) nunca sobre fundo escuro; respeitar os mínimos (140 px principal, 200 px secundária) e a área de proteção entre elementos; arquivo novo em `src/` que não seja código pode gerar classes no Tailwind (comparar as classes geradas, como no 07.3a).
    - **No começo de cada incremento:**
      - carregar o nvm no shell: `source ~/.nvm/nvm.sh && nvm use 26.15.0`; `nvm use` sem versão falha, porque o projeto tem `.node-version`, não `.nvmrc`;
      - conferir `node -v` = 26.15.0;
@@ -29,7 +30,8 @@
      - plataforma de CI (Etapa 10; IM07-18);
      - URL real e `content:check` antes do deploy (IM07-03, IM07-05);
      - tipo `Organization` do JSON-LD a rever com o conteúdo real (`LocalBusiness`, C-19);
-     - Safari real (iOS e macOS) na Etapa 09.
+     - Safari real (iOS e macOS) na Etapa 09;
+     - favicon para tamanhos pequenos e `apple-icon` em PNG (aba Design, com nova aprovação; IM07-60).
 1. Etapa 07 — requisitos herdados (detalhados por incremento no plano, seção 4).
    Pendências da Etapa 07 vindas da Etapa 06 (`3d-architecture.md` 1.0, seções 14 e 19):
    - **navegação no cliente com `<Link>`:** todos os links internos, sem forçar recarga, inclusive na volta pelo histórico (3D06-09). Se não puder ser cumprida, a decisão volta ao usuário antes da implementação do controle "Parar animação" (condição 4 do G6). *Comprovada em teste no 07.3 (IM07-54, com correção); manter o teste verde até o 07.7;*
@@ -39,7 +41,7 @@
    - **resolução do C-11:** o G-08 só vale com três etapas ou mais no método; senão, volta ao usuário (condição 2 do G6).
    Também: implementar as seções 4 a 13 do entregável e o passo de foco da UXA-01/UXA-01.1 (nota em `ux-architecture.md` §7.5).
 2. Requisitos de conteúdo ainda abertos (seção 10 do entregável da Etapa 04), a fornecer pelo escritório:
-   - **P1** (bloqueiam a implementação com conteúdo real e a publicação): C-01b descritor de atividade (C-01a, nome, resolvido pela IM07-59: "Studio Arch"); C-02 frase de posicionamento; C-03 logotipo/marca; C-04 projetos selecionados (4 a 8) com ficha; C-05 fotografias com direito de uso e crédito; C-06 textos dos projetos; C-07 tipologias atendidas; C-08 e-mail e WhatsApp; C-09 política de privacidade revisada.
+   - **P1** (bloqueiam a implementação com conteúdo real e a publicação): C-01b descritor de atividade (C-01a, nome, resolvido pela IM07-59: "Studio Arch"); C-02 frase de posicionamento; C-03 logotipo/marca *(resolvido pela IM07-60)*; C-04 projetos selecionados (4 a 8) com ficha; C-05 fotografias com direito de uso e crédito; C-06 textos dos projetos; C-07 tipologias atendidas; C-08 e-mail e WhatsApp; C-09 política de privacidade revisada.
    - **P2** (antes do lançamento): C-10 manifesto; C-11 etapas reais do método (define também o número de etapas do escalonamento de MO05-06); C-12 texto institucional; C-13 faixas de prazo e investimento; C-14 prazo de retorno; C-15 descrição para buscadores e imagem de compartilhamento; C-16 imagem do Hero; C-20 mínimo de imagens por projeto.
    - **P3** (opcionais): C-17 pessoas; C-18 reconhecimentos; C-19 endereço, redes e dados legais; C-21 imagem do estúdio; C-22 frase do rodapé.
    - Requisitos novos da Etapa 05: nenhum.

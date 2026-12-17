@@ -1,7 +1,7 @@
 # Etapa 07 — Frontend Implementation: plano de implementação
 
-**Status:** Em andamento. Incrementos 07.0 (fundação, seção 7), 07.1 (tokens, seção 8), 07.2 (componentes, seção 9) e 07.3 (layout, rotas, navegação no cliente e SEO, seção 10) concluídos; renomeação para "Studio Arch" concluída (IM07-59); Incremento 07.3a (sistema da marca, IM07-60) em andamento; próximo: 07.4.  
-**Versão:** 0.7 — 2026-12-16  
+**Status:** Em andamento. Incrementos 07.0 (fundação, seção 7), 07.1 (tokens, seção 8), 07.2 (componentes, seção 9) e 07.3 (layout, rotas, navegação no cliente e SEO, seção 10) concluídos; renomeação para "Studio Arch" concluída (IM07-59); Incremento 07.3a (sistema da marca, IM07-60) concluído; próximo: 07.4.  
+**Versão:** 0.8 — 2026-12-17  
 **Idioma:** pt-BR  
 **Responsável:** Frontend Architecture Agent (agente 05), coordenado pelo Project Orchestrator (agente 00), com revisão do Technical Review Agent (agente 07).
 
@@ -561,3 +561,4 @@ O cache já tinha 557 MB de outros projetos (`chromium-1243`, `chromium_headless
 | 0.6 | 2026-12-16 | Renomeação anterior ao 07.4: IM07-59 (seção 5), "Studio Arch" como nome real do escritório, substituindo a IM07-52 só no nome; URL provisória `https://studio-arch.invalid`. Commits `1551b2e` (registro da decisão), `d783282` (renomeação) e o deste registro. Pendência da seção 11 encerrada; status atualizado. Registros históricos (IM07-52, IM07-56, seção 10) sem alteração |
 | 0.6.1 | 2026-12-16 | Atualização de segurança: `next` e `eslint-config-next` de 16.5.1 para 16.5.2 (seção 6), aprovada pelo usuário, em commit separado do 07.3a |
 | 0.7 | 2026-12-16 | Incremento 07.3a (sistema da marca), Fase 2: IM07-60 registrada na seção 5, linha do 07.3a na seção 3 e pendência do favicon para tamanhos pequenos e do `apple-icon` na seção 11. Nenhum código. Complemento da IM07-60 (exclusão do `icon.svg` da detecção de classes), aprovado em 2026-12-17, na seção 5 |
+| 0.8 | 2026-12-17 | Incremento 07.3a concluído (commits `3784fe3`, registro da decisão, e `5e91992`, código), aprovado pelo usuário depois da conferência no navegador. Logo do cabeçalho com 24 px de altura abaixo de `breakpoint.sm` e 32 px a partir dele: no teste a 320 px com o "Menu", os 32 px não cabiam (a logo era espremida para 22 px). `brand-assets.test.ts` em `src/styles/tokens/` (regra `arch/no-primitive-tokens`). Verificação: 311 testes unitários e 60 de ponta a ponta, sem erro nem aviso. Status atualizado |

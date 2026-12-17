@@ -1,5 +1,25 @@
 # Histórico de alterações
 
+## 2026-12-17 — Etapa 07: Incremento 07.3a (sistema da marca) concluído (IM07-60)
+
+- **Decisões do usuário:** IM07-60 (sistema da marca aprovado em 2026-12-16 fora do repositório, com os ajustes das respostas da Fase 1 e do plano); complemento da IM07-60 em 2026-12-17 (`@source not "./icon.svg"` no `globals.css`). Fecha o C-03.
+- **Material de entrada:** `docs/deliverables/stage-07-implementation/passagem-marca.md` e `marca/` (6 SVGs), versionados no commit do registro da decisão.
+- **Código:**
+  - `public/brand/` (6 SVGs) e `src/app/icon.svg`, cópias idênticas aos arquivos aprovados;
+  - cabeçalho com a logo principal por `next/image`, com link para `/`, `alt` = `office.name`, `h-20` mantido;
+  - rodapé com a secundária inversa a 64 px, sem link, em bloco próprio com `gap-10` (área de proteção);
+  - `globals.css`: o `icon.svg` fica fora da detecção de classes (gerava `.transform`, 588 bytes de CSS morto); lista de classes idêntica à de antes dele (136).
+- **Tamanho da logo do cabeçalho:** 24 px de altura abaixo de `breakpoint.sm` (162 px de largura) e 32 px a partir dele (216 px). Motivo: no teste a 320 px com o "Menu", os 32 px não cabiam e a logo era espremida para 22 px de altura. Como `breakpoint.sm` é 640 px, a 390 px a logo também fica com 24 px.
+- **Testes:**
+  - `site-header.test.tsx` e `site-footer.test.tsx` (jsdom; axe-core direto, porque testes de `app/` não importam `components/fixtures`);
+  - `src/styles/tokens/brand-assets.test.ts`: cópias idênticas, cores só dos 5 primitivos lidos de `primitive.css`, sem `earth.700` nos inversos, exclusão no `globals.css`. Fica em `src/styles/tokens/` pela regra `arch/no-primitive-tokens`; controle negativo reprovou nos 3 pontos esperados;
+  - `tests/marca.spec.ts`: arquivos servidos como `image/svg+xml`, favicon no `<head>`, logos carregadas, cabeçalho com 80 px, mínimos de largura, sem rolagem horizontal nem sobreposição com o "Menu", a 1280, 390 e 320 px.
+- **Documentos:** `design-system.md` 1.2 → 1.3 (seção 17.1); `ux-architecture.md` 1.2 → 1.3 (C-03 resolvido por acréscimo); `implementation-plan.md` 0.6.1 → 0.8; `APPROVED_DECISIONS.md`, `CURRENT_STATUS.md` e `NEXT_ACTIONS.md`.
+- **Verificação:** `lint`, `typecheck`, `format:check`, `test` (311 testes), `build` (Next 16.5.2) e `test:e2e` (60 testes: 49 no Chromium, 11 no WebKit), todos com exit 0, sem aviso; nenhum `AGENTS.md`. Cabeçalho, rodapé e favicon conferidos e aprovados pelo usuário no navegador em 2026-12-17.
+- **Limitação aceita:** favicon a 16 px só com a silhueta legível; versão para tamanhos pequenos e `apple-icon` pendentes.
+- **Commits:** `3784fe3` (registro da decisão), `5e91992` (código) e o deste registro, todos com o hook.
+- **Próximo:** Incremento 07.4, em sessão nova.
+
 ## 2026-12-16 — Etapa 07: atualização de segurança do Next para 16.5.2
 
 - **Aprovação do usuário:** atualização proposta na conferência de segurança do começo do Incremento 07.3a (IM07-44), em commit separado do 07.3a.
