@@ -1,7 +1,7 @@
 # Etapa 03 — Design System
 
-**Status:** aprovado pelo usuário; gate de coerência visual aceito em 2026-11-14 (registro G3); acréscimos de 2026-11-30 (G4) e de 2026-12-12 (Etapa 07, IM07-36) na seção 17  
-**Versão:** 1.2  
+**Status:** aprovado pelo usuário; gate de coerência visual aceito em 2026-11-14 (registro G3); acréscimos de 2026-11-30 (G4), de 2026-12-12 (Etapa 07, IM07-36) e de 2026-12-16 (Etapa 07, IM07-60, sistema da marca) na seção 17  
+**Versão:** 1.3  
 **Etapa:** 03 — Design System  
 **Gate:** coerência visual aprovada pelo usuário  
 **Aprovador do gate:** usuário, proprietário do projeto
@@ -362,6 +362,7 @@ Decisão do usuário em 2026-11-14: **ACEITO** (seção 16).
 | 1.0 | 2026-11-14 | Gate de coerência visual aceito pelo usuário (G3). Conteúdo da versão 0.3 aprovado sem ajustes; registro na seção 16. |
 | 1.1 | 2026-11-30 | Acréscimo ao baseline G3 pelo aceite G4: classificação dos itens condicionais atualizada nas seções 4.1 e 4.2 (`SkipLink` e `Radio` confirmados; `IconButton` e `Checkbox` retirados); nota sobre TC-03 não criado na seção 8; nova seção 17. Nada aprovado em G3 foi alterado além da classificação dos itens condicionais. |
 | 1.2 | 2026-12-12 | Acréscimo ao baseline G3 aprovado pelo usuário na Etapa 07 (IM07-36, Incremento 07.2): raio do anel de foco, registrado na seção 17. A seção 6 não foi reescrita. |
+| 1.3 | 2026-12-16 | Acréscimo aprovado pelo usuário na Etapa 07 (IM07-60, Incremento 07.3a): sistema da marca, registrado na seção 17 (linha da tabela e seção 17.1). Nenhuma seção aprovada foi reescrita; nenhum token novo. |
 
 ## 16. Registro do aceite do gate
 
@@ -378,7 +379,7 @@ Decisão do usuário em 2026-11-14: **ACEITO** (seção 16).
 
 ## 17. Acréscimos ao baseline G3
 
-Acréscimo registrado no aceite do gate da Etapa 04 (G4, 2026-11-30), a partir da decisão UX04-13 (`docs/deliverables/stage-04-ux-architecture/ux-architecture.md`, seção 12). Resolve os itens que o registro G3 (seção 16) enviou à Etapa 04. Não altera variantes, estados, tokens nem regras aprovadas em G3. A linha "Raio do anel de foco" (2026-12-12) foi acrescentada depois, na Etapa 07 (IM07-36, `claude/governance/APPROVED_DECISIONS.md`), e é a única que ajusta uma regra aprovada em G3 (seção 6), sem reescrevê-la.
+Acréscimo registrado no aceite do gate da Etapa 04 (G4, 2026-11-30), a partir da decisão UX04-13 (`docs/deliverables/stage-04-ux-architecture/ux-architecture.md`, seção 12). Resolve os itens que o registro G3 (seção 16) enviou à Etapa 04. Não altera variantes, estados, tokens nem regras aprovadas em G3. A linha "Raio do anel de foco" (2026-12-12) foi acrescentada depois, na Etapa 07 (IM07-36, `claude/governance/APPROVED_DECISIONS.md`), e é a única que ajusta uma regra aprovada em G3 (seção 6), sem reescrevê-la. A linha "Sistema da marca" (2026-12-16, IM07-60) também é da Etapa 07; acrescenta a marca ao sistema, sem alterar componente, variante, token ou regra aprovada.
 
 | Item | Data | Resultado | Motivo (Etapa 04) |
 |---|---|---|---|
@@ -388,5 +389,28 @@ Acréscimo registrado no aceite do gate da Etapa 04 (G4, 2026-11-30), a partir d
 | `Checkbox` | 2026-11-30 | Retirado; sai do inventário | Aviso de privacidade sem checkbox; nenhum campo de escolha independente |
 | TC-03 (scrim) | 2026-11-30 | Não criado | Nenhum texto sobre fotografia (UX04-12); menu em superfície opaca. Volta a ser avaliado só com nova proposta TC nas Etapas 05 ou 06 |
 | Raio do anel de foco | 2026-12-12 | O contorno de foco segue o raio do próprio controle (`radius.sm` no `Button`) no lugar do `radius.xs` da seção 6, que não é reescrita. Aprovado pelo usuário na Etapa 07 (IM07-36) | Motivo (Etapa 07, não Etapa 04): o foco é desenhado com `outline`, que segue o raio do elemento e continua visível em modo de alto contraste, ao contrário de `box-shadow`; o `outline` não tem raio próprio |
+| Sistema da marca | 2026-12-16 | Símbolo "planta áurea" e três versões (principal, secundária, símbolo), cada uma para fundo claro e escuro; detalhe na seção 17.1. Aprovado pelo usuário na Etapa 07 (IM07-60); fecha o C-03 | Motivo (Etapa 07, não Etapa 04): a marca foi aprovada pelo usuário fora do repositório e passa a ser usada no cabeçalho, no rodapé e no favicon |
 
 As regras já escritas para `IconButton` e `Checkbox` nas demais seções (por exemplo, alvo de toque em DS03-02) ficam sem aplicação enquanto esses itens estiverem fora do inventário. Um item retirado volta somente com uso demonstrado e proposta registrada (seção 4.1). Registro: `claude/governance/APPROVED_DECISIONS.md` (UX04-13 e G4).
+
+### 17.1 Sistema da marca (IM07-60, 2026-12-16)
+
+Acréscimo da Etapa 07. Registro: `claude/governance/APPROVED_DECISIONS.md` (IM07-60); material de entrada: `docs/deliverables/stage-07-implementation/passagem-marca.md`.
+
+**Símbolo — planta áurea.** Retângulo áureo (1 : 1,618) dividido em quadrados sucessivos, como uma planta baixa em que cada cômodo é um quadrado; a espiral áurea atravessa os cômodos como circulação e termina numa semente.
+
+| Versão | Arranjo | Uso | Arquivos (`public/brand/`) |
+|---|---|---|---|
+| Principal | Horizontal: símbolo + `STUDIO ARCH` numa linha | Primeira escolha: cabeçalho do site, assinatura de e-mail, documentos, apresentações | `studio-arch-principal.svg`, `studio-arch-principal-inverso.svg` |
+| Secundária | Empilhada: símbolo + `STUDIO` pequeno sobre `ARCH` grande | Quando a principal não cabe bem: rodapé, seção Estúdio, avatar, capa do portfólio, impressos | `studio-arch-secundaria.svg`, `studio-arch-secundaria-inverso.svg` |
+| Símbolo | Só a planta áurea | Favicon (`src/app/icon.svg`), ícone de aplicativo, avatares pequenos | `studio-arch-simbolo.svg`, `studio-arch-simbolo-inverso.svg` |
+
+- **Tipografia:** Source Sans 3, caixa alta; STUDIO em peso 400, ARCH em 600 (pesos já existentes). Espaçamento entre letras: principal 0,18em; secundária 0,32em no rótulo e 0,08em em ARCH. Nos arquivos, o texto está em contorno.
+- **Cores (tokens existentes, nenhum TC):** fundo claro — símbolo e ARCH em `neutral.900`, STUDIO em `color.text.secondary` (`neutral.600`), espiral e semente em `earth.700`; fundo escuro (`color.surface.inverse`) — símbolo e ARCH em `color.text.inverse`, STUDIO em `neutral.400`. Argila nunca sobre o escuro (2,21:1).
+- **Área de proteção:** altura do símbolo ÷ φ em todos os lados, medida **entre a marca e outros elementos**; a margem da página (`layout.page-gutter`) é a borda do layout.
+- **Espaço entre símbolo e texto:** altura do símbolo ÷ φ².
+- **Tamanho mínimo:** principal 140 px de largura; secundária 200 px. Abaixo disso, só o símbolo.
+- **Não:** distorcer, girar ou recolorir; aplicar sobre foto sem superfície opaca; trocar fonte, peso ou caixa; misturar com variantes descartadas.
+- **No site:** cabeçalho com a principal, link para a página inicial; rodapé com a secundária inversa sobre `Section inverse`; favicon com o símbolo claro. Imagens por arquivo (não inline), com `alt` igual ao nome do escritório e dimensões explícitas. Nenhum componente ou variante nova.
+- **Cor literal:** os SVGs de marca são a única exceção à proibição de cor literal da IM07-27; as cores deles são verificadas contra os primitivos por teste.
+- **Limitação aceita:** a 16 px, o favicon só mostra a silhueta, e o traço escuro quase some em abas escuras. A versão para tamanhos pequenos e o `apple-icon` (PNG) estão pendentes.

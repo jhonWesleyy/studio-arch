@@ -3,7 +3,7 @@
 ## 1. Status, versão, escopo e fontes
 
 **Status:** aprovado pelo usuário; gate "narrativa aprovada" aceito em 2026-11-30 (registro G4)  
-**Versão:** 1.2  
+**Versão:** 1.3  
 **Data:** 2026-11-30  
 **Etapa:** 04 — UX Architecture  
 **Gate:** narrativa aprovada  
@@ -379,7 +379,7 @@ Estrutura somente; formato e fonte técnica são da Etapa 07. Preparação para 
 | Nome (texto) | Sim | Studio Arch (IM07-59) |
 | Descritor de atividade (texto) | Sim | `[CONTEÚDO]` |
 | Frase de posicionamento (texto) | Sim | `[CONTEÚDO]` |
-| Logotipo / marca | Sim | `[CONTEÚDO]` |
+| Logotipo / marca | Sim | `[CONTEÚDO]` — *resolvido pela IM07-60 (2026-12-16): sistema da marca, `design-system.md` §17.1* |
 | E-mail de contato | Sim | `[CONTEÚDO]` |
 | WhatsApp | Sim | `[CONTEÚDO]` |
 | Cidade / endereço | Não | `[CONTEÚDO]` |
@@ -437,7 +437,7 @@ Prioridade: **P1** bloqueia a implementação com conteúdo real (Etapa 07) ou a
 | C-01a | Nome do escritório: "Studio Arch". *Resolvido pela IM07-59 (2026-12-16)* | P1 | Hero (H1), cabeçalho, títulos de página, dados estruturados |
 | C-01b | `[CONTEÚDO: descritor de atividade]` | P1 | Hero (H1), títulos de página |
 | C-02 | `[CONTEÚDO: frase de posicionamento]` | P1 | Hero |
-| C-03 | `[CONTEÚDO: logotipo / marca]` | P1 | Cabeçalho, rodapé, compartilhamento |
+| C-03 | `[CONTEÚDO: logotipo / marca]`. *Resolvido pela IM07-60 (2026-12-16)* | P1 | Cabeçalho, rodapé, compartilhamento |
 | C-04 | `[CONTEÚDO: projetos selecionados — 4 a 8, com dados da ficha]` | P1 | Projects, páginas de projeto |
 | C-05 | `[CONTEÚDO: fotografias de cada projeto, com direito de uso e crédito]` | P1 | Projects, páginas de projeto, Hero |
 | C-06 | `[CONTEÚDO: texto de cada projeto, 100 a 400 palavras]` | P1 | Páginas de projeto |
@@ -459,6 +459,8 @@ Prioridade: **P1** bloqueia a implementação com conteúdo real (Etapa 07) ou a
 | C-22 | `[CONTEÚDO: frase curta institucional do rodapé, opcional]` | P3 | Rodapé |
 
 > **Nota de revisão (2026-12-16, IM07-59):** o C-01 aprovado no G4 juntava o nome do escritório e o descritor de atividade. O proprietário decidiu o nome ("Studio Arch"), e o requisito foi dividido para que cada parte tenha estado próprio: C-01a (nome) está resolvido; C-01b (descritor de atividade) continua P1 pendente. A faixa "C-01 a C-22" usada em outros documentos continua valendo e inclui os dois. O C-03 (logotipo/marca) continua aberto. Fonte: `claude/governance/APPROVED_DECISIONS.md`.
+
+> **Nota de revisão (2026-12-16, IM07-60):** o C-03 está resolvido. O usuário aprovou o sistema da marca (símbolo "planta áurea"; versões principal, secundária e símbolo, para fundo claro e escuro), documentado em `design-system.md` §17.1, com os arquivos em `public/brand/`. A marca é usada no cabeçalho (principal), no rodapé (secundária inversa) e no favicon (símbolo). A imagem de compartilhamento continua no C-15. As notas e o texto aprovados acima não foram reescritos; só ganharam a marcação de resolvido. Fonte: `claude/governance/APPROVED_DECISIONS.md`.
 
 ## 11. SEO e acessibilidade em nível de UX
 
@@ -621,6 +623,7 @@ Respondidos pelo usuário em 2026-11-30: em todos, a recomendação (seção 13)
 | 1.0 | 2026-11-30 | Gate "narrativa aprovada" aceito pelo usuário (G4). Conteúdo da versão 0.2 aprovado sem ajustes; registro na seção 18. |
 | 1.1 | 2026-12-10 | Nota de remissão na seção 7.5 para UXA-01 e UXA-01.1 e para as decisões do A-3 e do A-4 (3D06-08.1), registrada com o aceite G6. Texto aprovado no G4 sem alteração. |
 | 1.2 | 2026-12-16 | Por decisão do proprietário (IM07-59), esta versão altera o texto aprovado no G4 nas seções 1, 9.1 e 10: "Studio Arch" passa a ser o nome do escritório, deixando de ser nome de trabalho do projeto ("Arch Studio"); a origem do campo Nome em 9.1 passa a ser a IM07-59; o C-01 é dividido em C-01a (nome, resolvido) e C-01b (descritor de atividade, pendente), com nota de revisão. A tabela de conformidade da seção 15.1 (registro do G4) foi mantida como registro. C-03 e a linha "Logotipo / marca" da seção 9.1 sem alteração. |
+| 1.3 | 2026-12-16 | Por acréscimo (IM07-60), C-03 marcado como resolvido na seção 10 e na linha "Logotipo / marca" da seção 9.1, com nova nota de revisão na seção 10. O texto aprovado das linhas e as notas anteriores foram mantidos; a imagem de compartilhamento continua no C-15. |
 
 ## 18. Registro do aceite do gate
 
