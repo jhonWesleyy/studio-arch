@@ -1,5 +1,33 @@
 # Próximas ações
 
+**Revisão vigente de 2026-12-17 — plano 0.9, IM07-61 a IM07-84.** O próximo incremento é o **07.3b — Infraestrutura e conteúdo visual de arquitetura**. A implementação aguarda a aprovação do diff de registro e a autorização do commit documental separado.
+
+- **07.3b.** Manter os dois projetos e slugs provisórios. Usar arquivos fornecidos pelo proprietário, com origem e aprovação registradas, ou áreas reservadas e marcadas enquanto pendentes. Integrar capa e sequência às páginas existentes, SEO, indexação e testes. Comparar o CSS gerado antes e depois.
+- **07.4.** Definir e aprovar os quatro projetos conceituais, nomes, conceitos e slugs. Completar as seções e integrar as oito validações de imagens ao `content:check` (plano §5). O C-20 foi definido pela IM07-66 em quatro imagens distintas por projeto, incluindo a capa, com objetivo editorial de seis. Falta conferir o acervo.
+- **07.6.** Manter o Motion nesta fase, incluindo P-3 e O-3.
+
+### Acompanhamento do portfólio conceitual
+
+Os 13 itens permanecem abertos. A IM07-61 complementa a IM07-59 quanto à natureza da marca. A IM07-81 permite conteúdo conceitual aprovado como definitivo, mantendo os demais critérios de indexação e publicação.
+
+- [ ] **C-01b** — Definir o descritor de atividade da marca conceitual.
+- [ ] **C-02** — Redigir e aprovar a frase de posicionamento.
+- [ ] **C-06** — Descrever o conceito arquitetônico de cada projeto.
+- [ ] **C-07** — Definir tipologias coerentes com o acervo para fichas e formulário.
+- [ ] **C-08** — Escolher entre canal de demonstração e contato profissional.
+- [ ] **C-09** — Adequar a política de privacidade ao funcionamento efetivo do site.
+- [ ] **C-11** — Definir as etapas do método conceitual e conferir a condição do G6 para o Method.
+- [ ] **C-13** — Reavaliar a necessidade de faixas de prazo e investimento no portfólio.
+- [ ] **C-14** — Revisar a expectativa de retorno sem prometer atendimento comercial fictício.
+- [ ] **C-19** — Rever os dados institucionais para evitar endereço comercial fictício.
+- [ ] **IM07-57** — Revisar a representação de `Organization` no JSON-LD da principal antes da publicação.
+- [ ] **Formulário 07.5** — Definir o destino dos envios e o comportamento da demonstração.
+- [ ] **Etapa 10** — Adequar os critérios finais de publicação ao portfólio conceitual.
+
+### Continuidade após o 07.3a
+
+A revisão acima prevalece sobre a sequência e as referências a conteúdo do escritório no registro anterior. Permanecem os cuidados de ambiente, verificação e as pendências herdadas das etapas anteriores.
+
 **Atualizado em:** 2026-12-17 (Incremento 07.3a, sistema da marca, concluído; IM07-60)
 
 0. **Etapa 07 em andamento.** Plano: `docs/deliverables/stage-07-implementation/implementation-plan.md` 0.8; decisões IM07-01 a IM07-60 (com os complementos da IM07-48, da IM07-49 e da IM07-60 e a correção da IM07-54), TC-04 e TC-05. **07.0 concluído** (commit `090f3ca`); **07.1 concluído** (commit `40450aa`); **07.2 concluído** (commit `f04ade9`); **07.3 concluído** (commits `39aed34`, `8741583` e `543e0d6`). **Renomeação para "Studio Arch" concluída** (IM07-59; commits `1551b2e`, `d783282` e o do registro): nome real do escritório, objeto `office` ainda `provisorio: true`, URL provisória `https://studio-arch.invalid`. **Next 16.5.2** (atualização de segurança, commit `dd34052`). **07.3a concluído** (IM07-60 e complemento; C-03 resolvido; commits `3784fe3`, `5e91992` e o do registro): marca em `public/brand/`, favicon `src/app/icon.svg`, logo principal no cabeçalho (24 px abaixo de `breakpoint.sm`, 32 px a partir dele, porque a 320 px os 32 px não cabiam com o "Menu") e secundária inversa no rodapé.

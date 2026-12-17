@@ -1,7 +1,17 @@
 # Etapa 07 — Frontend Implementation: plano de implementação
 
+**Status:** Etapa 07 em andamento. O 07.3a foi concluído. O próximo incremento é o 07.3b, com escopo aprovado e implementação pendente.
+
+**Versão:** 0.9 — 2026-12-17
+
+<details>
+<summary>Status anterior à inclusão do 07.3b</summary>
+
 **Status:** Em andamento. Incrementos 07.0 (fundação, seção 7), 07.1 (tokens, seção 8), 07.2 (componentes, seção 9) e 07.3 (layout, rotas, navegação no cliente e SEO, seção 10) concluídos; renomeação para "Studio Arch" concluída (IM07-59); Incremento 07.3a (sistema da marca, IM07-60) concluído; próximo: 07.4.  
 **Versão:** 0.8 — 2026-12-17  
+
+</details>
+
 **Idioma:** pt-BR  
 **Responsável:** Frontend Architecture Agent (agente 05), coordenado pelo Project Orchestrator (agente 00), com revisão do Technical Review Agent (agente 07).
 
@@ -44,6 +54,7 @@ Ordem e escopo aprovados pelo usuário em 2026-12-10 (IM07-20).
 | 07.2 | Componentes do Design System | `design-system.md` 1.1; DS03-01 a 04; D16 | `Button`, `Link`, `SkipLink`, `Container`, `Section`, `Grid` com testes de componente e axe verdes | Aprovação e commit |
 | 07.3 | Layout, rotas, navegação no cliente e SEO | UX §§4, 7, 11; UX04-02, 05 a 07, 14; ADR-009; 3D06-09; MO05-02, 03; IM07-05 | Todas as rotas respondem; navegação interna sem recarga comprovada em teste (condição 4 do G6); metadados, sitemap, robots, canônicas e JSON-LD | Aprovação e commit; se a navegação no cliente falhar, volta ao usuário |
 | 07.3a | Sistema da marca (IM07-60; acréscimo ao plano da IM07-20, sem mudar a ordem) | `passagem-marca.md`; `design-system.md` §17.1; IM07-47, IM07-49 | SVGs em `public/brand/`, favicon, logo no cabeçalho e no rodapé, testes de cor, de servir os arquivos e de largura a 320 px | Aprovação e commit só da marca |
+| 07.3b | Infraestrutura e conteúdo visual de arquitetura | IM07-61 a IM07-84, UX §§6, 9 a 11, Design System §17.2, ADR-005, ADR-009 e ADR-010 | Capa e sequência nas páginas dos dois projetos provisórios, estados pendentes, SEO e indexação verificados, comparação do CSS e três ciclos da verificação padrão | Aprovação do usuário antes de cada commit, com registro separado do código |
 | 07.4 | Seções em Server Components com conteúdo provisório | UX §§5, 6, 9, 10; UX04-01, 03, 04, 09, 11, 12; IM07-02 | Página completa e navegável sem JavaScript; ordem de foco da UX §7.5; marcadores de conteúdo visíveis | Aprovação e commit |
 | 07.5 | Formulário de contato | UX §8; UX04-08, 10; O-1; D13; IM07-09 | Fluxos de sucesso, erro de validação e falha testados; confirmação em H3; proteção sem desafio visual | Aprovação e commit |
 | 07.6 | Motion | `motion-architecture.md` §§4 a 10; MO05-01 a 07; P-2, P-3, O-2, O-3; IM07-15 | GSAP fora do carregamento inicial; testes sob reduced motion (inclusive mudança durante a visita); condição de MO05-01 decidida pela verificação | Aprovação e commit |
@@ -80,6 +91,9 @@ Justificativa da ordem: tudo que é visual depende dos tokens; componentes vêm 
 | 07.3 | URL base validada, provisória sem domínio, com noindex | R-3; IM07-05 |
 | 07.3 | Módulo único de ambiente validado | `architecture-base.md` §5.5 |
 | 07.3 | Playwright + axe | IM07-07 |
+| 07.3b | Imagens locais, modelo tipado, primitiva, proporções, otimização, textos alternativos, créditos e conteúdo pendente | IM07-63 a IM07-79 |
+| 07.3b | Integrar aos dois projetos provisórios, aos metadados e à decisão de indexação. Testar inclusive falhas e navegação sem JavaScript | IM07-80 a IM07-84 |
+| 07.4 | Definir e aprovar os quatro projetos, seus nomes, conceitos e slugs. Integrar as imagens às seções e concluir o `content:check` | IM07-65 a IM07-69, IM07-82 e IM07-83 |
 | 07.4 | Seis seções em Server Components, ordem e superfícies | UX04-01, 03, 04, 09, 11, 12; ADR-005 |
 | 07.4 | Conteúdo provisório marcado; `content:check` separado do build | IM07-02, IM07-03; C-01 a C-22 |
 | 07.4 | Imagens otimizadas, carregamento antecipado perto da tela | ADR-010; P-3 |
@@ -170,6 +184,30 @@ Aprovadas em 2026-12-10, em resposta às perguntas da Fase 1. Registro em `claud
 | IM07-59 | "Studio Arch" passa a ser o nome real do escritório, decidido pelo proprietário em 2026-12-16 para coincidir com a logo aprovada (logo principal horizontal, secundária empilhada e o símbolo da planta áurea). Substitui a IM07-52 somente no ponto do nome ("Arch Studio"): `office.name` = "Studio Arch", com `provisorio: true` mantido no objeto, porque descritor, posicionamento e contato ainda são marcadores (sem flag por campo; o modelo completo é do 07.4). A URL provisória da IM07-56 só muda de grafia, para `https://studio-arch.invalid` (continua `.invalid`, não indexável e acionando `isProvisionalSiteUrl`); nenhum domínio real é usado. `ux-architecture.md` 1.1 → 1.2: nome do escritório na seção 1, origem do Nome na 9.1 e C-01 dividido em C-01a (nome, resolvido) e C-01b (descritor de atividade, P1 pendente) na seção 10; tabela de conformidade do G4 mantida como registro; C-03 sem alteração. Fonte: decisão do proprietário, o que cumpre a regra "nenhum fato sobre o escritório inventado". Commits separados: registro da decisão, renomeação (`chore`) e registros |
 | IM07-60 | Sistema da marca (passagem `passagem-marca.md`, aprovada pelo usuário em 2026-12-16): símbolo "planta áurea" e três versões, para fundo claro e escuro; cores só de tokens existentes, argila só sobre claro; área de proteção = altura do símbolo ÷ φ, entre elementos; mínimos de 140 px (principal) e 200 px (secundária). Incremento próprio 07.3a. SVGs em `public/brand/` e `src/app/icon.svg`, cópias sem edição, únicas exceções à cor literal da IM07-27, com teste das cores contra `primitive.css`. Logo por `next/image`: principal a 32 px no cabeçalho (24 px abaixo de `breakpoint.sm` se não couber a 320 px), link para `/`, `h-20` mantido; secundária inversa a 64 px no rodapé, sem link. Favicon fiel ao símbolo, com limitação aceita a 16 px e em abas escuras. Sem token novo. Fecha o C-03 |
 | IM07-60 (complemento) | O favicon sai da detecção de classes do Tailwind: `@source not "./icon.svg"` em `src/app/globals.css`, logo depois do `@source not inline("ring")` (Tailwind v4.3, "Detecting classes in source files" > "Explicitly ignoring specific paths"). Motivo: na comparação do passo 4 da Fase 3, o `icon.svg` acrescentou uma classe ao CSS gerado, `.transform`, extraída dos atributos `transform="..."` do SVG, com cinco `@property` (`--tw-rotate-*`, `--tw-skew-*`): 137 classes e 26.732 bytes com o arquivo, 136 e 26.144 sem. Sem cor literal (o teste da IM07-45 passaria), mas CSS morto. Com a exclusão, a lista com o `icon.svg` é idêntica à de antes dele (136 classes, sem `.transform`), e `src/styles/tokens/brand-assets.test.ts` confere que a exclusão existe no `globals.css`. O `icon.svg` continua cópia sem edição |
+| IM07-61 | Studio Arch é a marca definitiva do escritório fictício. O proprietário pode aprovar conteúdo conceitual como definitivo para o portfólio. |
+| IM07-62 | Inserir o 07.3b entre o sistema da marca e as seções. |
+| IM07-63 | Admitir fotografias autorizadas, renders e visualizações, inclusive com IA, com origem, condições de uso e aprovação do proprietário. |
+| IM07-64 | Reservar a área da imagem pendente com marcador visível e `provisorio: true`. A reserva não conta para o mínimo. |
+| IM07-65 | Manter os dois projetos provisórios no 07.3b. Definir e aprovar nomes, conceitos e slugs dos quatro projetos no 07.4. |
+| IM07-66 | Mínimo de quatro imagens distintas por projeto, capa incluída. Objetivo editorial de seis, em ordem narrativa. |
+| IM07-67 | Hero com imagem aprovada de projeto desde o primeiro quadro, texto alternativo e crédito contextuais. |
+| IM07-68 | Imagem opcional do Studio, sem retratos individuais inicialmente. |
+| IM07-69 | Arquivos em `public/images/` por finalidade e slug, com caminhos locais e dimensões explícitas. Slugs provisórios no 07.3b. Marca em `public/brand/`. |
+| IM07-70 | Registrar origem, autoria, condições de uso, créditos e aprovação. Originais de produção sob guarda do proprietário, fora do Git. |
+| IM07-71 | Modelo tipado com textos traduzíveis separados, capa e galeria ordenada, reutilizável no Hero e no Studio. |
+| IM07-72 | `ArchitecturalImage` em `components/primitives/` com `next/image`, Server First, sem dependência de features, busca de dados ou animações. |
+| IM07-73 | Reservar a proporção intrínseca, manter texto acessível em falhas e usar tokens existentes, sem sombra, moldura ou arredondamento. |
+| IM07-74 | Usar WebP com o otimizador do Next. Comparar AVIF na Etapa 08. Qualquer dependência adicional exige nova aprovação. |
+| IM07-75 | `localPatterns` limitado a `/images/**` e `/brand/**` com `search: ""`. Sem fontes remotas. Preservar a IM07-44. |
+| IM07-76 | No máximo um `preload` editorial por página para a candidata clara a LCP. Demais imagens editoriais sob demanda. Preservar a marca. |
+| IM07-77 | `sizes` conforme a grade e os tokens existentes para largura completa, metade e dois terços. |
+| IM07-78 | Aplicar os limites de preparação abaixo, normalizar a orientação e remover GPS e metadados pessoais desnecessários, sem ferramenta adicional. |
+| IM07-79 | Texto alternativo contextual, `alt=""` nas decorativas e créditos sobre superfície opaca. Identificar o portfólio conceitual e preservar o título como nome do link. |
+| IM07-80 | OpenGraph e `summary_large_image` com imagem válida, `summary` sem ela. Imagens autorizadas no `CreativeWork` conceitual. |
+| IM07-81 | Conteúdo conceitual aprovado pode receber `provisorio: false`. URL provisória, conteúdo provisório ou imagem obrigatória pendente mantêm `noindex`. |
+| IM07-82 | O 07.3b pode antecipar validações reutilizáveis. Integrar as oito categorias abaixo ao `content:check` no 07.4, fora do build e obrigatório antes do deploy. |
+| IM07-83 | Capa e sequência narrativa nas duas páginas existentes no 07.3b. Quatro projetos e seções completas no 07.4. Motion no 07.6. |
+| IM07-84 | Testar imagens, acessibilidade, navegação sem JavaScript, falhas, estabilidade, antecipação, SEO e indexação. Comparar classes do Tailwind e executar três ciclos verdes. |
 
 IM07-21 a IM07-32 e TC-04 foram aprovados pelo usuário em 2026-12-11, em resposta à Fase 1 do Incremento 07.1. A IM07-28 foi aprovada como mudança de pilha registrada como TC-04, não como IM; a IM07-23 é interpretação, sem TC.
 
@@ -184,6 +222,32 @@ Os complementos da IM07-48 e da IM07-49 e a correção da IM07-54 foram aprovado
 A IM07-59 foi decidida pelo proprietário e aprovada pelo usuário em 2026-12-16, na proposta de renomeação anterior ao 07.4. A linha original da IM07-52 fica como aprovada em 2026-12-12; a IM07-59 prevalece no ponto do nome.
 
 A IM07-60 foi aprovada pelo usuário em 2026-12-16: o sistema da marca fora do repositório, e os ajustes nas respostas às perguntas da Fase 1 do 07.3a (incremento próprio, `next/image`, favicon fiel com limitação, proteção entre elementos) e ao plano (teste a 320 px, atualização de pacote em commit separado, cores do teste lidas de `primitive.css`). O complemento da IM07-60 foi aprovado pelo usuário em 2026-12-17, na parada do passo 4 da Fase 3 do 07.3a; a linha original fica como aprovada em 2026-12-16, e o complemento prevalece no que altera.
+
+**Nota de revisão de 2026-12-17 (IM07-61 a IM07-84).** O usuário aprovou o portfólio conceitual e o escopo do 07.3b. A IM07-62 acrescenta o incremento à ordem da IM07-20. A IM07-61 complementa a IM07-59 e a IM07-81 preserva a decisão central de indexação. A aprovação das regras não encerra as pendências de publicação nem o gate.
+
+**Preparação dos arquivos (IM07-78)**
+
+| Uso | Dimensão máxima | Peso máximo |
+|---|---|---|
+| Hero e capas | 2880 px no lado maior | 2 MB |
+| Galeria | 2560 px no lado maior | 1,5 MB |
+| Studio | 1920 px no lado maior | 1 MB |
+| Compartilhamento social | 1200 × 630 px | 300 KB |
+
+Na Etapa 08, comparar as variantes entregues pelo Next com as metas iniciais de 200 KB para o Hero em telas pequenas, 400 KB para o Hero em desktop e 250 KB por imagem da galeria. A avaliação considera resolução, densidade de tela e qualidade visual.
+
+**Oito verificações de imagens no `content:check` (IM07-82)**
+
+1. Existência dos arquivos e validade dos caminhos.
+2. Presença das capas e da imagem obrigatória do Hero.
+3. Pelo menos quatro imagens distintas por projeto, incluindo a capa.
+4. Validade das dimensões declaradas.
+5. Texto alternativo adequado à função informativa ou decorativa.
+6. Origem registrada e crédito obrigatório presente.
+7. Ausência de conteúdo pendente ou provisório. Conteúdo conceitual aprovado pode ser definitivo.
+8. Presença das imagens sociais exigidas para publicação.
+
+A revisão humana avalia a coerência arquitetônica, a fidelidade das descrições e a autorização de uso.
 
 **Limitações aceitas do 07.3** (aprovadas com as decisões; entram também no registro do incremento):
 
@@ -524,6 +588,10 @@ O cache já tinha 557 MB de outros projetos (`chromium-1243`, `chromium_headless
 | Conteúdo C-01 a C-22 (P1 bloqueia a publicação) | Escritório; Etapa 10 |
 | C-11 (número de etapas do método) | Escritório; condição 2 do G6 |
 | Estabilidade das View Transitions no framework | 07.6 (condição de MO05-01) |
+| Receber do proprietário os arquivos e os dados de origem. Até a aprovação, sinalizar o conteúdo provisório e reservar as áreas pendentes | 07.3b, IM07-63, IM07-64 e IM07-70 |
+| Definir quatro projetos, nomes, conceitos e slugs. Selecionar imagens, conferir o mínimo do C-20 e integrar o comando de validação | 07.4, IM07-65 a IM07-68 e IM07-82 |
+| Avaliar AVIF e as metas de entrega em comparação com WebP | Etapa 08, IM07-74 e IM07-78 |
+| Acompanhar as 13 pendências do portfólio em `claude/handoff/NEXT_ACTIONS.md`, inclusive a representação institucional da IM07-57 e os critérios da Etapa 10 | Revisão de conteúdo e publicação |
 
 ## 12. Riscos
 
@@ -562,3 +630,4 @@ O cache já tinha 557 MB de outros projetos (`chromium-1243`, `chromium_headless
 | 0.6.1 | 2026-12-16 | Atualização de segurança: `next` e `eslint-config-next` de 16.5.1 para 16.5.2 (seção 6), aprovada pelo usuário, em commit separado do 07.3a |
 | 0.7 | 2026-12-16 | Incremento 07.3a (sistema da marca), Fase 2: IM07-60 registrada na seção 5, linha do 07.3a na seção 3 e pendência do favicon para tamanhos pequenos e do `apple-icon` na seção 11. Nenhum código. Complemento da IM07-60 (exclusão do `icon.svg` da detecção de classes), aprovado em 2026-12-17, na seção 5 |
 | 0.8 | 2026-12-17 | Incremento 07.3a concluído (commits `3784fe3`, registro da decisão, e `5e91992`, código), aprovado pelo usuário depois da conferência no navegador. Logo do cabeçalho com 24 px de altura abaixo de `breakpoint.sm` e 32 px a partir dele: no teste a 320 px com o "Menu", os 32 px não cabiam (a logo era espremida para 22 px). `brand-assets.test.ts` em `src/styles/tokens/` (regra `arch/no-primitive-tokens`). Verificação: 311 testes unitários e 60 de ponta a ponta, sem erro nem aviso. Status atualizado |
+| 0.9 | 2026-12-17 | Registro das IM07-61 a IM07-84. Inclusão do 07.3b nas seções 3 e 4, critérios de imagens na seção 5 e pendências na seção 11. Implementação pendente. |

@@ -1,7 +1,17 @@
 # Etapa 03 — Design System
 
+**Status:** Design System aprovado no G3 em 2026-11-14. Acréscimo aprovado na Etapa 07.
+
+**Versão:** 1.4 — 2026-12-17
+
+<details>
+<summary>Status e versão anteriores à revisão de 2026-12-17</summary>
+
 **Status:** aprovado pelo usuário; gate de coerência visual aceito em 2026-11-14 (registro G3); acréscimos de 2026-11-30 (G4), de 2026-12-12 (Etapa 07, IM07-36) e de 2026-12-16 (Etapa 07, IM07-60, sistema da marca) na seção 17  
 **Versão:** 1.3  
+
+</details>
+
 **Etapa:** 03 — Design System  
 **Gate:** coerência visual aprovada pelo usuário  
 **Aprovador do gate:** usuário, proprietário do projeto
@@ -363,6 +373,7 @@ Decisão do usuário em 2026-11-14: **ACEITO** (seção 16).
 | 1.1 | 2026-11-30 | Acréscimo ao baseline G3 pelo aceite G4: classificação dos itens condicionais atualizada nas seções 4.1 e 4.2 (`SkipLink` e `Radio` confirmados; `IconButton` e `Checkbox` retirados); nota sobre TC-03 não criado na seção 8; nova seção 17. Nada aprovado em G3 foi alterado além da classificação dos itens condicionais. |
 | 1.2 | 2026-12-12 | Acréscimo ao baseline G3 aprovado pelo usuário na Etapa 07 (IM07-36, Incremento 07.2): raio do anel de foco, registrado na seção 17. A seção 6 não foi reescrita. |
 | 1.3 | 2026-12-16 | Acréscimo aprovado pelo usuário na Etapa 07 (IM07-60, Incremento 07.3a): sistema da marca, registrado na seção 17 (linha da tabela e seção 17.1). Nenhuma seção aprovada foi reescrita; nenhum token novo. |
+| 1.4 | 2026-12-17 | Acréscimo da primitiva de imagem na seção 17.2 (IM07-72, IM07-73, IM07-76, IM07-77 e IM07-79), sem novos tokens ou alteração da marca. |
 
 ## 16. Registro do aceite do gate
 
@@ -414,3 +425,12 @@ Acréscimo da Etapa 07. Registro: `claude/governance/APPROVED_DECISIONS.md` (IM0
 - **No site:** cabeçalho com a principal, link para a página inicial; rodapé com a secundária inversa sobre `Section inverse`; favicon com o símbolo claro. Imagens por arquivo (não inline), com `alt` igual ao nome do escritório e dimensões explícitas. Nenhum componente ou variante nova.
 - **Cor literal:** os SVGs de marca são a única exceção à proibição de cor literal da IM07-27; as cores deles são verificadas contra os primitivos por teste.
 - **Limitação aceita:** a 16 px, o favicon só mostra a silhueta, e o traço escuro quase some em abas escuras. A versão para tamanhos pequenos e o `apple-icon` (PNG) estão pendentes.
+
+### 17.2 Imagens de arquitetura (07.3b)
+
+**Nota de revisão de 2026-12-17 (IM07-72, IM07-73, IM07-76, IM07-77 e IM07-79).** Acrescenta-se ao inventário da seção 4 a primitiva `ArchitecturalImage` em `components/primitives/`. Ela usa `next/image` com abordagem Server First e recebe os dados da composição. Não busca conteúdo, não conhece features e não incorpora GSAP, Three.js ou animações narrativas.
+
+- Reservar a proporção intrínseca e preservar o enquadramento sempre que possível. Em caso de falha, manter a área, o texto e os links acessíveis. Para conteúdo pendente, usar superfície neutra e marcador visível.
+- Usar a grade e os tokens existentes para largura completa, metade e dois terços. Ajustar `sizes` à largura efetiva. Manter as imagens sem sombra, moldura ou arredondamento.
+- Descrever espaço, materiais e luz no texto alternativo das imagens informativas. Usar `alt=""` nas decorativas. O título dá nome ao link do projeto. Legendas e créditos ficam sobre superfície opaca, separados da imagem (UX04-12).
+- Reservar o `preload` explícito para no máximo uma imagem editorial por página, quando houver candidata clara a LCP. Preservar o carregamento da marca da seção 17.1.

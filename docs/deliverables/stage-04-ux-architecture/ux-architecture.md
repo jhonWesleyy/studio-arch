@@ -2,8 +2,18 @@
 
 ## 1. Status, versão, escopo e fontes
 
+**Status:** Arquitetura de UX aprovada no G4 em 2026-11-30. Acréscimo aprovado na Etapa 07.
+
+**Versão:** 1.4 — 2026-12-17
+
+<details>
+<summary>Status e versão anteriores à revisão de 2026-12-17</summary>
+
 **Status:** aprovado pelo usuário; gate "narrativa aprovada" aceito em 2026-11-30 (registro G4)  
 **Versão:** 1.3  
+
+</details>
+
 **Data:** 2026-11-30  
 **Etapa:** 04 — UX Architecture  
 **Gate:** narrativa aprovada  
@@ -415,6 +425,8 @@ Estrutura somente; formato e fonte técnica são da Etapa 07. Preparação para 
 | Ordem na seleção | Sim | Define a sequência na página principal e o "próximo projeto" |
 | Publicado | Sim | Projetos não publicados não aparecem nem são indexados |
 
+> **Nota de revisão de 2026-12-17 (IM07-61, IM07-65 e IM07-79).** Studio Arch é o nome definitivo da marca de um escritório fictício. A ficha pode identificar o projeto como conceitual. A apresentação deve tornar essa natureza clara e acessível, sem atribuir ao escritório obras construídas, clientes ou reconhecimentos inexistentes. No 07.3b permanecem os dois projetos e slugs provisórios. Os nomes, conceitos e slugs dos quatro projetos do 07.4 ainda dependem de definição e aprovação.
+
 ### 9.4 Método, Estúdio, Contato e páginas
 
 | Tipo | Campos | Obrigatórios |
@@ -461,6 +473,12 @@ Prioridade: **P1** bloqueia a implementação com conteúdo real (Etapa 07) ou a
 > **Nota de revisão (2026-12-16, IM07-59):** o C-01 aprovado no G4 juntava o nome do escritório e o descritor de atividade. O proprietário decidiu o nome ("Studio Arch"), e o requisito foi dividido para que cada parte tenha estado próprio: C-01a (nome) está resolvido; C-01b (descritor de atividade) continua P1 pendente. A faixa "C-01 a C-22" usada em outros documentos continua valendo e inclui os dois. O C-03 (logotipo/marca) continua aberto. Fonte: `claude/governance/APPROVED_DECISIONS.md`.
 
 > **Nota de revisão (2026-12-16, IM07-60):** o C-03 está resolvido. O usuário aprovou o sistema da marca (símbolo "planta áurea"; versões principal, secundária e símbolo, para fundo claro e escuro), documentado em `design-system.md` §17.1, com os arquivos em `public/brand/`. A marca é usada no cabeçalho (principal), no rodapé (secundária inversa) e no favicon (símbolo). A imagem de compartilhamento continua no C-15. As notas e o texto aprovados acima não foram reescritos; só ganharam a marcação de resolvido. Fonte: `claude/governance/APPROVED_DECISIONS.md`.
+
+> **Nota de revisão de 2026-12-17 (IM07-63 a IM07-68, IM07-79 a IM07-82).** Para o C-05, admitem-se fotografias autorizadas, renders e visualizações, inclusive com IA, com origem e condições de uso registradas e aprovação do proprietário. O C-20 exige no mínimo quatro imagens distintas por projeto, incluindo a capa, com objetivo editorial de seis. A ordem da galeria conduz a narrativa. Áreas pendentes preservam a proporção, exibem marcador e ficam fora da contagem.
+>
+> O Hero (C-16) usará uma imagem aprovada de projeto, de preferência o mesmo arquivo, com descrição e crédito contextuais. A imagem do Studio (C-21) é opcional, sem retratos individuais inicialmente. A seleção dos arquivos e a imagem de compartilhamento (C-15) seguem pendentes.
+>
+> Conteúdo conceitual expressamente aprovado pode ser definitivo. Imagens obrigatórias pendentes, outros conteúdos provisórios ou URL provisória mantêm o `noindex`. A identificação conceitual também vale para as imagens autorizadas no `CreativeWork`. A revisão da entidade institucional da IM07-57 continua pendente.
 
 ## 11. SEO e acessibilidade em nível de UX
 
@@ -624,6 +642,7 @@ Respondidos pelo usuário em 2026-11-30: em todos, a recomendação (seção 13)
 | 1.1 | 2026-12-10 | Nota de remissão na seção 7.5 para UXA-01 e UXA-01.1 e para as decisões do A-3 e do A-4 (3D06-08.1), registrada com o aceite G6. Texto aprovado no G4 sem alteração. |
 | 1.2 | 2026-12-16 | Por decisão do proprietário (IM07-59), esta versão altera o texto aprovado no G4 nas seções 1, 9.1 e 10: "Studio Arch" passa a ser o nome do escritório, deixando de ser nome de trabalho do projeto ("Arch Studio"); a origem do campo Nome em 9.1 passa a ser a IM07-59; o C-01 é dividido em C-01a (nome, resolvido) e C-01b (descritor de atividade, pendente), com nota de revisão. A tabela de conformidade da seção 15.1 (registro do G4) foi mantida como registro. C-03 e a linha "Logotipo / marca" da seção 9.1 sem alteração. |
 | 1.3 | 2026-12-16 | Por acréscimo (IM07-60), C-03 marcado como resolvido na seção 10 e na linha "Logotipo / marca" da seção 9.1, com nova nota de revisão na seção 10. O texto aprovado das linhas e as notas anteriores foram mantidos; a imagem de compartilhamento continua no C-15. |
+| 1.4 | 2026-12-17 | Notas nas seções 9.3 e 10 sobre o portfólio conceitual, os dois projetos provisórios do 07.3b, os quatro do 07.4, as imagens e o mínimo do C-20. Preservado o registro G4. |
 
 ## 18. Registro do aceite do gate
 
