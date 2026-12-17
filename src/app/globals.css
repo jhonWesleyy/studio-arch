@@ -14,6 +14,12 @@
  * "Explicitly excluding classes".
  */
 @source not inline("ring");
+/*
+ * O favicon (IM07-60) é cópia fiel do símbolo e fica em src/app/ por convenção do Next; os
+ * atributos transform="..." do SVG gerariam a classe .transform, CSS morto. Tailwind v4.3, mesma
+ * página, "Explicitly ignoring specific paths".
+ */
+@source not "./icon.svg";
 @import "../styles/tokens/primitive.css";
 @import "../styles/tokens/semantic.css";
 @import "../styles/utilities.css";
