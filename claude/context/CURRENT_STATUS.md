@@ -15,11 +15,20 @@ Este é o único documento que declara o estado vigente das etapas e dos gates. 
 **Etapa 05 — Motion Architecture:** Concluída  
 **Gate da Etapa 06 ("Performance validada"):** Aceito com condições em 2026-12-10 pelo usuário, proprietário do projeto (registro G6)  
 **Etapa 06 — 3D Architecture:** Concluída  
+**Etapa 07 — Frontend Implementation:** em andamento desde 2026-12-10. **07.3b concluído em 2026-12-17** com aprovação do usuário na branch `codex/07.3b-imagens`. Decisões IM07-61 a IM07-84 em `7ebabe9`, código em `babeb69`. O plano está na versão 0.10. O 07.4 inclui a implementação das seis seções e a definição dos quatro projetos conceituais.
+
+<details>
+<summary>Histórico da Etapa 07 até o sistema da marca (07.3a)</summary>
+
 **Etapa 07 — Frontend Implementation:** Em andamento desde 2026-12-10. Plano em `docs/deliverables/stage-07-implementation/implementation-plan.md` (versão 0.8); decisões IM07-01 a IM07-60 (com os complementos da IM07-48, da IM07-49 e da IM07-60 e a correção da IM07-54), TC-04 e TC-05 aprovadas (não são o aceite do gate). **Incremento 07.0 (fundação) concluído em 2026-12-10**, commit `090f3ca`. **Incremento 07.1 (tokens em CSS e ponte tipada) concluído em 2026-12-11**, commit `40450aa`. **Incremento 07.2 (componentes do Design System) concluído em 2026-12-12**, commit `f04ade9`. **Incremento 07.3 (layout, rotas, navegação no cliente e SEO) concluído em 2026-12-16**, commits `39aed34`, `8741583` e `543e0d6`, aprovados pelo usuário; navegação interna sem recarga comprovada em teste, inclusive na volta pelo histórico (3D06-09). Renomeação para "Studio Arch" concluída em 2026-12-16 (IM07-59): nome real do escritório, commits `1551b2e`, `d783282` e o do registro. Atualização de segurança do Next para 16.5.2 em 2026-12-16, commit `dd34052`. **Incremento 07.3a (sistema da marca) concluído em 2026-12-17** (IM07-60 e complemento; fecha o C-03), aprovado pelo usuário depois da conferência no navegador; commits `3784fe3` (registro da decisão), `5e91992` (código) e o do registro. Logo do cabeçalho com 24 px de altura abaixo de `breakpoint.sm` e 32 px a partir dele: a 320 px, os 32 px não cabiam com o "Menu" (a logo era espremida para 22 px). Próximo: Incremento 07.4 (seções em Server Components com conteúdo provisório), em sessão nova.  
+
+</details>
+
 **Gate da Etapa 07 ("Build estável"):** Não avaliado. Interpretação aprovada em IM07-01.
 
 ## Evidência
 
+- **Revisão de 2026-12-17 (07.3b).** O Design System 1.4 (§17.2) e a arquitetura de UX 1.4 (§§9.3 e 10) complementam as versões anteriores abaixo. O plano de implementação 0.10 registra a conclusão no histórico da seção 13. Os três ciclos consecutivos da verificação padrão passaram, cada um com 320 testes unitários e 64 de ponta a ponta.
 - Entregável `docs/deliverables/stage-01-architecture/architecture-base.md` na versão 1.0: política de versões, fronteiras de motion e 3D, detalhes da árvore, estrutura do Design System, convenções de código (incluindo erros e testes), grafo de dependências com `app/` como raiz de composição, contrato de configuração e decisões adiadas. Aceite na seção 10.
 - Entregável da Etapa 02 em `docs/deliverables/stage-02-design-tokens/design-tokens.md`, versão 1.3: sistema de tokens aprovado pelo usuário no gate G2, com os acréscimos TC-01 e TC-02 aprovados em 2026-11-14, TC-04 aprovado em 2026-12-11 e TC-05 aprovado em 2026-12-12 (seção 16); materializado em CSS na Etapa 07 (Incremento 07.1).
 - Entregável da Etapa 03 em `docs/deliverables/stage-03-design-system/design-system.md`, versão 1.3: Design System aprovado pelo usuário no gate G3 (2026-11-14), com decisões DS03-01 a DS03-04, TC-01 e TC-02. Aceite na seção 16. Acréscimo de 2026-11-30 (G4, seção 17): `SkipLink` e `Radio` confirmados; `IconButton` e `Checkbox` retirados; TC-03 não criado. Acréscimo de 2026-12-12 (IM07-36, seção 17): o anel de foco segue o raio do controle. Acréscimo de 2026-12-16 (IM07-60, seção 17.1): sistema da marca. Componentes React e CSS continuam adiados para a Etapa 07.
@@ -69,6 +78,7 @@ Este é o único documento que declara o estado vigente das etapas e dos gates. 
 - **Etapa 07:** observação O-1 (confirmação de sucesso em H3); requisitos do formulário (seção 8.5); rotas, metadados e dados estruturados (seções 4 e 11).
 - **Etapa 10:** indicadores de UX04-15, sem meta numérica.
 - **Conteúdo do escritório:** requisitos C-01 a C-22 abertos, exceto o C-01a (nome), resolvido pela IM07-59, e o C-03 (logotipo/marca), resolvido pela IM07-60; P1 (C-01 a C-09) bloqueia a implementação com conteúdo real e a publicação.
+- **Revisão do conteúdo em 2026-12-17 (IM07-61, IM07-63, IM07-66 e IM07-81).** Studio Arch é a marca definitiva de um escritório fictício. O proprietário pode aprovar conteúdo conceitual como definitivo. O C-20 exige pelo menos quatro imagens distintas por projeto, incluindo a capa, com objetivo editorial de seis. Faltam os arquivos e a conferência do acervo. As demais pendências de publicação continuam em acompanhamento.
 - **Riscos aceitos com o gate:** jornadas não validadas com usuários; conteúdo real inexistente; estrutura do Method não confirmada; privacidade sem parecer jurídico; domínio indefinido (R-3).
 
 ## Limites
@@ -94,7 +104,15 @@ Este é o único documento que declara o estado vigente das etapas e dos gates. 
   - o tipo `Organization` será revisto com o conteúdo real (`LocalBusiness`, se houver endereço, C-19).
 - **Desde o Incremento 07.3a (IM07-60):** os 6 SVGs da marca em `public/brand/` e o favicon `src/app/icon.svg`, cópias sem edição dos arquivos aprovados (`docs/deliverables/stage-07-implementation/marca/`), únicas exceções à cor literal, com teste das cores contra `primitive.css` (`src/styles/tokens/brand-assets.test.ts`); `icon.svg` fora da detecção de classes do Tailwind (complemento da IM07-60). Cabeçalho com a logo principal por `next/image`, com link para `/` (24 px de altura abaixo de `breakpoint.sm`, 32 px a partir dele, `h-20` mantido); rodapé com a secundária inversa a 64 px, sem link. Testes unitários do cabeçalho e do rodapé e `tests/marca.spec.ts` (arquivos servidos, favicon, 1280, 390 e 320 px).
 - **Limites do 07.3a:** favicon fiel ao símbolo, só a silhueta legível a 16 px e traço escuro quase invisível em abas escuras; versão para tamanhos pequenos e `apple-icon` (PNG) pendentes (aba Design, com nova aprovação).
+- **Desde o 07.3b.** As duas rotas provisórias usam `ProjectCover` e `ProjectGallery` de `src/features/projects/components/`. Cada página reserva uma capa e três posições na galeria. O rodapé identifica o portfólio conceitual. O site mantém `noindex` e o cartão `summary` enquanto faltam os conteúdos e a imagem social.
+- **Limites do 07.3b.** Não há imagens de arquitetura aprovadas no repositório. As reservas não contam para o C-20. Os testes de carregamento e falha usaram dados de teste. Continuam pendentes as seções completas, o formulário, o Motion narrativo, o 3D e a medição de desempenho com o acervo definitivo.
+
+<details>
+<summary>Limite anterior à primeira composição em src/features/projects/</summary>
+
 - **Ainda não existem:** as seis seções com conteúdo e as features (`src/features/`), o formulário de contato, código de motion além do provider do cabeçalho (GSAP) e de 3D (`src/three/`).
+
+</details>
 
 ## Memória do projeto
 

@@ -1,8 +1,19 @@
 # Etapa 07 — Frontend Implementation: plano de implementação
 
+**Status:** 07.3b concluído em 2026-12-17. O próximo incremento previsto é o 07.4. Estado da etapa e do gate em `claude/context/CURRENT_STATUS.md`.
+
+**Versão:** 0.10 — 2026-12-17
+
+**Nota de revisão de 2026-12-17.** O usuário aprovou o diff do 07.3b (IM07-61 a IM07-84). As duas páginas provisórias utilizam as reservas da IM07-64. A entrega dos arquivos e dos dados de origem da seção 11 continua pendente. A aprovação do incremento não encerra a curadoria nem autoriza a publicação.
+
+<details>
+<summary>Status da versão 0.9 antes da implementação</summary>
+
 **Status:** Etapa 07 em andamento. O 07.3a foi concluído. O próximo incremento é o 07.3b, com escopo aprovado e implementação pendente.
 
 **Versão:** 0.9 — 2026-12-17
+
+</details>
 
 <details>
 <summary>Status anterior à inclusão do 07.3b</summary>
@@ -631,3 +642,4 @@ O cache já tinha 557 MB de outros projetos (`chromium-1243`, `chromium_headless
 | 0.7 | 2026-12-16 | Incremento 07.3a (sistema da marca), Fase 2: IM07-60 registrada na seção 5, linha do 07.3a na seção 3 e pendência do favicon para tamanhos pequenos e do `apple-icon` na seção 11. Nenhum código. Complemento da IM07-60 (exclusão do `icon.svg` da detecção de classes), aprovado em 2026-12-17, na seção 5 |
 | 0.8 | 2026-12-17 | Incremento 07.3a concluído (commits `3784fe3`, registro da decisão, e `5e91992`, código), aprovado pelo usuário depois da conferência no navegador. Logo do cabeçalho com 24 px de altura abaixo de `breakpoint.sm` e 32 px a partir dele: no teste a 320 px com o "Menu", os 32 px não cabiam (a logo era espremida para 22 px). `brand-assets.test.ts` em `src/styles/tokens/` (regra `arch/no-primitive-tokens`). Verificação: 311 testes unitários e 60 de ponta a ponta, sem erro nem aviso. Status atualizado |
 | 0.9 | 2026-12-17 | Registro das IM07-61 a IM07-84. Inclusão do 07.3b nas seções 3 e 4, critérios de imagens na seção 5 e pendências na seção 11. Implementação pendente. |
+| 0.10 | 2026-12-17 | 07.3b concluído com aprovação do usuário. Decisões em `7ebabe9` e código em `babeb69`. Primitiva de imagem, capa e sequência nos dois projetos provisórios, SEO e indexação. Três ciclos consecutivos aprovados com 320 testes unitários e 64 de ponta a ponta por ciclo. CSS com dez classes novas em uso e acréscimo de 526 bytes. Acervo e quatro projetos conceituais pendentes para o 07.4. |

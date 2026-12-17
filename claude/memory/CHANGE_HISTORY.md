@@ -1,5 +1,14 @@
 # Histórico de alterações
 
+## 2026-12-17 — Etapa 07 — Incremento 07.3b concluído (IM07-61 a IM07-84)
+
+- O usuário aprovou os registros em `7ebabe9` e o código em `babeb69`, na branch `codex/07.3b-imagens`. O Studio Arch é um portfólio conceitual. O rodapé identifica essa finalidade.
+- A primitiva `ArchitecturalImage` usa `next/image` e dimensões do conteúdo. Capa e galeria preservam a ordem e a proporção nas duas páginas provisórias, inclusive sem JavaScript. O otimizador aceita origens locais em `/images/**` e `/brand/**` sem consulta.
+- Imagens provisórias participam da decisão de indexação. Imagens informativas aprovadas podem entrar nos metadados sociais e no `CreativeWork`. Sem arquivo válido, permanece `summary`.
+- Três ciclos consecutivos de lint, typecheck, formatação, build, Vitest e Playwright passaram. Cada ciclo teve 320 testes unitários e 64 de ponta a ponta. A comparação dos builds do próprio worktree passou de 124 para 134 classes e de 23.301 para 23.827 bytes de CSS. As dez classes adicionadas têm uso na composição. Os tokens, as dependências e as versões dos pacotes foram preservados.
+- A conversão do PNG de teste em WebP foi confirmada em cópia temporária do build (HTTP 200). A galeria sem JavaScript e a falha de decodificação da capa foram verificadas com dados de teste. As medições de desempenho com imagens de arquitetura ficam para a Etapa 08.
+- Não foram aprovados arquivos, nomes ou slugs definitivos. O 07.4 recebe a curadoria dos quatro projetos, a integração das seções e o `content:check`. As 13 pendências seguem em `claude/handoff/NEXT_ACTIONS.md`. Estado do gate em `claude/context/CURRENT_STATUS.md`.
+
 ## 2026-12-17 — Etapa 07: Incremento 07.3a (sistema da marca) concluído (IM07-60)
 
 - **Decisões do usuário:** IM07-60 (sistema da marca aprovado em 2026-12-16 fora do repositório, com os ajustes das respostas da Fase 1 e do plano); complemento da IM07-60 em 2026-12-17 (`@source not "./icon.svg"` no `globals.css`). Fecha o C-03.

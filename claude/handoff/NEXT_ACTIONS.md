@@ -1,8 +1,21 @@
 # Próximas ações
 
+**Próximo incremento — 07.4.** O código do 07.3b está em `babeb69` na branch `codex/07.3b-imagens`, com as decisões de `7ebabe9`. Consultar `claude/context/CURRENT_STATUS.md` e o plano 0.10, seções 3 a 5, 11 e 13. As regras da IM07-61 à IM07-84 prevalecem sobre as referências anteriores a um escritório real.
+
+- Receber do proprietário as imagens e informações de origem, autoria, condições de uso, créditos e aprovação. Registrar a procedência conforme IM07-70. Enquanto faltarem arquivos, manter os marcadores e o espaço reservado. Os arquivos finais de projeto vão em `public/images/projetos/<slug>/` após a definição dos slugs.
+- Ao substituir os dois projetos provisórios, adaptar os testes de rotas, imagens, SEO, acessibilidade e navegação que usam seus slugs ou marcadores. Conferir a sequência, os créditos, a capa candidata a LCP e a imagem social de cada página. Preservar o `noindex` com URL ou conteúdo provisório.
+- Reutilizar `ArchitecturalImage` nas seções e incluir o conteúdo novo na avaliação de `hasProvisionalContent`. O Hero usa uma imagem aprovada de projeto. A imagem do Studio é opcional.
+- Na Etapa 08, medir LCP, CLS e peso das variantes com o acervo aprovado e comparar WebP e AVIF.
+
+<details>
+<summary>Planejamento anterior à implementação do 07.3b</summary>
+
 **Revisão vigente de 2026-12-17 — plano 0.9, IM07-61 a IM07-84.** O próximo incremento é o **07.3b — Infraestrutura e conteúdo visual de arquitetura**. A implementação aguarda a aprovação do diff de registro e a autorização do commit documental separado.
 
 - **07.3b.** Manter os dois projetos e slugs provisórios. Usar arquivos fornecidos pelo proprietário, com origem e aprovação registradas, ou áreas reservadas e marcadas enquanto pendentes. Integrar capa e sequência às páginas existentes, SEO, indexação e testes. Comparar o CSS gerado antes e depois.
+
+</details>
+
 - **07.4.** Definir e aprovar os quatro projetos conceituais, nomes, conceitos e slugs. Completar as seções e integrar as oito validações de imagens ao `content:check` (plano §5). O C-20 foi definido pela IM07-66 em quatro imagens distintas por projeto, incluindo a capa, com objetivo editorial de seis. Falta conferir o acervo.
 - **07.6.** Manter o Motion nesta fase, incluindo P-3 e O-3.
 
