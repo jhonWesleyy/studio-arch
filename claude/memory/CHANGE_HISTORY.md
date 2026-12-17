@@ -1,5 +1,14 @@
 # Histórico de alterações
 
+## 2026-12-16 — Etapa 07: atualização de segurança do Next para 16.5.2
+
+- **Aprovação do usuário:** atualização proposta na conferência de segurança do começo do Incremento 07.3a (IM07-44), em commit separado do 07.3a.
+- **Motivo:** o `pnpm audit` não acusava nada, mas a release v16.5.2 do Next (2026-12-15) corrige 8 avisos de segurança, 5 altos e 3 moderados. Alcançam o projeto: XSS por prefetch de link de outra origem no App Router (GHSA-v7pf-f7p7-pj9g) e negação de serviço na Image Optimization (GHSA-8887-pcm3-cj28, GHSA-7v27-pfr2-q832); os de Server Action importam a partir do 07.5.
+- **Versões:** `next` e `eslint-config-next` de 16.5.1 para 16.5.2, versão exata, com o lockfile. A 16.5.2 era a correção estável mais recente da linha 16.5.x e já tinha passado da idade mínima do pnpm (padrão de 1440 min).
+- **Documentos:** `implementation-plan.md` (seção 6 e histórico, 0.6.1).
+- **Verificação:** instalação limpa com `--frozen-lockfile`; `lint`, `typecheck`, `format:check`, `test` (280 testes), `build` e `test:e2e` (55 testes: 44 no Chromium, 11 no WebKit), todos com exit 0, sem aviso; nenhum `AGENTS.md` criado.
+- **Próximo:** Incremento 07.3a (sistema da marca, IM07-60), passo 2 da Fase 3.
+
 ## 2026-12-16 — Etapa 07: renomeação do projeto para "Studio Arch" (IM07-59)
 
 - **Decisão do usuário:** IM07-59, "Studio Arch" como nome real do escritório, decidido pelo proprietário para coincidir com a logo aprovada; substitui a IM07-52 só no ponto do nome ("Arch Studio"). C-01 dividido em C-01a (nome, resolvido) e C-01b (descritor de atividade, pendente). C-03 (logotipo/marca) continua aberto.

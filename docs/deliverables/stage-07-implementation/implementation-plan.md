@@ -1,7 +1,7 @@
 # Etapa 07 — Frontend Implementation: plano de implementação
 
 **Status:** Em andamento. Incrementos 07.0 (fundação, seção 7), 07.1 (tokens, seção 8), 07.2 (componentes, seção 9) e 07.3 (layout, rotas, navegação no cliente e SEO, seção 10) concluídos; renomeação para "Studio Arch" concluída (IM07-59); próximo: 07.4.  
-**Versão:** 0.6 — 2026-12-16  
+**Versão:** 0.6.1 — 2026-12-16  
 **Idioma:** pt-BR  
 **Responsável:** Frontend Architecture Agent (agente 05), coordenado pelo Project Orchestrator (agente 00), com revisão do Technical Review Agent (agente 07).
 
@@ -228,6 +228,8 @@ Fontes: registro npm (`registry.npmjs.org`; `pnpm view`, consultado em 2026-12-1
 **`postcss.config.mjs` e a seção 6.5 de `architecture-base.md`.** "Sem arquivo JavaScript de configuração" refere-se ao antigo `tailwind.config.js`. O `postcss.config.mjs` é exigido pela integração do Tailwind CSS v4 com o Next.js e só registra o plugin `@tailwindcss/postcss`, sem configurar tokens nem tema; o tema continua CSS-first (ADR-012).
 
 View Transitions: o guia do Next.js (`nextjs.org/docs/app/guides/view-transitions`, atualizado em 2026-11-16) diz que funcionam no App Router sem configuração, com React 19.3, sem marcar o recurso como experimental. A condição de MO05-01 é decidida no 07.6.
+
+**Atualização de segurança do Next (2026-12-16, aprovada pelo usuário).** `next` e `eslint-config-next` de 16.5.1 para **16.5.2**, versão exata, com o lockfile (`@next/env`, `@next/eslint-plugin-next` e `@next/swc-darwin-arm64` acompanham). Origem: conferência de segurança do começo do 07.3a (IM07-44). O `pnpm audit` não acusava nada ("No known vulnerabilities found"), mas a release v16.5.2 (`github.com/vercel/next.js/releases/tag/v16.5.2`, 2026-12-15) corrige 8 avisos, 5 altos e 3 moderados. Os que alcançam o projeto: XSS por prefetch de link de outra origem no App Router (GHSA-v7pf-f7p7-pj9g) e negação de serviço na Image Optimization (GHSA-8887-pcm3-cj28, GHSA-7v27-pfr2-q832); os de Server Action (GHSA-4f2j-f7g9-g3gf, GHSA-rq6j-fh97-5944) importam a partir do 07.5. A 16.5.2 era a correção estável mais recente da linha 16.5.x (`latest`) e já tinha passado da idade mínima de publicação do pnpm (padrão de 1440 min; `next` publicado em 2026-12-15T18:55Z, conferido em 2026-12-17T02:19Z). Verificação: instalação limpa com `--frozen-lockfile` e `lint`, `typecheck`, `format:check`, `test` (280), `build` e `test:e2e` (55: 44 no Chromium, 11 no WebKit), todos com exit 0, sem aviso e sem `AGENTS.md`. Commit separado do 07.3a. A tabela acima continua como registro do 07.0.
 
 ## 7. Registro do Incremento 07.0 — fundação (concluído em 2026-12-10)
 
@@ -551,3 +553,4 @@ O cache já tinha 557 MB de outros projetos (`chromium-1243`, `chromium_headless
 | 0.4 (ajuste) | 2026-12-12 | Incremento 07.3, Fase 2: decisões IM07-46 a IM07-57 registradas na seção 5 (IM07-48, 53, 55 e 56 com ajustes do usuário) e limitações aceitas do 07.3. Sem TC-06. Nenhum código |
 | 0.5 | 2026-12-16 | Incremento 07.3 concluído (commits `39aed34`, `8741583` e `543e0d6`): complementos da IM07-48 e da IM07-49, correção da IM07-54 e IM07-58 (seção 5); limitação do Safari reescrita ("comprovado no WebKit 27.2 do Playwright"); registro, versões, navegadores, provas, verificação, limitações e "Por que foi feito assim — 07.3" (seção 10); pendências e riscos atualizados. Seções 10 a 12 renumeradas para 11 a 13; referências ao risco do ESLint corrigidas para a seção 12; transcrição do escape na linha da IM07-57 corrigida (o registro de 2026-12-12 dizia "escape de `<` como `<`"; a decisão aprovada é `\u003c`), sem mudar a decisão |
 | 0.6 | 2026-12-16 | Renomeação anterior ao 07.4: IM07-59 (seção 5), "Studio Arch" como nome real do escritório, substituindo a IM07-52 só no nome; URL provisória `https://studio-arch.invalid`. Commits `1551b2e` (registro da decisão), `d783282` (renomeação) e o deste registro. Pendência da seção 11 encerrada; status atualizado. Registros históricos (IM07-52, IM07-56, seção 10) sem alteração |
+| 0.6.1 | 2026-12-16 | Atualização de segurança: `next` e `eslint-config-next` de 16.5.1 para 16.5.2 (seção 6), aprovada pelo usuário, em commit separado do 07.3a |
