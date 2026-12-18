@@ -1,5 +1,25 @@
 # Histórico de alterações
 
+## 2026-12-17 — 07.4 · Encerramento da Fase 1B e abertura da Fase 1C
+
+- IM07-105. Decisões 39 a 44 aprovadas. Distribuição de 4, 12 e 8 vistas adicionais por ciclo e critérios de continuidade registrados no portfólio. Abertura do briefing de produção e procedência. Nenhum arquivo de imagem aprovado nesta rodada.
+
+## 2026-12-17 — 07.4 · Fase 1B, Rodadas 04 e 05
+
+- IM07-104. Aprovadas as decisões 33 a 38, incluindo a introdução de Projetos e a produção progressiva. Revisão de encerramento aberta, com seleção dos arquivos pendente para a Fase 1C.
+
+## 2026-12-17 — 07.4 · Fase 1B, Rodadas 03 e 04
+
+- IM07-103. Litoral e Campo aprovados sem ajustes. Abertura da curadoria conjunta das quatro fichas, com propostas 33 a 38 ainda em avaliação.
+
+## 2026-12-17 — 07.4 · Fase 1B, Rodadas 02 e 03
+
+- IM07-102. Mata e Cidade aprovados, com ajuste na introdução da Casa Duas Soleiras. Abertura das propostas de Litoral e Campo e registro de seis reservas por projeto.
+
+## 2026-12-17 — 07.4 · Fase 1B, Rodadas 01 e 02
+
+- Estratégia aprovada na IM07-101. Fichas de Mata e Cidade propostas em `docs/deliverables/stage-07-implementation/portfolio-07.4.md`. Reservas sem imagens aprovadas.
+
 ## 2026-12-17 — 07.4 · Encerramento da Fase 1A e abertura da Fase 1B
 
 - Decisões 54 a 57. Consolidação aprovada com identificação e crédito juntos no rodapé e descrição SEO preservada (IM07-99).

@@ -1,6 +1,6 @@
 # Próximas ações
 
-**07.4 — Fase 1B.** Definir o conjunto de quatro estudos residenciais e depois elaborar cada ficha conforme a decisão 56 do [briefing](../../docs/deliverables/stage-07-implementation/briefing-07.4.md) e a IM07-100. Usar “Ano do estudo” e “área prevista”. Incluir revisão verbal e procedência por imagem. Manifesto × Método é referência flexível. Usar o rodapé consolidado na IM07-99 e preservar a descrição SEO da decisão 49.
+**07.4 — Fase 1C, Rodada 01.** Definir a estratégia de produção e a origem das imagens (IM07-63 e IM07-70). A seguir, alinhar linguagem fotográfica e referências geométricas antes de produzir as vistas. Seguir os [ciclos e critérios de continuidade aprovados](../../docs/deliverables/stage-07-implementation/portfolio-07.4.md) na IM07-105. Validar 01.01, 02.01, 03.01 e 04.01 em conjunto antes de expandir. Avaliar o Hero na ordem 03.04 → 01.03 → 03.01. Preservar o rodapé da IM07-99 e a descrição SEO da decisão 49 da Fase 1A.
 
 - Antes de publicar o repositório, revisar segredos no histórico, decidir a visibilidade de `claude/` e `docs/` e preparar o README como estudo de caso provisório. Antes de publicar o site, definir nome profissional, LinkedIn e URL do repositório. Verificar acesso ao crédito. Migrar o link para o estudo de caso dedicado quando disponível.
 
@@ -27,8 +27,8 @@ As marcações abaixo acompanham as decisões editoriais. A implementação perm
 
 - [x] **C-01b** — Descritor aprovado na Rodada 03.
 - [x] **C-02** — Posicionamento aprovado na Rodada 03.
-- [ ] **C-06** — Descrever o conceito arquitetônico de cada projeto.
-- [ ] **C-07** — Definir tipologias coerentes com o acervo para fichas e formulário.
+- [x] **C-06** — Quatro conceitos e descrições aprovados (IM07-102 e IM07-103).
+- [ ] **C-07** — Tipologias das fichas aprovadas. Conferir coerência com o acervo na Fase 1C e definir opções do formulário no 07.5.
 - [ ] **C-08** — Definir LinkedIn antes da publicação. E-mail profissional opcional (IM07-95).
 - [ ] **C-09** — Conferir processamento, logs e hospedagem para concluir a política (IM07-89).
 - [x] **C-11** — Cinco etapas aprovadas na Rodada 05, atendendo à condição 2 do G6.

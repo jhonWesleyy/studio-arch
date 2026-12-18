@@ -2,7 +2,7 @@
 
 **Atualizado em:** 2026-12-17
 
-**Último acréscimo:** 2026-12-17 — encerramento da Fase 1A e diretrizes para a Fase 1B (IM07-99 e IM07-100).
+**Último acréscimo:** 2026-12-17 — encerramento da Fase 1B e abertura da Fase 1C (IM07-105).
 
 ## Estado do gate
 
@@ -163,6 +163,26 @@ O proprietário aprovou a consolidação e o encerramento da Fase 1A, o início 
 |---|---|---|---|
 | IM07-99 | IM07-93 e IM07-94 | Reunir em um bloco “Projeto conceitual de arquitetura.” seguido de “Design e desenvolvimento front-end por [Nome].” Preservar o destino do crédito e a descrição SEO da IM07-96. | 54 |
 | IM07-100 | UX04-04, IM07-65, IM07-70 e IM07-79 | Usar “Ano do estudo” e “área prevista” nas fichas. Registrar em cada ficha a revisão das expressões proibidas da Rodada 02 e a procedência por imagem. A correspondência Manifesto × Método serve como referência editorial flexível. | 56 |
+
+### 07.4 — Fase 1B · Rodada 01
+
+**IM07-101 — Estratégia dos quatro estudos.** O proprietário aprovou em 17/12/2026 as [diretrizes e faixas da Rodada 01](../../docs/deliverables/stage-07-implementation/portfolio-07.4.md). Mata, cidade, litoral e campo em ordem preliminar, localização preferencialmente regional, nomes autorais em português, áreas flexíveis e ano único de concepção do portfólio (2026). Madeira, concreto aparente, pedra clara e concreto pigmentado ou superfícies terrosas, respectivamente. Apresentar as fichas em pares com a mesma profundidade. A aprovação não se estende às propostas individuais.
+
+### 07.4 — Fase 1B · Rodada 02
+
+**IM07-102 — Mata e Cidade.** Em 17/12/2026 o proprietário aprovou as [fichas da Rodada 02](../../docs/deliverables/stage-07-implementation/portfolio-07.4.md) da Casa na Cota das Copas (`casa-na-cota-das-copas`, decisões 09 a 14) e da Casa Duas Soleiras (`casa-duas-soleiras`, decisões 15 a 20). Na decisão 19, a introdução passa a distinguir o pátio central do jardim de entrada. Nomes, localização, conceitos, programa, materiais, textos, SEO e sequências visuais aprovados. Arquivos, procedência, capa final e publicação continuam pendentes.
+
+### 07.4 — Fase 1B · Rodada 03
+
+**IM07-103 — Litoral e Campo.** Em 17/12/2026 o proprietário aprovou integralmente as [fichas da Rodada 03](../../docs/deliverables/stage-07-implementation/portfolio-07.4.md). Casa Sombra de Maré (`casa-sombra-de-mare`, decisões 21 a 26) e Casa entre Dois Terreiros (`casa-entre-dois-terreiros`, decisões 27 a 32). A aprovação inclui identidade, conceito, programa, materialidade, textos, SEO e sequência de vistas. A ordem definitiva do conjunto, os arquivos, as capas finais, a imagem do Hero e a publicação continuam pendentes.
+
+### 07.4 — Fase 1B · Rodada 04
+
+**IM07-104 — Curadoria e produção progressiva.** Em 17/12/2026 o proprietário aprovou as [decisões 33 a 38](../../docs/deliverables/stage-07-implementation/portfolio-07.4.md). Ordem de referência e navegação circular Mata → Cidade → Litoral → Campo → Mata, a conferir com o acervo. Capas candidatas 01.01, 02.01, 03.01 e 04.01. Preservar as sequências e diferenciar enquadramentos. Abrir a lista essencial com “Quatro estudos conceituais de arquitetura residencial.” Reservar os resumos às páginas individuais. Avaliar o Hero na ordem 03.04, 01.03 e 03.01, admitindo outras imagens aprovadas. Validar as quatro referências antes de ampliar para quatro e depois seis vistas por estudo. A escolha dos arquivos permanece pendente.
+
+### 07.4 — Fase 1B · Rodada 05
+
+**IM07-105 — Consolidação e passagem para a Fase 1C.** Em 17/12/2026 o proprietário aprovou o portfólio, a distribuição das 24 vistas pelos três ciclos e os critérios de continuidade arquitetônica da [Rodada 05](../../docs/deliverables/stage-07-implementation/portfolio-07.4.md) (39 a 41). Aprovou o encerramento da Fase 1B (42), autorizou o commit exclusivamente documental após conferência dos arquivos (43) e a abertura do briefing da Fase 1C (44). A aprovação de imagens, a implementação do incremento, a publicação e o aceite do gate permanecem pendentes.
 
 ## Decisões da Etapa 06 validadas pelo usuário
 
