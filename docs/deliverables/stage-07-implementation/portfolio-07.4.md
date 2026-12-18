@@ -75,14 +75,14 @@ Do caminho de chegada até a ponta da varanda, os pés se mantêm na mesma altur
 
 | Reserva | Função | Vista proposta | Origem | Autoria | Condições de uso | Crédito | Aprovação |
 |---|---|---|---|---|---|---|---|
-| 01.01 | Capa | Vista oblíqua a partir da encosta baixa, com varanda, apoios e copas | Pendente | Pendente | Pendentes | A conferir | Pendente |
-| 01.02 | Galeria | Passarela de chegada entre os troncos | Pendente | Pendente | Pendentes | A conferir | Pendente |
-| 01.03 | Galeria | Vista da entrada até o banco da varanda | Pendente | Pendente | Pendentes | A conferir | Pendente |
-| 01.04 | Galeria | Mesa na parte larga junto à cozinha | Pendente | Pendente | Pendentes | A conferir | Pendente |
-| 01.05 | Galeria | Biblioteca na ponta estreita e folhagem próxima | Pendente | Pendente | Pendentes | A conferir | Pendente |
-| 01.06 | Galeria | Janela do quarto voltada ao jardim de encosta | Pendente | Pendente | Pendentes | A conferir | Pendente |
+| 01.01 | Capa | Vista oblíqua a partir da encosta baixa, com varanda, apoios e copas | IA sobre G01/C01 · R01 | A confirmar | Pendentes | A conferir | Visual aprovada · publicação pendente |
+| 01.02 | Galeria | Passarela de chegada entre os troncos | IA sobre G01/C01 e 01.01 · R03 | A confirmar | Pendentes | A conferir | Visual aprovada · publicação pendente |
+| 01.03 | Galeria | Vista da entrada até o banco da varanda | IA sobre G01/C01 e 01.01 · R01 | A confirmar | Pendentes | A conferir | Visual aprovada · publicação pendente |
+| 01.04 | Galeria | Mesa na parte larga junto à cozinha | IA sobre 01.04 R01 · R02 | A confirmar | Pendentes | A conferir | Visual aprovada · publicação pendente |
+| 01.05 | Galeria | Biblioteca na ponta estreita e folhagem próxima | IA sobre G01/C01 e 01.01 · R01 | A confirmar | Pendentes | A conferir | Visual aprovada · publicação pendente |
+| 01.06 | Galeria | Janela do quarto voltada ao jardim de encosta | IA sobre G01/C01, 01.02 e 01.03 · R01 | A confirmar | Pendentes | A conferir | Visual aprovada · publicação pendente |
 
-**Revisão verbal · Rodada 02 da Fase 1A.** Título, resumo, descrição e metadados conferidos, sem expressões proibidas ou alegações de obra executada. As vistas são instruções de curadoria. Textos alternativos, legendas e créditos dependem das imagens aprovadas e deverão passar pela mesma revisão na Fase 1C. Contagem atual para C-20 de 0/4.
+**Revisão verbal · Rodada 02 da Fase 1A.** Título, resumo, descrição e metadados conferidos, sem expressões proibidas ou alegações de obra executada. As vistas são instruções de curadoria. Textos alternativos, legendas e créditos dependem das imagens aprovadas e deverão passar pela mesma revisão na Fase 1C. Vistas com aprovação visual para o mínimo de C-20 — 4/4. Publicação pendente.
 
 ### 02 · Casa Duas Soleiras
 
@@ -131,14 +131,14 @@ No andar superior, os três quartos se voltam para o pátio. Painéis móveis de
 
 | Reserva | Função | Vista proposta | Origem | Autoria | Condições de uso | Crédito | Aprovação |
 |---|---|---|---|---|---|---|---|
-| 02.01 | Capa | Pátio visto da galeria, mostrando a árvore e os dois níveis | Pendente | Pendente | Pendentes | A conferir | Pendente |
-| 02.02 | Galeria | Plano de concreto da rua e primeira soleira | Pendente | Pendente | Pendentes | A conferir | Pendente |
-| 02.03 | Galeria | Jardim de entrada, banco e segunda porta à esquerda | Pendente | Pendente | Pendentes | A conferir | Pendente |
-| 02.04 | Galeria | Abertura da sala para o pátio | Pendente | Pendente | Pendentes | A conferir | Pendente |
-| 02.05 | Galeria | Vista diagonal entre cozinha e galeria | Pendente | Pendente | Pendentes | A conferir | Pendente |
-| 02.06 | Galeria | Vista de um quarto através dos painéis de madeira | Pendente | Pendente | Pendentes | A conferir | Pendente |
+| 02.01 | Capa | Pátio visto da galeria, mostrando a árvore e os dois níveis | IA sobre G01/C01 · R01 | A confirmar | Pendentes | A conferir | Visual aprovada · publicação pendente |
+| 02.02 | Galeria | Plano de concreto da rua e primeira soleira | IA sobre G01/C01 e 02.01 · R01 | A confirmar | Pendentes | A conferir | Visual aprovada · publicação pendente |
+| 02.03 | Galeria | Jardim de entrada, banco e segunda porta à esquerda | IA sobre 02.03 R01 · R02 | A confirmar | Pendentes | A conferir | Visual aprovada · publicação pendente |
+| 02.04 | Galeria | Abertura da sala para o pátio | IA sobre G01/C01 e 02.01 · R01 | A confirmar | Pendentes | A conferir | Visual aprovada · publicação pendente |
+| 02.05 | Galeria | Vista diagonal entre cozinha e galeria | IA sobre G01/C01, 02.01 e 02.04 · R01 | A confirmar | Pendentes | A conferir | Visual aprovada · publicação pendente |
+| 02.06 | Galeria | Vista de um quarto através dos painéis de madeira | IA sobre 02.06 R01 e 02.05 · R02 | A confirmar | Pendentes | A conferir | Visual aprovada · publicação pendente |
 
-**Revisão verbal · Rodada 02 da Fase 1A.** Título, resumo, descrição e metadados conferidos, sem expressões proibidas ou alegações de obra executada. As vistas são instruções de curadoria. Textos alternativos, legendas e créditos dependem das imagens aprovadas e deverão passar pela mesma revisão na Fase 1C. Contagem atual para C-20 de 0/4.
+**Revisão verbal · Rodada 02 da Fase 1A.** Título, resumo, descrição e metadados conferidos, sem expressões proibidas ou alegações de obra executada. As vistas são instruções de curadoria. Textos alternativos, legendas e créditos dependem das imagens aprovadas e deverão passar pela mesma revisão na Fase 1C. Vistas com aprovação visual para o mínimo de C-20 — 4/4. Publicação pendente.
 
 ## Rodada 03 · Litoral e Campo aprovados
 
@@ -191,14 +191,14 @@ Ao longo da tarde, a borda da sombra muda de lugar. As cadeiras de palha acompan
 
 | Reserva | Função | Vista proposta | Origem | Autoria | Condições de uso | Crédito | Aprovação |
 |---|---|---|---|---|---|---|---|
-| 03.01 | Capa | Do fundo do salão, muros de pedra nas laterais e horizonte sob o beiral | Pendente | Pendente | Pendentes | A conferir | Pendente |
-| 03.02 | Galeria | Vista da faixa de areia para a cobertura e os quatro módulos da ala íntima | Pendente | Pendente | Pendentes | A conferir | Pendente |
-| 03.03 | Galeria | Ducha lateral a céu aberto, banco e nicho para sandálias | Pendente | Pendente | Pendentes | A conferir | Pendente |
-| 03.04 | Galeria | Da cozinha para a mesa da varanda com as portas recolhidas | Pendente | Pendente | Pendentes | A conferir | Pendente |
-| 03.05 | Galeria | Vista ao longo das venezianas com um painel parcialmente fechado | Pendente | Pendente | Pendentes | A conferir | Pendente |
-| 03.06 | Galeria | Cadeiras de palha e limite da sombra no piso de pedra, com o mar ao fundo | Pendente | Pendente | Pendentes | A conferir | Pendente |
+| 03.01 | Capa | Do fundo do salão, muros de pedra nas laterais e horizonte sob o beiral | IA sobre G01/C01 · R01 | A confirmar | Pendentes | A conferir | Visual aprovada · publicação pendente |
+| 03.02 | Galeria | Vista da faixa de areia para a cobertura e os quatro módulos da ala íntima | IA sobre G01/C01 e 03.01 · R01 | A confirmar | Pendentes | A conferir | Visual aprovada · publicação pendente |
+| 03.03 | Galeria | Ducha lateral a céu aberto, banco e nicho para sandálias | IA sobre 03.03 R01 · R02 | A confirmar | Pendentes | A conferir | Visual aprovada · publicação pendente |
+| 03.04 | Galeria | Da cozinha para a mesa da varanda com as portas recolhidas | IA sobre G01/C01 e 03.01 · R01 | A confirmar | Pendentes | A conferir | Visual aprovada · publicação pendente |
+| 03.05 | Galeria | Vista ao longo das venezianas com um painel parcialmente fechado | IA sobre G01/C01 e 03.01 · R01 | A confirmar | Pendentes | A conferir | Visual aprovada · publicação pendente |
+| 03.06 | Galeria | Cadeiras de palha e limite da sombra no piso de pedra, com o mar ao fundo | IA sobre G01/C01, 03.04 e 03.01 · R01 | A confirmar | Pendentes | A conferir | Visual aprovada · publicação pendente |
 
-**Revisão verbal · Rodada 02 da Fase 1A.** Título, resumo, descrição e metadados conferidos, sem expressões proibidas ou alegações de obra executada. As vistas são instruções de curadoria. Textos alternativos, legendas e créditos serão conferidos com os arquivos na Fase 1C. Contagem atual para C-20 de 0/4.
+**Revisão verbal · Rodada 02 da Fase 1A.** Título, resumo, descrição e metadados conferidos, sem expressões proibidas ou alegações de obra executada. As vistas são instruções de curadoria. Textos alternativos, legendas e créditos serão conferidos com os arquivos na Fase 1C. Vistas com aprovação visual para o mínimo de C-20 — 4/4. Publicação pendente.
 
 ### 04 · Casa entre Dois Terreiros
 
@@ -247,14 +247,14 @@ De longe, as três empenas de concreto pigmentado acompanham a cor da terra. Ent
 
 | Reserva | Função | Vista proposta | Origem | Autoria | Condições de uso | Crédito | Aprovação |
 |---|---|---|---|---|---|---|---|
-| 04.01 | Capa | Do vale, três empenas de concreto pigmentado e dois intervalos abertos | Pendente | Pendente | Pendentes | A conferir | Pendente |
-| 04.02 | Galeria | Chegada pelo terreiro de saibro, ateliê aberto e cavaletes | Pendente | Pendente | Pendentes | A conferir | Pendente |
-| 04.03 | Galeria | Vista longitudinal da galeria com os três acessos | Pendente | Pendente | Pendentes | A conferir | Pendente |
-| 04.04 | Galeria | Da cozinha para a mesa sob a árvore no terreiro gramado | Pendente | Pendente | Pendentes | A conferir | Pendente |
-| 04.05 | Galeria | Vista lateral do alpendre central avançando além das pontas dos dois pavilhões vizinhos | Pendente | Pendente | Pendentes | A conferir | Pendente |
-| 04.06 | Galeria | De um quarto, janela voltada para o campo e madeira escura sob o telhado | Pendente | Pendente | Pendentes | A conferir | Pendente |
+| 04.01 | Capa | Do vale, três empenas de concreto pigmentado e dois intervalos abertos | IA sobre G01/C01 · R01 | A confirmar | Pendentes | A conferir | Visual aprovada · publicação pendente |
+| 04.02 | Galeria | Chegada pelo terreiro de saibro, ateliê aberto e cavaletes | IA sobre G01/C01 e 04.01 · R01 | A confirmar | Pendentes | A conferir | Visual aprovada · publicação pendente |
+| 04.03 | Galeria | Vista longitudinal da galeria com os três acessos | IA sobre G01/C01 e 04.01 · R01 | A confirmar | Pendentes | A conferir | Visual aprovada · publicação pendente |
+| 04.04 | Galeria | Da cozinha para a mesa sob a árvore no terreiro gramado | IA sobre G01/C01 e 04.01 · R01 | A confirmar | Pendentes | A conferir | Visual aprovada · publicação pendente |
+| 04.05 | Galeria | Vista lateral do alpendre central avançando além das pontas dos dois pavilhões vizinhos | IA sobre 04.05 R01 · R02 | A confirmar | Pendentes | A conferir | Visual aprovada · publicação pendente |
+| 04.06 | Galeria | De um quarto, janela voltada para o campo e madeira escura sob o telhado | IA sobre G01/C01, 04.03 e 04.02 · R01 | A confirmar | Pendentes | A conferir | Visual aprovada · publicação pendente |
 
-**Revisão verbal · Rodada 02 da Fase 1A.** Título, resumo, descrição e metadados conferidos, sem expressões proibidas ou alegações de obra executada. As vistas são instruções de curadoria. Textos alternativos, legendas e créditos serão conferidos com os arquivos na Fase 1C. Contagem atual para C-20 de 0/4.
+**Revisão verbal · Rodada 02 da Fase 1A.** Título, resumo, descrição e metadados conferidos, sem expressões proibidas ou alegações de obra executada. As vistas são instruções de curadoria. Textos alternativos, legendas e créditos serão conferidos com os arquivos na Fase 1C. Vistas com aprovação visual para o mínimo de C-20 — 4/4. Publicação pendente.
 
 ## Rodada 04 · Curadoria, diferenciação e ordem narrativa
 
@@ -323,7 +323,20 @@ A tabela orienta a implementação da sequência editorial. A coluna final indic
 | Litoral | 03.01 | 03.02, 03.04, 03.05 | 03.03, 03.06 |
 | Campo | 04.01 | 04.02, 04.03, 04.04 | 04.05, 04.06 |
 
-A sequência editorial das galerias permanece a das fichas. Validar as quatro referências antes de ampliar o acervo.
+Os IDs das fichas identificam reservas permanentes. A ordem de apresentação é definida pela curadoria abaixo. Validar as quatro referências antes de ampliar o acervo.
+
+### Ordem editorial aprovada · IM07-123
+
+Contar a capa como primeira posição. A galeria começa na posição 2. A decisão 89 B altera a apresentação de duas séries e preserva os IDs de procedência. As decisões 92 e 93 confirmam a ordem e as capas.
+
+| Estudo | Capa aprovada | Galeria em ordem de exibição |
+|---|---|---|
+| Mata | 01.01 | 01.02 → 01.03 → 01.05 → 01.04 → 01.06 |
+| Cidade | 02.01 | 02.02 → 02.03 → 02.04 → 02.05 → 02.06 |
+| Litoral | 03.01 | 03.02 → 03.03 → 03.04 → 03.05 → 03.06 |
+| Campo | 04.01 | 04.02 → 04.04 → 04.03 → 04.05 → 04.06 |
+
+As 24 imagens são visualizações conceituais geradas com IA. Usar `origin: "generated"` na implementação. Condições gerais consultadas na Rodada 18, conforme `revisoes/uso-18.md`. A conferência individual de titularidade e uso permanece pendente.
 
 ### Continuidade arquitetônica
 
@@ -336,6 +349,8 @@ A sequência editorial das galerias permanece a das fichas. Validar as quatro re
 
 Preservar a geometria e os materiais das fichas. Podem variar a posição da câmera, a distância focal, o enquadramento, a profundidade de campo, pequenas nuances de luz natural, a abertura de portas e painéis móveis e os objetos cotidianos compatíveis com o ambiente. Corrigir ou rejeitar qualquer imagem com inconsistência arquitetônica relevante.
 
-**C-16.** A primeira referência a produzir para o Litoral é a vista 03.01. A prioridade na escolha do Hero é 03.04 → 01.03 → 03.01. A escolha só pode ser concluída depois de comparar as candidatas disponíveis e aprovadas. Avaliar a distinção entre Hero e capa, o enquadramento e os textos alternativos em cada contexto.
+**C-16.** Após a comparação ampliada da IM07-122, a IM07-123 confirma 01.03 R01 no Hero e 01.01 na capa da Mata. Reutilizar 01.03 por referência, com texto alternativo próprio.
 
-**Pendências.** As 24 reservas aguardam arquivos. Para cada imagem, preencher origem, autoria, condições de uso, créditos e aprovação. Selecionar recortes sociais e avaliar a maquete opcional separadamente. Preservar os marcadores e o controle de indexação enquanto houver conteúdo obrigatório pendente.
+**Histórico da curadoria.** Quatro referências do ciclo 1 têm aprovação visual (IM07-113). Preservar os apoios arredondados da varanda do Litoral. As três vistas complementares da Mata têm aprovação visual (IM07-114). 02.02 e 02.04 foram aprovadas (IM07-115). 02.03 R02, 03.02, 03.04 e 03.05 R01 foram aprovadas, encerrando a condição da Cidade e confirmando a continuidade do Litoral (IM07-116). 04.02, 04.03 e 04.04 R01 e a continuidade do Campo receberam aprovação visual (IM07-117). O mínimo visual de C-20 foi atingido. 01.04 R02 e 01.06 R01, a continuidade visual e a sequência das seis vistas da Mata foram aprovadas (IM07-118). 02.05 R01 e 02.06 R02, a continuidade visual e a sequência das seis vistas da Cidade foram aprovadas (IM07-119). 03.03 R02 e 03.06 R01, a continuidade visual e a sequência das seis vistas do Litoral foram aprovadas (IM07-120). 04.05 R02, 04.06 R01, a continuidade visual e a sequência das seis vistas do Campo foram aprovadas (IM07-121). As 24 vistas têm aprovação visual. A identidade conjunta foi aprovada (IM07-122). Capas e Hero aprovados (IM07-123). Recortes, maquete e textos aprovados (IM07-124). [Inventário e auditoria da Rodada 20](direcao-de-arte-07.4.md).
+
+**Entrega e publicação.** As 24 aguardam arquivos finais para o site. Completar autoria, condições de uso, créditos e aprovações por imagem. Preservar os marcadores e o controle de indexação enquanto houver conteúdo obrigatório pendente.

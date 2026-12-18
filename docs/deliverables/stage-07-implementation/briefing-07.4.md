@@ -83,6 +83,8 @@ Decisões aprovadas pelo proprietário em 17/12/2026, conforme UX §6.1 e UX04-0
 | 15 · Link do Hero | B | “Ver projetos”, link textual discreto para `#projetos`. |
 | 16 · Hierarquia de leitura | B | Um único H1 em duas linhas visuais, com “Studio Arch” em destaque e o descritor abaixo. Manter o travessão visualmente oculto e disponível para tecnologias assistivas. |
 
+**Complemento da Fase 1C (IM07-122 a IM07-124).** Usar 01.03 R01 da Mata no Hero em 3:2, com cinco colunas de texto e sete de imagem no desktop, quatro para cada no tablet e texto antes da imagem no celular. H1, posicionamento e link ficam em área opaca separada da visualização, conforme UX04-12. Nenhum texto sobre as imagens. Usar “visualizações conceituais” para as imagens no site e na procedência. Indicação aprovada junto à seleção e nas páginas individuais — “Visualizações conceituais geradas com IA.” No Hero e junto à maquete do Campo no Estúdio (C-21), usar “Visualização conceitual gerada com IA.”
+
 **Critério de verificação do H1.** Conferir que o nome acessível calculado seja exatamente “Studio Arch — Arquitetura residencial contemporânea”, com espaços ao redor do travessão. A frase de posicionamento vem em um parágrafo separado.
 
 **Diretriz para a Rodada 04 (C-10).** O Manifesto deve desenvolver a relação entre o lugar e a vida cotidiana sem repetir a frase do Hero. A aprovação dos textos do Hero não inclui a escolha da imagem (C-16).

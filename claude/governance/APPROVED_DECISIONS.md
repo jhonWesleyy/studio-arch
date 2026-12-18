@@ -1,8 +1,8 @@
 # Decisões formalmente aprovadas
 
-**Atualizado em:** 2026-12-17
+**Atualizado em:** 2026-12-18
 
-**Último acréscimo:** 2026-12-17 — encerramento da Fase 1B e abertura da Fase 1C (IM07-105).
+**Último acréscimo:** 2026-12-18 — transição da Fase 1C à 1D (IM07-125).
 
 ## Estado do gate
 
@@ -183,6 +183,64 @@ O proprietário aprovou a consolidação e o encerramento da Fase 1A, o início 
 ### 07.4 — Fase 1B · Rodada 05
 
 **IM07-105 — Consolidação e passagem para a Fase 1C.** Em 17/12/2026 o proprietário aprovou o portfólio, a distribuição das 24 vistas pelos três ciclos e os critérios de continuidade arquitetônica da [Rodada 05](../../docs/deliverables/stage-07-implementation/portfolio-07.4.md) (39 a 41). Aprovou o encerramento da Fase 1B (42), autorizou o commit exclusivamente documental após conferência dos arquivos (43) e a abertura do briefing da Fase 1C (44). A aprovação de imagens, a implementação do incremento, a publicação e o aceite do gate permanecem pendentes.
+
+### 07.4 — Fase 1C · Rodada 01
+
+**IM07-106 — Estratégia de produção visual.** Em 17/12/2026 o proprietário aprovou as [decisões 01 a 08 da Fase 1C](../../docs/deliverables/stage-07-implementation/direcao-de-arte-07.4.md). Geometria 3D simplificada com plantas esquemáticas e IA, diretório externo dedicado, fotorrealismo arquitetônico e presença humana indireta, sem pessoas inicialmente. Pesquisa por atributos e painéis de referências exclusivamente internos. Ficha complementar compacta por imagem e aprovação progressiva conforme IM07-105. A aprovação desta estratégia não abrange as propostas fotográficas da Rodada 02 nem os arquivos finais.
+
+### 07.4 — Fase 1C · Rodada 02
+
+**IM07-107 — Linguagem fotográfica.** Em 17/12/2026 o proprietário aprovou as [decisões 09 a 16 da Fase 1C](../../docs/deliverables/stage-07-implementation/direcao-de-arte-07.4.md). 09 B, 10 B, 11 B, 12 B, 13 A, 14 B e 15 B. Na 16, aprovou os quatro grupos de conferência de arquitetura, fotografia, edição e publicação. Os parâmetros iniciais orientam os testes. Plantas, volumes e câmeras da Rodada 03 seguem em avaliação.
+
+### 07.4 — Fase 1C · Rodada 03
+
+**IM07-108 — Configurações geométricas e plano de câmeras.** Em 17/12/2026 o proprietário aprovou as [decisões 17 a 23 da Fase 1C](../../docs/deliverables/stage-07-implementation/direcao-de-arte-07.4.md). 17 B, plantas esquemáticas. 18 a 21, configurações de Mata, Cidade, Litoral e Campo conforme propostas. 22 B, planejamento das 24 câmeras e detalhamento por ciclo. 23, seis verificações geométricas na ordem 01.01 → 02.01 → 03.01 → 04.01 → 03.04 → 01.03. Modelagem e testes pendentes. Mantidos os quatro estudos iniciais e a ordem de avaliação do Hero da IM07-105.
+
+### 07.4 — Fase 1C · Rodada 04
+
+**IM07-109 — Modelagem e piloto da Mata.** Em 18/12/2026 o proprietário aprovou as [decisões 24 a 30](../../docs/deliverables/stage-07-implementation/direcao-de-arte-07.4.md). 24 B, modelagem local em Node.js e WebGL. 25 A, acervo externo ao lado do repositório. 26 B, organização por residência e versões de geometria e câmera. 27 B, duas passagens. 28 B, cinco plantas, quatro volumes e seis perspectivas. 29, seis critérios de avaliação geométrica aprovados. 30 B, criação do ambiente e execução do piloto da Casa na Cota das Copas com 01.01. A avaliação dos resultados e a expansão para outras casas ficam para a Rodada 05.
+
+### 07.4 — Fase 1C · Rodada 05
+
+**IM07-110 — Piloto da Mata e primeira passagem.** Em 18/12/2026 o proprietário aprovou as [decisões 31 a 33](../../docs/deliverables/stage-07-implementation/direcao-de-arte-07.4.md). 31, geometria preliminar G01 da Mata aprovada. 32 A, manter 01.01 G01/C01 para avaliação conjunta. 33 B, autorizada a modelagem de Cidade, Litoral e Campo na primeira passagem, com plantas, volumes e conferência de áreas. Permanecem pendentes a validação conjunta das seis perspectivas e a aprovação das imagens finais.
+
+### 07.4 — Fase 1C · Rodada 06
+
+**IM07-111 — Geometrias G01 e segunda passagem.** Em 18/12/2026 o proprietário aprovou as [decisões 34 a 37](../../docs/deliverables/stage-07-implementation/direcao-de-arte-07.4.md). 34 a 36, geometrias preliminares G01 da Cidade, do Litoral e do Campo. 37 B, segunda passagem completa autorizada, com cinco novas perspectivas e revisão conjunta das seis vistas, preservando 01.01 G01/C01. A validação das perspectivas e o início da produção fotorrealista permanecem pendentes.
+
+### 07.4 — Fase 1C · Rodada 07
+
+**IM07-112 — Validação geométrica e primeiro ciclo.** Em 18/12/2026 o proprietário aprovou as [decisões 38 a 44](../../docs/deliverables/stage-07-implementation/direcao-de-arte-07.4.md). Validadas 01.01 (38), 02.01 (39 A), 03.01 (40), 04.01 (41 A), 03.04 (42) e 01.03 (43 A) em G01/C01. Na decisão 44 B, autorizou a produção de quatro referências fotorrealistas iniciais, apenas 01.01, 02.01, 03.01 e 04.01. Aprovação das imagens geradas, expansão e publicação dependem de decisões próprias.
+
+### 07.4 — Fase 1C · Rodada 08
+
+**IM07-113 — Referências R01 e continuidade visual.** Em 18/12/2026 o proprietário aprovou as [decisões 45 a 50](../../docs/deliverables/stage-07-implementation/direcao-de-arte-07.4.md). 45 A, 46 A, 47 A e 48 A validam visualmente 01.01, 02.01, 03.01 e 04.01 R01. Preservar os apoios arredondados da varanda do Litoral nas próximas vistas. 49, identidade visual conjunta aprovada. 50 A, autorização do ciclo 2 limitada à Mata (01.02, 01.03 e 01.05). A seleção final de capas e Hero e a autorização para publicar permanecem pendentes.
+
+### 07.4 — Fase 1C · Rodada 09
+
+**IM07-114 — Continuidade da Mata e lote da Cidade.** Em 18/12/2026 o proprietário aprovou as [decisões 51 a 55](../../docs/deliverables/stage-07-implementation/direcao-de-arte-07.4.md). 51 A, 01.02 R03 frontal. 52 A, 01.03 R01 mantida como segunda candidata ao Hero. 53 A, 01.05 R01. 54, continuidade visual da Mata aprovada. 55 A, produção do segundo ciclo da Cidade autorizada para 02.02, 02.03 e 02.04. A seleção final do Hero e a publicação continuam pendentes.
+
+**IM07-115 — Cidade e segundo ciclo do Litoral.** Em 18/12/2026 o proprietário definiu as [decisões 56 a 60](../../docs/deliverables/stage-07-implementation/direcao-de-arte-07.4.md). 56 A, 02.02 R01 aprovada. 57 A, revisar a cobertura e reduzir a profundidade aparente do banco de 02.03. 58 A, 02.04 R01 aprovada. 59, continuidade da Cidade aprovada sob condição de revisão de 02.03. 60 A, produção de 03.02, 03.04 e 03.05 autorizada. A validação da revisão e a publicação seguem pendentes.
+
+**IM07-116 — Continuidade da Cidade e do Litoral e lote do Campo.** Em 18/12/2026 o proprietário aprovou as [decisões 61 a 66](../../docs/deliverables/stage-07-implementation/direcao-de-arte-07.4.md). 61 A, aprovação de 02.03 R02 e encerramento da condição da decisão 59 da IM07-115. 62 A, 03.02 R01. 63 A, 03.04 R01 mantida como primeira candidata ao Hero. 64 A, 03.05 R01. 65, continuidade visual do Litoral aprovada. 66 A, segundo ciclo do Campo autorizado para 04.02, 04.03 e 04.04. Seleção final do Hero e publicação pendentes.
+
+**IM07-117 — Continuidade do Campo e terceiro ciclo da Mata.** Em 18/12/2026 o proprietário aprovou as [decisões 67 a 71](../../docs/deliverables/stage-07-implementation/direcao-de-arte-07.4.md). 67 A, 04.02 R01. 68 A, 04.03 R01 com a compressão visual dos intervalos. 69 A, 04.04 R01. 70, continuidade visual do Campo aprovada, completando o mínimo visual de 16 vistas de C-20. 71 A, produção de 01.04 e 01.06 da Mata autorizada. Publicação e escolha final do Hero pendentes.
+
+**IM07-118 — Sequência completa da Mata e ciclo 3 da Cidade.** Em 18/12/2026 o proprietário aprovou as [decisões 72 a 75](../../docs/deliverables/stage-07-implementation/direcao-de-arte-07.4.md). 72 A, 01.04 R02. 73 A, 01.06 R01. 74, continuidade visual e sequência editorial das seis vistas da Mata aprovadas. 75 A, produção de 02.05 e 02.06 da Cidade autorizada. Publicação e escolha final do Hero pendentes.
+
+**IM07-119 — Sequência completa da Cidade e ciclo 3 do Litoral.** Em 18/12/2026 o proprietário aprovou as [decisões 76 a 79](../../docs/deliverables/stage-07-implementation/direcao-de-arte-07.4.md). 76 A, 02.05 R01. 77 A, 02.06 R02. 78, continuidade visual e sequência editorial das seis vistas da Cidade aprovadas. 79 A, produção de 03.03 e 03.06 do Litoral autorizada. Publicação e escolha final do Hero pendentes.
+
+**IM07-120 — Sequência completa do Litoral e ciclo 3 do Campo.** Em 18/12/2026 o proprietário aprovou as [decisões 80 a 83](../../docs/deliverables/stage-07-implementation/direcao-de-arte-07.4.md). 80 A, 03.03 R02. 81 A, 03.06 R01. 82, continuidade visual e sequência editorial das seis vistas do Litoral aprovadas. 83 A, produção de 04.05 e 04.06 do Campo autorizada. Publicação e escolha final do Hero pendentes.
+
+**IM07-121 — Sequência completa do Campo e abertura da curadoria final.** Em 18/12/2026 o proprietário aprovou as [decisões 84 a 87](../../docs/deliverables/stage-07-implementation/direcao-de-arte-07.4.md). 84 A, 04.05 R02. 85 A, 04.06 R01. 86, continuidade visual e sequência editorial das seis vistas do Campo aprovadas. 87 A, abertura da curadoria final autorizada pela revisão conjunta das 24 vistas. A aprovação visual das 24 imagens não inclui a seleção final de capas e Hero nem a publicação.
+
+**IM07-122 — Revisão conjunta e comparação ampliada do Hero.** Em 18/12/2026 o proprietário definiu as [decisões 88 a 91](../../docs/deliverables/stage-07-implementation/direcao-de-arte-07.4.md). 88 A mantém as 24 visualizações conceituais. O proprietário não identificou artefatos evidentes nos pilotis, mobiliário ou sombras das quatro capas, 01.03, 03.04, 01.04 e 04.04. 89 B ajusta o ritmo das mesas, deslocando-as em pelo menos duas séries ou propondo outra composição de uma delas. 90 A mantém 3:2 nas galerias e pede avaliação de densidade antes da seleção. 91 A autoriza comparar capas e Hero com textos em superfície opaca separada (UX04-12). Incluir 01.01, considerar a preferência inicial por 01.03 e a repetição de mesa e horizonte em 03.04. Tratar as imagens como visualizações conceituais no site e na procedência. Consultar as condições da ferramenta e preservar a comparação das mesas no acervo. Seleção final, processamento e publicação pendentes.
+
+**IM07-123 — Ordem, capas e Hero.** Em 18/12/2026 o proprietário aprovou as [decisões 92 a 96](../../docs/deliverables/stage-07-implementation/direcao-de-arte-07.4.md). 92 A confirma a ordem editorial com as mesas do Campo, Litoral e Mata nas posições 3, 4 e 5, contando a capa. 93 A aprova 01.01, 02.01, 03.01 e 04.01 como capas. 94 A escolhe 01.03 R01 da Mata para o Hero. 95 A mantém o texto em área opaca separada, a imagem 3:2 em sete de doze colunas no desktop, quatro de oito no tablet e depois do texto no celular. Hero e galerias partem de 1536 × 1024 px. Autorizada uma prova de ampliação não generativa de 01.01 para 2592 × 1728 px. 96 A reúne os derivados, textos, créditos e maquete na Rodada 19 e prevê auditoria e encerramento na 20 para priorizar a implementação.
+
+**IM07-124 — Curadoria final.** Em 18/12/2026 o proprietário aprovou as [decisões 97 a 102](../../docs/deliverables/stage-07-implementation/direcao-de-arte-07.4.md). 97 A mantém a resolução nativa nas quatro capas. 98 A aprova os cinco recortes sociais. 99 A aprova os textos alternativos por contexto. 100 A aprova “Visualizações conceituais geradas com IA.” e o singular junto ao Hero e à maquete, em área opaca. Preservar o crédito profissional da IM07-99. 101 A adota a maquete R01 do Campo no Estúdio. 102 A autoriza a auditoria e o encerramento condicionado aos critérios de curadoria. Critérios cumpridos na Rodada 20. Publicação pendente.
+
+**IM07-125 — Transição da Fase 1C à 1D.** Em 18/12/2026 o proprietário autorizou o commit documental da Fase 1C com listagem prévia, conferência do rastreamento de `direcao-de-arte-07.4.md` e exclusão de código e originais (103 A). Autorizou abrir a Fase 1D em rodada única consolidada, priorizando a implementação (104 A).
 
 ## Decisões da Etapa 06 validadas pelo usuário
 

@@ -1,12 +1,12 @@
 # Próximas ações
 
-**07.4 — Fase 1C, Rodada 01.** Definir a estratégia de produção e a origem das imagens (IM07-63 e IM07-70). A seguir, alinhar linguagem fotográfica e referências geométricas antes de produzir as vistas. Seguir os [ciclos e critérios de continuidade aprovados](../../docs/deliverables/stage-07-implementation/portfolio-07.4.md) na IM07-105. Validar 01.01, 02.01, 03.01 e 04.01 em conjunto antes de expandir. Avaliar o Hero na ordem 03.04 → 01.03 → 03.01. Preservar o rodapé da IM07-99 e a descrição SEO da decisão 49 da Fase 1A.
+**07.4 — Fase 1D autorizada em rodada única (IM07-125).** Partir da [auditoria da Rodada 20](../../docs/deliverables/stage-07-implementation/direcao-de-arte-07.4.md) e de `revisoes/curadoria-20.json` no acervo da decisão 25. Validar IM07-57 e IM07-98, preservar rodapé da IM07-99 e descrição SEO da decisão 49 da Fase 1A. Priorizar a implementação.
 
 - Antes de publicar o repositório, revisar segredos no histórico, decidir a visibilidade de `claude/` e `docs/` e preparar o README como estudo de caso provisório. Antes de publicar o site, definir nome profissional, LinkedIn e URL do repositório. Verificar acesso ao crédito. Migrar o link para o estudo de caso dedicado quando disponível.
 
-- Receber do proprietário as imagens e informações de origem, autoria, condições de uso, créditos e aprovação. Registrar a procedência conforme IM07-70. Enquanto faltarem arquivos, manter os marcadores e o espaço reservado. Os arquivos finais de projeto vão em `public/images/projetos/<slug>/` após a definição dos slugs.
+- Preparar as 24 vistas aprovadas em 1536 × 1024, sem ampliação, para `public/images/projetos/<slug>/`. Conferir os arquivos finais, completar a procedência e obter autorizações antes de publicar. Preservar marcadores e espaço reservado enquanto aplicável.
 - Ao substituir os dois projetos provisórios, adaptar os testes de rotas, imagens, SEO, acessibilidade e navegação que usam seus slugs ou marcadores. Conferir a sequência, os créditos, a capa candidata a LCP e a imagem social de cada página. Preservar o `noindex` com URL ou conteúdo provisório.
-- Reutilizar `ArchitecturalImage` nas seções e incluir o conteúdo novo na avaliação de `hasProvisionalContent`. O Hero usa uma imagem aprovada de projeto. A imagem do Studio é opcional.
+- Reutilizar `ArchitecturalImage` nas seções e incluir o conteúdo novo na avaliação de `hasProvisionalContent`. O Hero reutiliza 01.03. O Estúdio usa a maquete do Campo.
 - Na Etapa 08, medir LCP, CLS e peso das variantes com o acervo aprovado e comparar WebP e AVIF.
 
 <details>
@@ -18,7 +18,7 @@
 
 </details>
 
-- **07.4.** Definir e aprovar os quatro projetos conceituais, nomes, conceitos e slugs. Completar as seções e integrar as oito validações de imagens ao `content:check` (plano §5). O C-20 foi definido pela IM07-66 em quatro imagens distintas por projeto, incluindo a capa, com objetivo editorial de seis. Falta conferir o acervo.
+- **07.4.** Implementar os quatro estudos aprovados e as seções. Integrar as oito validações de imagens ao `content:check` (plano §5). C-20 atendido na curadoria.
 - **07.6.** Manter o Motion nesta fase, incluindo P-3 e O-3.
 
 ### Acompanhamento do portfólio conceitual
@@ -28,7 +28,7 @@ As marcações abaixo acompanham as decisões editoriais. A implementação perm
 - [x] **C-01b** — Descritor aprovado na Rodada 03.
 - [x] **C-02** — Posicionamento aprovado na Rodada 03.
 - [x] **C-06** — Quatro conceitos e descrições aprovados (IM07-102 e IM07-103).
-- [ ] **C-07** — Tipologias das fichas aprovadas. Conferir coerência com o acervo na Fase 1C e definir opções do formulário no 07.5.
+- [ ] **C-07** — Tipologias das fichas aprovadas. Coerência conferida na Fase 1C. Definir opções do formulário no 07.5.
 - [ ] **C-08** — Definir LinkedIn antes da publicação. E-mail profissional opcional (IM07-95).
 - [ ] **C-09** — Conferir processamento, logs e hospedagem para concluir a política (IM07-89).
 - [x] **C-11** — Cinco etapas aprovadas na Rodada 05, atendendo à condição 2 do G6.

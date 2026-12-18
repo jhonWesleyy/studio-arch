@@ -1,5 +1,85 @@
 # Histórico de alterações
 
+## 2026-12-18 — 07.4 · Transição à Fase 1D
+
+- IM07-125. Autorizados o commit documental da curadoria e a abertura da rodada consolidada de validação técnica.
+
+## 2026-12-18 — 07.4 · Encerramento da Fase 1C
+
+- IM07-124. Registradas as decisões 97 a 102. Auditadas 24 vistas, nove arquivos de prova e 55 vínculos de origem. Inventário aprovado salvo no acervo externo. Encerrada a curadoria na Rodada 20. Preparação final, implementação e publicação pendentes.
+
+## 2026-12-18 — 07.4 · Fase 1C, Rodadas 18 e 19
+
+- IM07-123. Registradas as decisões 92 a 96. Preparados no acervo externo o comparativo da capa da Mata, cinco recortes sociais, textos por contexto e a maquete conceitual do Campo. Abertas as decisões 97 a 102. Site e publicação inalterados.
+
+## 2026-12-18 — 07.4 · Fase 1C, Rodadas 17 e 18
+
+- IM07-122. Registradas as decisões 88 a 91 e a ordem de trabalho das galerias. Preservada a comparação das mesas. Corrigida a indicação de contraste em 03.04, atualizadas as 24 fichas de uso e conferidos os termos gerais da OpenAI. Testadas quatro candidatas, duas composições e seis larguras no acervo externo. Abertas as decisões 92 a 96, sem publicação.
+
+## 2026-12-18 — 07.4 · Fase 1C, Rodadas 16 e 17
+
+- IM07-121. Registradas as decisões 84 a 87 e atualizadas as fichas de 04.05 R02 e 04.06 R01. Curadoria final iniciada com as 24 imagens aprovadas. Conferidos os hashes e testado o painel de sequências e comparações em 360 e 1366 px. Abertas as decisões 88 a 91, sem publicação.
+
+## 2026-12-18 — 07.4 · Fase 1C, Rodadas 15 e 16
+
+- IM07-120. Registradas as decisões 80 a 83 e atualizadas as fichas do Litoral. Produzidas 04.05 R02 e 04.06 R01, preservando 04.05 R01. Conferidos os hashes e os painéis do Campo e das 24 vistas em 360 e 1366 px. Abertas as decisões 84 a 87, sem publicação.
+
+## 2026-12-18 — 07.4 · Fase 1C, Rodadas 14 e 15
+
+- IM07-119. Registradas as decisões 76 a 79 e atualizadas as duas fichas da Cidade. Produzidas 03.03 R02 e 03.06 R01. Preservada a primeira versão de 03.03. Conferidos os hashes e o painel das seis vistas do Litoral em 360 e 1366 px. Abertas as decisões 80 a 83, sem publicação.
+
+## 2026-12-18 — 07.4 · Fase 1C, Rodadas 13 e 14
+
+- IM07-118. Registradas as decisões 72 a 75 e atualizadas as duas fichas da Mata. Produzidas 02.05 R01 e 02.06 R02. Preservada a primeira versão de 02.06. Conferidos os hashes e o painel das seis vistas da Cidade em 360 e 1366 px. Abertas as decisões 76 a 79, sem publicação.
+
+## 2026-12-18 — 07.4 · Fase 1C, Rodadas 12 e 13
+
+- IM07-117. Registradas as decisões 67 a 71. Atualizadas as três fichas do Campo. Mínimo visual de C-20 atingido. Produzidas 01.04 R02 e 01.06 R01. Preservada a primeira versão de 01.04. Conferidos os hashes e o painel das seis vistas da Mata em 360 e 1366 px. Abertas as decisões 72 a 75, sem publicação.
+
+## 2026-12-18 — 07.4 · Fase 1C, Rodadas 11 e 12
+
+- IM07-116. Registradas as decisões 61 a 66. Encerrada a condição da Cidade e atualizadas quatro fichas de aprovação. Produzidas 04.02, 04.03 e 04.04 R01. Conferidos os hashes e o painel externo em 360 e 1366 px, com simulações de recortes do Hero. Abertas as decisões 67 a 71, sem publicação.
+
+## 2026-12-18 — 07.4 · Fase 1C, Rodadas 10 e 11
+
+- IM07-115. Registradas as decisões 56 a 60. Atualizadas as fichas da Cidade. Produzidas 02.03 R02 e três vistas do Litoral. Verificados os hashes e o painel externo em 360 e 1366 px. Abertas as decisões 61 a 66, sem publicação.
+
+## 2026-12-18 — 07.4 · Fase 1C, Rodadas 09 e 10
+
+- IM07-114. Registradas as decisões 51 a 55. Atualizadas as fichas de 01.02 R03, 01.03 R01 e 01.05 R01. Produzidas as três vistas da Cidade no ciclo 2. Verificados os arquivos e o painel externo. Abertas as decisões 56 a 60, sem publicação.
+
+## 2026-12-18 — 07.4 · Fase 1C, Rodadas 08 e 09
+
+- IM07-113. Registradas as decisões 45 a 50 e atualizadas as quatro fichas do ciclo 1. Produzidas as três vistas da Mata do ciclo 2. A vista 01.02 R03 usa 01.03 para alinhar o banco e o forro. Verificados os arquivos e o painel externo. Abertas as decisões 51 a 55, sem publicação.
+
+## 2026-12-18 — 07.4 · Fase 1C, Rodadas 07 e 08
+
+- IM07-112. Registradas as decisões 38 a 44. Geradas quatro referências R01 no acervo externo com fichas de procedência e prompts. Conferidos originais, hashes e painel de comparação. Atualizadas as reservas do portfólio. Decisões 45 a 50 em avaliação. Sem publicação.
+
+## 2026-12-18 — 07.4 · Fase 1C, Rodadas 06 e 07
+
+- IM07-111. Registradas as decisões 34 a 37. Segunda passagem completa executada no acervo externo. Conferidas as cinco novas perspectivas e suas câmeras. Verificada a preservação de 01.01 e das quatro geometrias G01. Página de revisão conjunta testada em desktop e celular. Decisões 38 a 44 em avaliação.
+
+## 2026-12-18 — 07.4 · Fase 1C, Rodadas 05 e 06
+
+- IM07-110. Registradas as decisões 31 a 33. Primeira passagem de Cidade, Litoral e Campo executada no acervo externo. Conferidos setores, quatro plantas, três volumes e visualizadores. Abertas as propostas 34 a 37. Mata preservada.
+
+## 2026-12-18 — 07.4 · Fase 1C, Rodadas 04 e 05
+
+- IM07-109. Registradas as decisões 24 a 30. Criado o acervo externo e executado o piloto G01 da Mata. Conferidos os 336 m² por setor, o visualizador e as exportações da planta, do volume e de 01.01. Propostas 31 a 33 em avaliação. Sem alteração na aplicação.
+
+## 2026-12-17 — 07.4 · Fase 1C, Rodadas 03 e 04
+
+- IM07-108. Registradas as decisões 17 a 23 em `direcao-de-arte-07.4.md`. Abertas as propostas 24 a 30 sobre ambiente externo, modelagem, revisão e piloto. Nenhum modelo ou diretório de produção criado.
+
+## 2026-12-17 — 07.4 · Fase 1C, Rodadas 02 e 03
+
+- IM07-107. Registradas as decisões 09 a 16 em `direcao-de-arte-07.4.md`. Abertas as propostas 17 a 23, com quatro esquemas e mapa das 24 vistas. Modelagem e produção pendentes.
+
+## 2026-12-17 — 07.4 · Fase 1C, Rodadas 01 e 02
+
+- IM07-106. Estratégia de produção aprovada. Registrados o modelo de procedência e as propostas de linguagem fotográfica em `docs/deliverables/stage-07-implementation/direcao-de-arte-07.4.md`. Rodada 02 em avaliação, sem produção de imagens.
+
 ## 2026-12-17 — 07.4 · Encerramento da Fase 1B e abertura da Fase 1C
 
 - IM07-105. Decisões 39 a 44 aprovadas. Distribuição de 4, 12 e 8 vistas adicionais por ciclo e critérios de continuidade registrados no portfólio. Abertura do briefing de produção e procedência. Nenhum arquivo de imagem aprovado nesta rodada.
