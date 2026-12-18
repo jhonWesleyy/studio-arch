@@ -17,6 +17,8 @@ Este é o único documento que declara o estado vigente das etapas e dos gates. 
 **Etapa 06 — 3D Architecture:** Concluída  
 **Etapa 07 — Frontend Implementation:** em andamento desde 2026-12-10. **07.3b concluído em 2026-12-17** com aprovação do usuário na branch `codex/07.3b-imagens`. Decisões IM07-61 a IM07-84 em `7ebabe9`, código em `babeb69`. O plano está na versão 0.10. O 07.4 inclui a implementação das seis seções e a definição dos quatro projetos conceituais.
 
+**07.4 em andamento — Fase 1B.** Fase 1A concluída e aprovada em 17/12/2026. Decisões 01 a 57 no briefing, complementos IM07-85 a IM07-100 e correção da IM07-87. Iniciado o briefing dos quatro projetos conceituais. Implementação do incremento pendente.
+
 <details>
 <summary>Histórico da Etapa 07 até o sistema da marca (07.3a)</summary>
 

@@ -1,5 +1,21 @@
 # Histórico de alterações
 
+## 2026-12-17 — 07.4 · Encerramento da Fase 1A e abertura da Fase 1B
+
+- Decisões 54 a 57. Consolidação aprovada com identificação e crédito juntos no rodapé e descrição SEO preservada (IM07-99).
+- Início autorizado das quatro fichas conceituais. Rótulos, revisão verbal, procedência por imagem e referência editorial flexível na IM07-100.
+
+## 2026-12-17 — 07.4 · Fase 1A, Rodadas 08 e 09
+
+- Respostas 43 a 53 no briefing e complementos IM07-93 a IM07-98. Rodapé, SEO e requisitos para o crédito. E-mail profissional opcional. Pendências de publicação registradas no handoff.
+- Correção da IM07-87 pelo proprietário. O registro anterior retirava indevidamente o tempo mínimo de preenchimento. Mantê-lo junto ao honeypot e ao limite de requisições, sem CAPTCHA.
+- Aberta a revisão editorial da Rodada 09. Nenhuma autorização de implementação ou publicação.
+
+## 2026-12-17 — 07.4 · Fase 1A, Rodada 07
+
+- Respostas 33 a 42 em `docs/deliverables/stage-07-implementation/briefing-07.4.md`. Complementos IM07-85 a IM07-92 em `claude/governance/APPROVED_DECISIONS.md`, preservando UX04-08, UX04-10 e IM07-09 originais.
+- Formulário demonstrativo no 07.5, contato profissional por e-mail e LinkedIn e prioridade ao próximo projeto na navegação individual. Pendências atualizadas em `claude/handoff/NEXT_ACTIONS.md`. Sem implementação ou aceite de gate.
+
 ## 2026-12-17 — Etapa 07 — Incremento 07.3b concluído (IM07-61 a IM07-84)
 
 - O usuário aprovou os registros em `7ebabe9` e o código em `babeb69`, na branch `codex/07.3b-imagens`. O Studio Arch é um portfólio conceitual. O rodapé identifica essa finalidade.

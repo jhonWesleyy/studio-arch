@@ -1,6 +1,8 @@
 # Próximas ações
 
-**Próximo incremento — 07.4.** O código do 07.3b está em `babeb69` na branch `codex/07.3b-imagens`, com as decisões de `7ebabe9`. Consultar `claude/context/CURRENT_STATUS.md` e o plano 0.10, seções 3 a 5, 11 e 13. As regras da IM07-61 à IM07-84 prevalecem sobre as referências anteriores a um escritório real.
+**07.4 — Fase 1B.** Definir o conjunto de quatro estudos residenciais e depois elaborar cada ficha conforme a decisão 56 do [briefing](../../docs/deliverables/stage-07-implementation/briefing-07.4.md) e a IM07-100. Usar “Ano do estudo” e “área prevista”. Incluir revisão verbal e procedência por imagem. Manifesto × Método é referência flexível. Usar o rodapé consolidado na IM07-99 e preservar a descrição SEO da decisão 49.
+
+- Antes de publicar o repositório, revisar segredos no histórico, decidir a visibilidade de `claude/` e `docs/` e preparar o README como estudo de caso provisório. Antes de publicar o site, definir nome profissional, LinkedIn e URL do repositório. Verificar acesso ao crédito. Migrar o link para o estudo de caso dedicado quando disponível.
 
 - Receber do proprietário as imagens e informações de origem, autoria, condições de uso, créditos e aprovação. Registrar a procedência conforme IM07-70. Enquanto faltarem arquivos, manter os marcadores e o espaço reservado. Os arquivos finais de projeto vão em `public/images/projetos/<slug>/` após a definição dos slugs.
 - Ao substituir os dois projetos provisórios, adaptar os testes de rotas, imagens, SEO, acessibilidade e navegação que usam seus slugs ou marcadores. Conferir a sequência, os créditos, a capa candidata a LCP e a imagem social de cada página. Preservar o `noindex` com URL ou conteúdo provisório.
@@ -21,20 +23,20 @@
 
 ### Acompanhamento do portfólio conceitual
 
-Os 13 itens permanecem abertos. A IM07-61 complementa a IM07-59 quanto à natureza da marca. A IM07-81 permite conteúdo conceitual aprovado como definitivo, mantendo os demais critérios de indexação e publicação.
+As marcações abaixo acompanham as decisões editoriais. A implementação permanece pendente. Para contatos e formulário, as IM07-85 a IM07-98 prevalecem sobre as listas históricas anteriores, inclusive quanto ao provedor de e-mail.
 
-- [ ] **C-01b** — Definir o descritor de atividade da marca conceitual.
-- [ ] **C-02** — Redigir e aprovar a frase de posicionamento.
+- [x] **C-01b** — Descritor aprovado na Rodada 03.
+- [x] **C-02** — Posicionamento aprovado na Rodada 03.
 - [ ] **C-06** — Descrever o conceito arquitetônico de cada projeto.
 - [ ] **C-07** — Definir tipologias coerentes com o acervo para fichas e formulário.
-- [ ] **C-08** — Escolher entre canal de demonstração e contato profissional.
-- [ ] **C-09** — Adequar a política de privacidade ao funcionamento efetivo do site.
-- [ ] **C-11** — Definir as etapas do método conceitual e conferir a condição do G6 para o Method.
-- [ ] **C-13** — Reavaliar a necessidade de faixas de prazo e investimento no portfólio.
-- [ ] **C-14** — Revisar a expectativa de retorno sem prometer atendimento comercial fictício.
-- [ ] **C-19** — Rever os dados institucionais para evitar endereço comercial fictício.
-- [ ] **IM07-57** — Revisar a representação de `Organization` no JSON-LD da principal antes da publicação.
-- [ ] **Formulário 07.5** — Definir o destino dos envios e o comportamento da demonstração.
+- [ ] **C-08** — Definir LinkedIn antes da publicação. E-mail profissional opcional (IM07-95).
+- [ ] **C-09** — Conferir processamento, logs e hospedagem para concluir a política (IM07-89).
+- [x] **C-11** — Cinco etapas aprovadas na Rodada 05, atendendo à condição 2 do G6.
+- [ ] **C-13** — Definir opções de prazo no 07.5. Investimento removido (IM07-90).
+- [x] **C-14** — Sem prazo de resposta prometido (IM07-91).
+- [x] **C-19** — Omitir dados comerciais fictícios (IM07-93).
+- [ ] **IM07-57** — Validar na Fase 1D a estrutura aprovada na IM07-98 e as referências de autoria.
+- [ ] **Formulário 07.5** — Definir a interação de preenchimento com exemplos e testar sua compatibilidade com o tempo mínimo. Combinar campo isca, tempo mínimo de preenchimento e limite de requisições, sem CAPTCHA. Implementar e testar a demonstração sem envio externo (IM07-85 a IM07-91).
 - [ ] **Etapa 10** — Adequar os critérios finais de publicação ao portfólio conceitual.
 
 ### Continuidade após o 07.3a

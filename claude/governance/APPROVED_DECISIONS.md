@@ -1,8 +1,8 @@
 # Decisões formalmente aprovadas
 
-**Atualizado em:** 2026-12-16
+**Atualizado em:** 2026-12-17
 
-**Último acréscimo:** 2026-12-17 — IM07-61 a IM07-84.
+**Último acréscimo:** 2026-12-17 — encerramento da Fase 1A e diretrizes para a Fase 1B (IM07-99 e IM07-100).
 
 ## Estado do gate
 
@@ -126,6 +126,43 @@ Respostas explícitas do usuário, em conversa de 2026-12-10, às perguntas da F
 **Nota de revisão de 2026-12-17.** O proprietário aprovou expressamente as IM07-61 a IM07-84 na revisão do 07.3b. O texto preserva o nome da IM07-59 e os dois projetos provisórios da IM07-52 neste incremento. A aprovação abrange as regras de conteúdo e o escopo. Os arquivos, nomes e slugs definitivos dos projetos continuam pendentes.
 
 **Histórico de 2026-12-17.** Registro das 24 decisões do portfólio conceitual e do incremento de imagens. Os limites da IM07-78 e as oito validações da IM07-82 constam na seção 5 do plano de implementação, versão 0.9. O gate da Etapa 07 permanece aberto.
+
+### Complementos do 07.4 — Fase 1A, Rodada 07 · Contato
+
+O proprietário aprovou as decisões 33 a 42 em 17/12/2026. Fonte e textos em [briefing do 07.4, Rodada 07](../../docs/deliverables/stage-07-implementation/briefing-07.4.md#rodada-07). Os registros originais permanecem válidos nos pontos sem alteração. Estes complementos prevalecem para o portfólio conceitual, inclusive nos critérios de verificação do 07.5 e da publicação. O gate da Etapa 07 permanece aberto.
+
+| ID | Complementa | Decisão vigente | Origem |
+|---|---|---|---|
+| IM07-85 | UX04-08 · UX §8.2 | Seis campos. Nome, e-mail, tipo de projeto e localização obrigatórios. Prazo previsto e mensagem opcionais. Admitir dados fictícios e oferecer preenchimento com exemplos. Definir a interação no 07.5. | 35 |
+| IM07-86 | UX04-10 · UX §8.5 | Após validação, confirmar a simulação na página, com foco na confirmação em H3. Sem notificação ao escritório, e-mail ao visitante ou prazo de resposta. Preservar estados de erro e funcionamento sem JavaScript. | 33, 34, 40, 41 |
+| IM07-87 | IM07-09 | Server Action em `contact`, Zod no servidor e transporte de demonstração também em produção. Nenhuma entrega externa ou gravação intencional das submissões. A demonstração dispensa provedor real de e-mail. Proteção cumulativa com campo isca (honeypot), tempo mínimo de preenchimento e limite de requisições, sem CAPTCHA. | 34, corrigida pelo proprietário na Rodada 08 |
+| IM07-88 | C-08 · UX §§6.7, 7.2 e 7.3 | Separar formulário demonstrativo e contato real com o desenvolvedor. E-mail profissional e LinkedIn substituem e-mail e WhatsApp em Contato, menu móvel e rodapé. Endereços pendentes, manter marcadores sem links fictícios. | 33, 36–38 |
+| IM07-89 | C-09 · UX §8 | Avisar antes do preenchimento que a demonstração usa dados fictícios e valida no servidor sem enviar mensagens. Manter link para a política. Conferir tratamento efetivo, logs, limitação de requisições e hospedagem antes de concluir a política. | 34, 39 |
+| IM07-90 | C-13 | Remover a faixa de investimento. Manter apenas o prazo previsto como campo opcional entre esses dois itens. Definir as opções no 07.5. | 35 |
+| IM07-91 | C-14 | Sem promessa de prazo de resposta na demonstração ou nos canais profissionais. O prazo do projeto é independente de retorno ao visitante. | 41 |
+| IM07-92 | UX04-04 · UX §6.4 | Ao final de cada página individual, priorizar “Próximo projeto” com o título do destino. Preservar “Voltar a Projetos”. Omitir a frase de continuação e admitir no máximo um link simples “Contato” para `/#contato` nesse bloco. | 42 |
+
+### Complementos do 07.4 — Fase 1A, Rodada 08 · Rodapé e SEO
+
+O proprietário aprovou as decisões 43 a 53 em 17/12/2026. O [briefing da Rodada 08](../../docs/deliverables/stage-07-implementation/briefing-07.4.md#rodada-08) contém os textos e padrões aprovados. A correção da IM07-87 preserva o tempo mínimo da IM07-09 e acrescenta o limite de requisições. Os complementos abaixo prevalecem nos pontos alterados.
+
+| ID | Complementa | Decisão vigente | Origem |
+|---|---|---|---|
+| IM07-93 | UX04-07, C-19, C-22 | Omitir frase opcional e dados comerciais fictícios. Agrupar marca e identificação conceitual, navegação e contato profissional. Crédito e privacidade na área inferior. Manter a navegação sem JavaScript. | 43, 44, 47, 53 |
+| IM07-94 | Crédito, decisões 11 e 32 | “Design e desenvolvimento front-end por [Nome]”. Definir nome e URL antes da publicação. Link inicial para o repositório e depois para o estudo de caso dedicado. Antes de publicar o repositório, revisar segredos no histórico, decidir a visibilidade de `claude/` e `docs/` e preparar o README como estudo de caso provisório. | 45, 46 |
+| IM07-95 | IM07-88, C-08 | Definir LinkedIn antes da publicação. E-mail profissional opcional em Contato, menu móvel e rodapé. Sua ausência não bloqueia a publicação. Preservar o campo e-mail obrigatório na demonstração (IM07-85). | 36, ajuste da Rodada 08 |
+| IM07-96 | UX §11.3, C-15 | Preservar o título da principal. Usar a descrição conceitual e o padrão individual da Rodada 08. | 48–50 |
+| IM07-97 | IM07-78, IM07-80, C-15 | Recortes sociais sem texto. Hero na principal e em privacidade, capa do respectivo projeto em cada página individual. | 51 |
+| IM07-98 | IM07-57, UX04-14 | Adotar `WebSite` e `CreativeWork` digital na principal em lugar de representar o escritório fictício como `Organization` comercial. `Person` para autoria digital só com autorização. Revisar referências de autoria e publicação, preservar `CreativeWork` conceitual e `BreadcrumbList` nos projetos. Validação técnica na Fase 1D. | 52 |
+
+### 07.4 — Fase 1A, Rodada 09 · Consolidação de 17/12/2026
+
+O proprietário aprovou a consolidação e o encerramento da Fase 1A, o início do briefing da Fase 1B e o commit documental da Fase 1A (decisões 54 a 57 do [briefing](../../docs/deliverables/stage-07-implementation/briefing-07.4.md)). Os seguintes complementos prevalecem nos pontos alterados.
+
+| ID | Complementa | Decisão vigente | Origem |
+|---|---|---|---|
+| IM07-99 | IM07-93 e IM07-94 | Reunir em um bloco “Projeto conceitual de arquitetura.” seguido de “Design e desenvolvimento front-end por [Nome].” Preservar o destino do crédito e a descrição SEO da IM07-96. | 54 |
+| IM07-100 | UX04-04, IM07-65, IM07-70 e IM07-79 | Usar “Ano do estudo” e “área prevista” nas fichas. Registrar em cada ficha a revisão das expressões proibidas da Rodada 02 e a procedência por imagem. A correspondência Manifesto × Método serve como referência editorial flexível. | 56 |
 
 ## Decisões da Etapa 06 validadas pelo usuário
 
