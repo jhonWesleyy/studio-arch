@@ -1,5 +1,7 @@
 # Studio Arch — Fase 1B · Portfólio conceitual
 
+**Para a implementação.** As fichas preservam os IDs de produção. Seguir a tabela “Ordem editorial aprovada · IM07-123” para a exibição e as Rodadas 19 e 20 da [direção de arte](direcao-de-arte-07.4.md) para os textos por uso e as revisões finais. As candidaturas e hipóteses das rodadas anteriores são históricas.
+
 ## Rodada 01 · Diretrizes aprovadas em 17/12/2026
 
 Decisões do proprietário, em continuidade ao [briefing da Fase 1A](briefing-07.4.md) e à IM07-100. Numeração própria da Fase 1B.
@@ -82,7 +84,7 @@ Do caminho de chegada até a ponta da varanda, os pés se mantêm na mesma altur
 | 01.05 | Galeria | Biblioteca na ponta estreita e folhagem próxima | IA sobre G01/C01 e 01.01 · R01 | A confirmar | Pendentes | A conferir | Visual aprovada · publicação pendente |
 | 01.06 | Galeria | Janela do quarto voltada ao jardim de encosta | IA sobre G01/C01, 01.02 e 01.03 · R01 | A confirmar | Pendentes | A conferir | Visual aprovada · publicação pendente |
 
-**Revisão verbal · Rodada 02 da Fase 1A.** Título, resumo, descrição e metadados conferidos, sem expressões proibidas ou alegações de obra executada. As vistas são instruções de curadoria. Textos alternativos, legendas e créditos dependem das imagens aprovadas e deverão passar pela mesma revisão na Fase 1C. Vistas com aprovação visual para o mínimo de C-20 — 4/4. Publicação pendente.
+**Revisão verbal · Rodada 02 da Fase 1A.** Título, resumo, descrição e metadados conferidos, sem expressões proibidas ou alegações de obra executada. As seis vistas têm aprovação visual e textos alternativos aprovados (IM07-124). O mínimo de quatro do C-20 foi superado. Conferir créditos e eventual legenda antes da publicação, ainda pendente.
 
 ### 02 · Casa Duas Soleiras
 
@@ -138,7 +140,7 @@ No andar superior, os três quartos se voltam para o pátio. Painéis móveis de
 | 02.05 | Galeria | Vista diagonal entre cozinha e galeria | IA sobre G01/C01, 02.01 e 02.04 · R01 | A confirmar | Pendentes | A conferir | Visual aprovada · publicação pendente |
 | 02.06 | Galeria | Vista de um quarto através dos painéis de madeira | IA sobre 02.06 R01 e 02.05 · R02 | A confirmar | Pendentes | A conferir | Visual aprovada · publicação pendente |
 
-**Revisão verbal · Rodada 02 da Fase 1A.** Título, resumo, descrição e metadados conferidos, sem expressões proibidas ou alegações de obra executada. As vistas são instruções de curadoria. Textos alternativos, legendas e créditos dependem das imagens aprovadas e deverão passar pela mesma revisão na Fase 1C. Vistas com aprovação visual para o mínimo de C-20 — 4/4. Publicação pendente.
+**Revisão verbal · Rodada 02 da Fase 1A.** Título, resumo, descrição e metadados conferidos, sem expressões proibidas ou alegações de obra executada. As seis vistas têm aprovação visual e textos alternativos aprovados (IM07-124). O mínimo de quatro do C-20 foi superado. Conferir créditos e eventual legenda antes da publicação, ainda pendente.
 
 ## Rodada 03 · Litoral e Campo aprovados
 
@@ -198,7 +200,7 @@ Ao longo da tarde, a borda da sombra muda de lugar. As cadeiras de palha acompan
 | 03.05 | Galeria | Vista ao longo das venezianas com um painel parcialmente fechado | IA sobre G01/C01 e 03.01 · R01 | A confirmar | Pendentes | A conferir | Visual aprovada · publicação pendente |
 | 03.06 | Galeria | Cadeiras de palha e limite da sombra no piso de pedra, com o mar ao fundo | IA sobre G01/C01, 03.04 e 03.01 · R01 | A confirmar | Pendentes | A conferir | Visual aprovada · publicação pendente |
 
-**Revisão verbal · Rodada 02 da Fase 1A.** Título, resumo, descrição e metadados conferidos, sem expressões proibidas ou alegações de obra executada. As vistas são instruções de curadoria. Textos alternativos, legendas e créditos serão conferidos com os arquivos na Fase 1C. Vistas com aprovação visual para o mínimo de C-20 — 4/4. Publicação pendente.
+**Revisão verbal · Rodada 02 da Fase 1A.** Título, resumo, descrição e metadados conferidos, sem expressões proibidas ou alegações de obra executada. As seis vistas têm aprovação visual e textos alternativos aprovados (IM07-124). O mínimo de quatro do C-20 foi superado. Conferir créditos e eventual legenda antes da publicação, ainda pendente.
 
 ### 04 · Casa entre Dois Terreiros
 
@@ -254,7 +256,7 @@ De longe, as três empenas de concreto pigmentado acompanham a cor da terra. Ent
 | 04.05 | Galeria | Vista lateral do alpendre central avançando além das pontas dos dois pavilhões vizinhos | IA sobre 04.05 R01 · R02 | A confirmar | Pendentes | A conferir | Visual aprovada · publicação pendente |
 | 04.06 | Galeria | De um quarto, janela voltada para o campo e madeira escura sob o telhado | IA sobre G01/C01, 04.03 e 04.02 · R01 | A confirmar | Pendentes | A conferir | Visual aprovada · publicação pendente |
 
-**Revisão verbal · Rodada 02 da Fase 1A.** Título, resumo, descrição e metadados conferidos, sem expressões proibidas ou alegações de obra executada. As vistas são instruções de curadoria. Textos alternativos, legendas e créditos serão conferidos com os arquivos na Fase 1C. Vistas com aprovação visual para o mínimo de C-20 — 4/4. Publicação pendente.
+**Revisão verbal · Rodada 02 da Fase 1A.** Título, resumo, descrição e metadados conferidos, sem expressões proibidas ou alegações de obra executada. As seis vistas têm aprovação visual e textos alternativos aprovados (IM07-124). O mínimo de quatro do C-20 foi superado. Conferir créditos e eventual legenda antes da publicação, ainda pendente.
 
 ## Rodada 04 · Curadoria, diferenciação e ordem narrativa
 
@@ -304,7 +306,7 @@ Quatro estudos conceituais de arquitetura residencial.
 | 03 | Casa Sombra de Maré | Litoral Norte, AL | Casa de praia | 2026 | Casa entre Dois Terreiros |
 | 04 | Casa entre Dois Terreiros | Campo das Vertentes, MG | Casa de campo | 2026 | Casa na Cota das Copas |
 
-A tabela orienta a implementação da sequência editorial. A coluna final indica o destino na página individual. A ordem considera os quatro estudos publicados. Preservar a seleção pública na geração de rotas, navegação e sitemap.
+A tabela orienta a implementação da sequência editorial. A coluna final indica o destino na página individual. A ordem prevê a disponibilização dos quatro estudos após liberação. Preservar a seleção pública na geração de rotas, navegação e sitemap.
 
 ### Plano de produção progressiva
 
@@ -323,7 +325,7 @@ A tabela orienta a implementação da sequência editorial. A coluna final indic
 | Litoral | 03.01 | 03.02, 03.04, 03.05 | 03.03, 03.06 |
 | Campo | 04.01 | 04.02, 04.03, 04.04 | 04.05, 04.06 |
 
-Os IDs das fichas identificam reservas permanentes. A ordem de apresentação é definida pela curadoria abaixo. Validar as quatro referências antes de ampliar o acervo.
+Os IDs das fichas identificam reservas permanentes. A ordem de apresentação é definida pela curadoria abaixo. As quatro referências foram aprovadas na IM07-113.
 
 ### Ordem editorial aprovada · IM07-123
 

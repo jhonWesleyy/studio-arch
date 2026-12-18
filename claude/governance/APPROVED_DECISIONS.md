@@ -2,7 +2,7 @@
 
 **Atualizado em:** 2026-12-18
 
-**Último acréscimo:** 2026-12-18 — transição da Fase 1C à 1D (IM07-125).
+**Último acréscimo:** 2026-12-18 — encerramento da Fase 1D e passagem à Fase 2 (IM07-126).
 
 ## Estado do gate
 
@@ -241,6 +241,8 @@ O proprietário aprovou a consolidação e o encerramento da Fase 1A, o início 
 **IM07-124 — Curadoria final.** Em 18/12/2026 o proprietário aprovou as [decisões 97 a 102](../../docs/deliverables/stage-07-implementation/direcao-de-arte-07.4.md). 97 A mantém a resolução nativa nas quatro capas. 98 A aprova os cinco recortes sociais. 99 A aprova os textos alternativos por contexto. 100 A aprova “Visualizações conceituais geradas com IA.” e o singular junto ao Hero e à maquete, em área opaca. Preservar o crédito profissional da IM07-99. 101 A adota a maquete R01 do Campo no Estúdio. 102 A autoriza a auditoria e o encerramento condicionado aos critérios de curadoria. Critérios cumpridos na Rodada 20. Publicação pendente.
 
 **IM07-125 — Transição da Fase 1C à 1D.** Em 18/12/2026 o proprietário autorizou o commit documental da Fase 1C com listagem prévia, conferência do rastreamento de `direcao-de-arte-07.4.md` e exclusão de código e originais (103 A). Autorizou abrir a Fase 1D em rodada única consolidada, priorizando a implementação (104 A).
+
+**IM07-126 — Encerramento da Fase 1D e passagem à Fase 2.** Em 18/12/2026 o proprietário aprovou as [decisões 01 a 03 da rodada única](../../docs/deliverables/stage-07-implementation/validacao-tecnica-07.4.md). 01 A confirma a IM07-98 em complemento à IM07-57. A principal identifica o site e o trabalho digital sem atribuir autoria fictícia. Manter os estudos conceituais e as trilhas de navegação. 02 A aprova a integração do conteúdo e das imagens, com controle de indexação e oito verificações no `content:check`. 03 A encerra a Fase 1D e autoriza iniciar a Fase 2 do 07.4 no repositório principal em nova sessão. Autorizado o commit documental após conferência dos arquivos. Commit de código, publicação e aceite do G7 permanecem fora desta autorização.
 
 ## Decisões da Etapa 06 validadas pelo usuário
 

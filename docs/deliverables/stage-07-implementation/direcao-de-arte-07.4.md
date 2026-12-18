@@ -1,5 +1,7 @@
 # Studio Arch — Direção de arte e produção do acervo · 07.4
 
+**Leitura para a Fase 2.** Consultar as Rodadas 18 a 20 para a seleção final. A ordem, as versões e os textos de uso estão reunidos em `revisoes/curadoria-20.json` no acervo da decisão 25. Aplicar a [validação técnica](validacao-tecnica-07.4.md) antes de expor imagens em metadados.
+
 ## Fase 1C — Rodada 01 · Estratégia aprovada
 
 Decisões do proprietário em 17/12/2026 (IM07-106). Numeração própria da Fase 1C. As [fichas do portfólio e a distribuição por ciclos](portfolio-07.4.md) orientam as 24 vistas.
@@ -736,7 +738,7 @@ Acervo da decisão 25, arquivo `revisoes/curadoria-20.json`. O inventário conso
 
 **Procedência comum.** Visualizações conceituais geradas com IA da OpenAI sob direção do projeto Studio Arch, a partir dos estudos geométricos e das entradas registradas por vista. Usar `origin: "generated"`. Os recortes e a maquete estão documentados em `revisoes/rodada-19/procedencia.json`. Os estados de prova da Rodada 19 foram substituídos pela aprovação visual IM07-124. Para as condições consultadas, ver `revisoes/uso-18.md`.
 
-**Passagem à Fase 1D.** Validar dados estruturados e autoria conforme IM07-98. Na implementação, preparar os arquivos locais, conferir qualidade, metadados e limites e integrar as oito verificações de imagens ao `content:check`. Preservar os originais fora do repositório.
+**Passagem à Fase 2.** Implementar os dados estruturados e a autoria conforme IM07-98 e IM07-126. Na implementação, preparar os arquivos locais, conferir qualidade, metadados e limites e integrar as oito verificações de imagens ao `content:check`. Preservar os originais fora do repositório.
 
 **Antes de publicar.** Confirmar titular, regime da conta, direitos das entradas, condições aplicáveis, atribuição e crédito de cada imagem, incluindo a maquete e os recortes. Registrar autorização de publicação por uso. Enquanto pendente, preservar marcadores, controles de indexação e fallback social da IM07-80. A decisão 102 não autoriza commit nem publicação.
 

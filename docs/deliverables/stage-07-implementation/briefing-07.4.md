@@ -25,7 +25,7 @@ O Studio Arch explora a arquitetura residencial brasileira contemporânea a part
 
 ### Conferência do acervo
 
-Na revisão de 17/12/2026, a versão `dc21d44` continha reservas proporcionais para as capas e galerias dos dois projetos provisórios em `src/content/projects.ts`. Em `public/` havia apenas os SVGs da marca. A conferência visual permanece pendente até a entrega das imagens. Na curadoria, comparar paisagem, vegetação, luz e materiais entre as vistas e com o contexto proposto para cada projeto.
+Na revisão de 17/12/2026, a versão `dc21d44` continha reservas proporcionais para as capas e galerias dos dois projetos provisórios em `src/content/projects.ts`. Em `public/` havia apenas os SVGs da marca. A conferência visual foi concluída posteriormente na [Rodada 20 da Fase 1C](direcao-de-arte-07.4.md). A revisão das imagens comprimidas na interface cabe à Fase 2.
 
 Referências de governança em `claude/governance/APPROVED_DECISIONS.md`, especialmente IM07-61, IM07-64 a IM07-67 e IM07-79 a IM07-81.
 
@@ -87,7 +87,7 @@ Decisões aprovadas pelo proprietário em 17/12/2026, conforme UX §6.1 e UX04-0
 
 **Critério de verificação do H1.** Conferir que o nome acessível calculado seja exatamente “Studio Arch — Arquitetura residencial contemporânea”, com espaços ao redor do travessão. A frase de posicionamento vem em um parágrafo separado.
 
-**Diretriz para a Rodada 04 (C-10).** O Manifesto deve desenvolver a relação entre o lugar e a vida cotidiana sem repetir a frase do Hero. A aprovação dos textos do Hero não inclui a escolha da imagem (C-16).
+**Diretriz para a Rodada 04 (C-10).** O Manifesto deve desenvolver a relação entre o lugar e a vida cotidiana sem repetir a frase do Hero. A escolha da imagem (C-16) ocorreu na Fase 1C.
 
 ## Fase 1A — Rodada 04 · Manifesto (C-10)
 
@@ -166,6 +166,8 @@ Decisões do proprietário em 17/12/2026.
 | 31 · Imagem opcional (C-21) | B | Preferir maquete de um dos quatro projetos. Na curadoria da Fase 1C, conferir se a geometria corresponde à do projeto. Se não corresponder, usar maquete volumétrica genérica, sem atribuição a projeto específico, ou a alternativa A, exclusivamente tipográfica. |
 | 32 · Tecnologias | A, condicionada | Omitir a lista de tecnologias no site arquitetônico desde que o crédito do rodapé leve a um estudo de caso ou ao repositório do projeto. |
 
+**C-21 · Seleção final (IM07-124).** Usar a maquete conceitual R01 da Casa entre Dois Terreiros junto aos dois parágrafos.
+
 ### Texto aprovado
 
 O Studio Arch é um escritório fictício de arquitetura residencial contemporânea. Seus quatro projetos conceituais exploram diferentes maneiras de morar no Brasil.
@@ -214,7 +216,7 @@ Decisões do proprietário em 17/12/2026. [Complementos IM07-93 a IM07-98](../..
 | 49 · Descrição principal (C-15) | A | Studio Arch é um projeto conceitual de arquitetura residencial contemporânea brasileira, criado para um portfólio de desenvolvimento front-end. |
 | 50 · Páginas individuais | A | Título “[Nome do projeto] — Studio Arch”. Descrição “[Nome do projeto] é um estudo conceitual de arquitetura residencial em [localização]. [Síntese da decisão arquitetônica principal.]” Individualizar o texto na Fase 1B. |
 | 51 · Imagens sociais | A | Recortes sem texto, derivados do Hero para a principal e privacidade e da capa para cada projeto. Respeitar o limite de 1200 × 630 px e 300 KB, autorização e texto alternativo contextual. Manter `summary` enquanto faltar imagem válida. |
-| 52 · Dados estruturados | B | Na principal, `WebSite` e `CreativeWork` para o projeto digital. Retirar a representação comercial do escritório fictício e revisar `publisher` e `creator`. `Person` para a autoria digital somente com autorização. Manter `CreativeWork` e `BreadcrumbList` dos estudos sem atribuir autoria arquitetônica ao desenvolvedor. Validar na Fase 1D. |
+| 52 · Dados estruturados | B | Na principal, `WebSite` e `CreativeWork` para o projeto digital. Retirar a representação comercial do escritório fictício e revisar `publisher` e `creator`. `Person` para a autoria digital somente com autorização. Manter `CreativeWork` e `BreadcrumbList` dos estudos sem atribuir autoria arquitetônica ao desenvolvedor. Estrutura confirmada na Fase 1D (IM07-126). |
 | 53 · Composição do rodapé | A | Três grupos em superfície inversa. Marca e identificação conceitual, navegação e contato profissional. Identificação e crédito juntos, nessa ordem (decisão 54). Preservar o link de privacidade. Empilhar em telas pequenas e preservar a navegação sem JavaScript. |
 
 ### Dependências de publicação
@@ -228,10 +230,10 @@ O proprietário aprovou a leitura integrada das decisões 01 a 53 em 17/12/2026,
 
 | Trecho | Verificação editorial | Dependência |
 |---|---|---|
-| Hero → Manifesto | A frase de posicionamento introduz a relação entre lugar e vida. O Manifesto desenvolve a ideia com cenas do cotidiano. | Escolher o Hero no acervo aprovado (C-16). |
-| Projetos → Método | Os quatro estudos devem mostrar decisões espaciais concretas. A mesa e a janela do Manifesto reaparecem no Método como decisões sobre dimensões e privacidade. | Definir nomes, conceitos, tipologias, slugs e ordem na Fase 1B. Conferir imagens e procedência na 1C. |
+| Hero → Manifesto | A frase de posicionamento introduz a relação entre lugar e vida. O Manifesto desenvolve a ideia com cenas do cotidiano. | Usar 01.03 R01 da Mata (C-16, IM07-123). |
+| Projetos → Método | Os quatro estudos devem mostrar decisões espaciais concretas. A mesa e a janela do Manifesto reaparecem no Método como decisões sobre dimensões e privacidade. | Aplicar as [fichas e a ordem editorial aprovadas](portfolio-07.4.md). Preservar as pendências de publicação. |
 | Estúdio → Contato | O Estúdio identifica a ficção e a autoria digital. O Contato separa a simulação do canal profissional. | Ativar a abertura que convida a testar o formulário somente quando o fluxo funcionar no 07.5. |
-| Rodapé e SEO | A identificação conceitual aparece também fora da página inicial. O crédito conduz ao material técnico. | Validar dados estruturados na 1D e cumprir os pré-requisitos de publicação. |
+| Rodapé e SEO | A identificação conceitual aparece também fora da página inicial. O crédito conduz ao material técnico. | Aplicar a [decisão 01 da Fase 1D](validacao-tecnica-07.4.md) e cumprir os pré-requisitos de publicação. |
 
 | Pergunta | Decisão do proprietário |
 |---|---|

@@ -1,5 +1,13 @@
 # Histórico de alterações
 
+## 2026-12-18 — 07.4 · Encerramento da Fase 1D
+
+- IM07-126. Aprovadas 01 A, 02 A e 03 A. Revisadas as referências cruzadas das Fases 1A a 1D, incluindo Hero, ordem e versões das vistas, textos alternativos, maquete e dados estruturados. Consolidado o [roteiro de abertura da Fase 2](../handoff/INICIO-07.4-FASE-2.md) para nova sessão. Sem alteração da aplicação.
+
+## 2026-12-18 — 07.4 · Rodada única da Fase 1D
+
+- Commit documental da Fase 1C em `ba23f03`. Revisados o grafo JSON-LD, a atribuição de autoria, a indexação, os usos de imagens e os testes. Registradas três propostas para decisão. Os 18 testes focados da base atual passaram.
+
 ## 2026-12-18 — 07.4 · Transição à Fase 1D
 
 - IM07-125. Autorizados o commit documental da curadoria e a abertura da rodada consolidada de validação técnica.

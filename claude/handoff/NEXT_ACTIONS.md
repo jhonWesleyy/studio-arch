@@ -1,6 +1,6 @@
 # Próximas ações
 
-**07.4 — Fase 1D autorizada em rodada única (IM07-125).** Partir da [auditoria da Rodada 20](../../docs/deliverables/stage-07-implementation/direcao-de-arte-07.4.md) e de `revisoes/curadoria-20.json` no acervo da decisão 25. Validar IM07-57 e IM07-98, preservar rodapé da IM07-99 e descrição SEO da decisão 49 da Fase 1A. Priorizar a implementação.
+**07.4 — Iniciar a Fase 2 na próxima sessão (IM07-126).** Usar o [prompt de abertura e roteiro de execução](INICIO-07.4-FASE-2.md). A [validação técnica](../../docs/deliverables/stage-07-implementation/validacao-tecnica-07.4.md) consolida as decisões de SEO, imagens, indexação e testes. As orientações abaixo prevalecem sobre o planejamento histórico.
 
 - Antes de publicar o repositório, revisar segredos no histórico, decidir a visibilidade de `claude/` e `docs/` e preparar o README como estudo de caso provisório. Antes de publicar o site, definir nome profissional, LinkedIn e URL do repositório. Verificar acesso ao crédito. Migrar o link para o estudo de caso dedicado quando disponível.
 
@@ -35,11 +35,11 @@ As marcações abaixo acompanham as decisões editoriais. A implementação perm
 - [ ] **C-13** — Definir opções de prazo no 07.5. Investimento removido (IM07-90).
 - [x] **C-14** — Sem prazo de resposta prometido (IM07-91).
 - [x] **C-19** — Omitir dados comerciais fictícios (IM07-93).
-- [ ] **IM07-57** — Validar na Fase 1D a estrutura aprovada na IM07-98 e as referências de autoria.
+- [ ] **IM07-57** — Estrutura aprovada pela IM07-126. Testar os grafos e as referências de autoria na saída HTML da Fase 2.
 - [ ] **Formulário 07.5** — Definir a interação de preenchimento com exemplos e testar sua compatibilidade com o tempo mínimo. Combinar campo isca, tempo mínimo de preenchimento e limite de requisições, sem CAPTCHA. Implementar e testar a demonstração sem envio externo (IM07-85 a IM07-91).
 - [ ] **Etapa 10** — Adequar os critérios finais de publicação ao portfólio conceitual.
 
-### Continuidade após o 07.3a
+### Registro histórico de continuidade após o 07.3a
 
 A revisão acima prevalece sobre a sequência e as referências a conteúdo do escritório no registro anterior. Permanecem os cuidados de ambiente, verificação e as pendências herdadas das etapas anteriores.
 
