@@ -2,7 +2,7 @@
 
 **Atualizado em:** 2026-12-18
 
-**Último acréscimo:** 2026-12-18 — encerramento da Fase 1D e passagem à Fase 2 (IM07-126).
+**Último acréscimo:** 2026-12-19 — prévia pública na Vercel antes da Etapa 10 (IM07-127).
 
 ## Estado do gate
 
@@ -390,3 +390,15 @@ Decisões explícitas do proprietário na revisão por seção, em continuidade 
 - Método recebeu autorização para aplicar seis refinamentos e avaliar os 16 px no celular. Essa autorização cobre o teste visual. O aceite da composição final continua pendente.
 
 Nenhuma dessas decisões autoriza commit, push, deploy ou aceite do G7.
+
+### IM07-127 · Prévia pública na Vercel (19/12/2026)
+
+Em 19/12/2026 o proprietário aprovou publicar uma **prévia** do site antes da Etapa 10, para mostrar o portfólio a recrutadores:
+
+- Commit do estado local da Fase 2 do 07.4 (`e6be4b0`, com hooks pulados porque o commit foi feito fora do macOS) e repositório público `github.com/jhonWesleyy/studio-arch`.
+- Projeto `studio-arch` na Vercel (time JW_dev, plano Hobby), deploy automático a cada push na `main`. Endereço: `https://studio-arch-two.vercel.app`.
+- `NEXT_PUBLIC_SITE_URL` definida na Vercel (tipo Config, Production e Preview) com esse endereço; o `.env.production` versionado continua com a URL provisória.
+- A prévia segue com `noindex` (meta robots e `X-Robots-Tag`), pelo conteúdo provisório (IM07-55).
+
+Não é o deploy da Etapa 10 nem o aceite do G7. Domínio real (R-3), `content:check` com URL definitiva, créditos e autorização de publicação continuam pendentes para a publicação definitiva.
+

@@ -1,5 +1,9 @@
 # Histórico de alterações
 
+## 2026-12-19 — Prévia pública na Vercel
+
+- IM07-127. Commit `e6be4b0`, repositório `jhonWesleyy/studio-arch` e projeto na Vercel. Prévia em `https://studio-arch-two.vercel.app`, com `noindex`. Verificado no ar: página inicial, quatro fichas de projeto e privacidade com status 200, oito imagens sem falha, canonical e `og:url` no endereço da prévia.
+
 ## 2026-12-19 — 07.4 · Passagem da revisão visual
 
 - Hero, Manifesto e Projetos refinados e aprovados. Reposta a introdução da IM07-104. Sublinhado fixo em Projetos descartado pelo proprietário.

@@ -72,6 +72,7 @@ A revisão acima prevalece sobre a sequência e as referências a conteúdo do e
      - provedor de e-mail (usuário, antes da Etapa 10; IM07-09);
      - plataforma de CI (Etapa 10; IM07-18);
      - URL real e `content:check` antes do deploy (IM07-03, IM07-05);
+     - prévia na Vercel ativa (IM07-127): cada push na `main` gera novo deploy em `https://studio-arch-two.vercel.app`; ao definir o domínio real, atualizar `NEXT_PUBLIC_SITE_URL` na Vercel;
      - tipo `Organization` do JSON-LD a rever com o conteúdo real (`LocalBusiness`, C-19);
      - Safari real (iOS e macOS) na Etapa 09;
      - favicon para tamanhos pequenos e `apple-icon` em PNG (aba Design, com nova aprovação; IM07-60).
