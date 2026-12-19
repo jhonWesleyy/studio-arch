@@ -3,7 +3,7 @@ import {
   breadcrumbNode,
   creativeWorkNode,
   jsonLdGraph,
-  organizationNode,
+  digitalWorkNode,
   serializeJsonLd,
   webSiteNode,
 } from "./json-ld";
@@ -12,7 +12,7 @@ const SITE = "https://studio-arch.invalid";
 const ATTACK = '</script><script>alert("x")</script><!-- & \u2028\u2029';
 
 describe("serializeJsonLd (IM07-57)", () => {
-  const graph = jsonLdGraph(organizationNode({ siteUrl: SITE, name: ATTACK }));
+  const graph = jsonLdGraph(webSiteNode({ siteUrl: SITE, name: ATTACK }));
   const serialized = serializeJsonLd(graph);
 
   it('escapa "<", ">", "&", U+2028 e U+2029', () => {
@@ -27,31 +27,30 @@ describe("serializeJsonLd (IM07-57)", () => {
 });
 
 describe("nós do schema.org", () => {
-  it("principal: Organization e WebSite, com o site publicado pela organização", () => {
-    const organization = organizationNode({ siteUrl: SITE, name: "Studio Arch" });
-    const site = webSiteNode({ siteUrl: SITE, name: "Studio Arch" });
-    expect(organization).toEqual({
-      "@type": "Organization",
-      "@id": `${SITE}/#organizacao`,
-      name: "Studio Arch",
-      url: `${SITE}/`,
-    });
-    expect(site).toMatchObject({
-      "@type": "WebSite",
-      url: `${SITE}/`,
-      publisher: { "@id": organization["@id"] },
+  it("liga o trabalho digital ao site sem atribuir autoria", () => {
+    const input = { siteUrl: SITE, name: "Studio Arch", description: "Portfólio" };
+    const site = webSiteNode(input);
+    expect(site).not.toHaveProperty("publisher");
+    expect(digitalWorkNode(input)).toEqual({
+      "@type": "CreativeWork",
+      "@id": SITE + "/#projeto-digital",
+      name: input.name,
+      description: input.description,
+      url: SITE + "/",
+      inLanguage: "pt-BR",
+      isPartOf: { "@id": site["@id"] },
     });
   });
 
-  it("projeto: CreativeWork criado pela organização e BreadcrumbList com posições", () => {
+  it("projeto: CreativeWork sem autoria fictícia e BreadcrumbList com posições", () => {
     const work = creativeWorkNode({ siteUrl: SITE, path: "/projetos/a", name: "A", abstract: "R" });
     expect(work).toMatchObject({
       "@type": "CreativeWork",
       url: `${SITE}/projetos/a`,
       name: "A",
       abstract: "R",
-      creator: { "@id": `${SITE}/#organizacao` },
     });
+    expect(work).not.toHaveProperty("creator");
     const trail = breadcrumbNode([
       { name: "Início", url: `${SITE}/` },
       { name: "A", url: `${SITE}/projetos/a` },

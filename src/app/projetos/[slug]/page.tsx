@@ -5,14 +5,11 @@ import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { office } from "@/content/office";
 import { findProject, nextProject, projects } from "@/content/projects";
-import { ProjectCover, ProjectGallery } from "@/features/projects/components/project-images";
+import { ProjectCover, ProjectGallery } from "@/features/projects";
 import { publicEnv } from "@/lib/env/public-env";
 import { breadcrumbNode, creativeWorkNode, jsonLdGraph } from "@/lib/seo/json-ld";
 import { pageMetadata, titleWithSiteName } from "@/lib/seo/metadata";
 import { JsonLd } from "../../_components/json-ld";
-
-// Página de projeto (UX §6.4; UX04-02, UX04-04). Estrutura mínima do 07.3: H1 e os três H2 da UX
-// §11.1; capa e sequência no 07.3b (IM07-83). Ficha e texto completos no 07.4.
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;
@@ -29,17 +26,17 @@ function projectPath(slug: string): string {
   return `/projetos/${slug}`;
 }
 
-// Título "[título do projeto] — [nome]" e resumo como descrição (UX §11.3).
+// Título "[título do projeto] — [nome]" e descrição editorial (UX §11.3).
 export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
   const { slug } = await params;
   const project = findProject(slug);
   if (project === undefined) return {};
   return pageMetadata({
     title: titleWithSiteName(project.title, office.name),
-    description: project.summary,
+    description: project.searchDescription,
     path: projectPath(slug),
     siteName: office.name,
-    image: project.sharingImage ?? project.cover,
+    ...(project.sharingImage && { image: project.sharingImage }),
   });
 }
 
@@ -70,8 +67,14 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       <JsonLd data={structuredData} />
       <Section>
         <Container>
-          <h1 className="font-display text-display-lg">{project.title}</h1>
-          <p className="mt-6 text-body-lg">{project.summary}</p>
+          <h1 className="font-display text-heading-xl md:text-display-lg">{project.title}</h1>
+          <p className="mt-4 text-text-secondary">
+            {project.location} · {project.year} · {project.typology}
+          </p>
+          <p className="mt-6 max-w-reading-max text-body-lg">{project.summary}</p>
+          <p className="mt-6 text-body-sm text-text-secondary">
+            Visualizações conceituais geradas com IA.
+          </p>
           <ProjectCover image={project.cover} />
         </Container>
       </Section>
@@ -80,7 +83,20 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <h2 id="ficha-titulo" className="font-display text-heading-xl">
             Ficha técnica
           </h2>
-          <p className="mt-6">[CONTEÚDO: local, ano, status, tipologia, área e créditos]</p>
+          <dl className="mt-8 flex flex-col gap-4">
+            {Object.entries({
+              Localização: project.location,
+              "Ano do estudo": project.year,
+              Status: "Projeto conceitual",
+              Tipologia: project.typology,
+              "Área prevista": project.area,
+            }).map(([label, value]) => (
+              <div key={label} className="md:flex md:justify-between md:gap-4">
+                <dt className="text-text-secondary">{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
         </Container>
       </Section>
       <Section aria-labelledby="sobre-titulo">
@@ -88,7 +104,11 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <h2 id="sobre-titulo" className="font-display text-heading-xl">
             Sobre o projeto
           </h2>
-          <p className="mt-6">[CONTEÚDO: descrição do projeto, 100 a 400 palavras]</p>
+          {project.description.map((text) => (
+            <p className="mt-6 text-body-lg" key={text}>
+              {text}
+            </p>
+          ))}
         </Container>
         <Container>
           <ProjectGallery images={project.gallery} />
@@ -103,7 +123,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             {next !== undefined && (
               <li>
                 <Link href={`/projetos/${next.slug}`} appearance="standalone">
-                  {next.title}
+                  <span className="font-display text-heading-lg">{next.title}</span>
                 </Link>
               </li>
             )}
@@ -113,8 +133,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               </Link>
             </li>
             <li>
-              <Link href="/#contato" appearance="secondary">
-                Fale com o escritório
+              <Link href="/#contato" appearance="standalone">
+                Contato
               </Link>
             </li>
           </ul>

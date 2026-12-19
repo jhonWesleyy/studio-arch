@@ -1,5 +1,16 @@
 # Histórico de alterações
 
+## 2026-12-19 — 07.4 · Passagem da revisão visual
+
+- Hero, Manifesto e Projetos refinados e aprovados. Reposta a introdução da IM07-104. Sublinhado fixo em Projetos descartado pelo proprietário.
+- Método refinado e apresentado. Os 16 px no celular são uma recomendação em avaliação. Após os ajustes, passaram o build, lint, tipos, formatação, 328 testes unitários e 81 de navegador. [Retomada local](../handoff/CONTINUAR-07.4-METODO.md).
+- Corrigidas referências desatualizadas à ausência da aplicação e do Git em `CLAUDE.md`.
+
+## 2026-12-18 — 07.4 · Fase 2 local
+
+- Base `6e75264`, IM07-126. Implementadas as seis seções, o rodapé, a navegação circular e as fichas dos quatro estudos. Integrados 30 derivados locais, texto por uso, autoria digital sem atribuição fictícia e `content:check` separado.
+- Corrigido o foco de teclado nas capas altas. Três ciclos verdes com 328 testes unitários e 81 de navegador por ciclo. Mantidos os bloqueios de publicação, incluindo `noindex`. [Registro da execução e pendências](../../docs/deliverables/stage-07-implementation/execucao-07.4.md). Sem commit, push ou deploy.
+
 ## 2026-12-18 — 07.4 · Encerramento da Fase 1D
 
 - IM07-126. Aprovadas 01 A, 02 A e 03 A. Revisadas as referências cruzadas das Fases 1A a 1D, incluindo Hero, ordem e versões das vistas, textos alternativos, maquete e dados estruturados. Consolidado o [roteiro de abertura da Fase 2](../handoff/INICIO-07.4-FASE-2.md) para nova sessão. Sem alteração da aplicação.

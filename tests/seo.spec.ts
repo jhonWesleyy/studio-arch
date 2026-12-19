@@ -1,3 +1,4 @@
+import { projects } from "../src/content/projects";
 import type { Page } from "@playwright/test";
 import { expect, test } from "./fixtures/test";
 
@@ -11,16 +12,17 @@ const SITE = "https://studio-arch.invalid";
 const pages = [
   {
     path: "/",
-    title: "Studio Arch — [CONTEÚDO: descritor de atividade]",
-    description: "[CONTEÚDO: descrição para buscadores (C-15)]",
-    types: ["Organization", "WebSite"],
+    title: "Studio Arch — Arquitetura residencial contemporânea",
+    description:
+      "Studio Arch é um projeto conceitual de arquitetura residencial contemporânea brasileira, criado para um portfólio de desenvolvimento front-end.",
+    types: ["WebSite", "CreativeWork"],
   },
-  {
-    path: "/projetos/casa-provisoria-1",
-    title: "[CONTEÚDO: título do projeto 1] — Studio Arch",
-    description: "[CONTEÚDO: resumo do projeto 1]",
+  ...projects.map((p) => ({
+    path: "/projetos/" + p.slug,
+    title: p.title + " — Studio Arch",
+    description: p.searchDescription,
     types: ["CreativeWork", "BreadcrumbList"],
-  },
+  })),
   {
     path: "/privacidade",
     title: "Política de privacidade — Studio Arch",
@@ -64,26 +66,46 @@ for (const { path, title, description, types } of pages) {
     const graphs = await jsonLdGraphs(page);
     const found = graphs.flatMap((graph) => graph["@graph"].map((node) => node["@type"]));
     expect(found).toEqual(types);
+    await expect(page.locator('meta[property="og:image"],meta[name="twitter:image"]')).toHaveCount(
+      0,
+    );
+    expect(JSON.stringify(graphs)).not.toMatch(
+      /Organization|#organizacao|Person|"creator"|"publisher"|"image"/,
+    );
+    if (path === "/")
+      expect(graphs[0]?.["@graph"]).toMatchObject([
+        { "@id": SITE + "/#site" },
+        { "@id": SITE + "/#projeto-digital", description, isPartOf: { "@id": SITE + "/#site" } },
+      ]);
+    if (path.startsWith("/projetos/"))
+      expect(graphs[0]?.["@graph"][0]).toMatchObject({
+        "@id": SITE + path + "#projeto",
+        inLanguage: "pt-BR",
+        genre: "Projeto conceitual de arquitetura",
+      });
   });
 }
 
-test("projeto: trilha Início → Projetos → projeto no JSON-LD", async ({ page }) => {
-  await page.goto("/projetos/casa-provisoria-1");
-  const [graph] = await jsonLdGraphs(page);
-  const trail = graph?.["@graph"].find((node) => node["@type"] === "BreadcrumbList") as unknown as {
-    itemListElement: Array<{ position: number; name: string; item: string }>;
-  };
-  expect(trail.itemListElement).toEqual([
-    { "@type": "ListItem", position: 1, name: "Início", item: `${SITE}/` },
-    { "@type": "ListItem", position: 2, name: "Projetos", item: `${SITE}/#projetos` },
-    {
-      "@type": "ListItem",
-      position: 3,
-      name: "[CONTEÚDO: título do projeto 1]",
-      item: `${SITE}/projetos/casa-provisoria-1`,
-    },
-  ]);
-});
+for (const project of projects)
+  test(project.title + " — trilha no JSON-LD", async ({ page }) => {
+    await page.goto("/projetos/" + project.slug);
+    const [graph] = await jsonLdGraphs(page);
+    const trail = graph?.["@graph"].find(
+      (node) => node["@type"] === "BreadcrumbList",
+    ) as unknown as {
+      itemListElement: Array<{ position: number; name: string; item: string }>;
+    };
+    expect(trail.itemListElement).toEqual([
+      { "@type": "ListItem", position: 1, name: "Início", item: `${SITE}/` },
+      { "@type": "ListItem", position: 2, name: "Projetos", item: `${SITE}/#projetos` },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: project.title,
+        item: SITE + "/projetos/" + project.slug,
+      },
+    ]);
+  });
 
 test("404: status 404, noindex, título e nenhuma canônica nem JSON-LD", async ({
   page,
@@ -122,8 +144,10 @@ test("sitemap.xml lista as páginas com URL absoluta e sai com X-Robots-Tag noin
   const locations = [...(await response.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   expect(locations).toEqual([
     `${SITE}/`,
-    `${SITE}/projetos/casa-provisoria-1`,
-    `${SITE}/projetos/casa-provisoria-2`,
-    `${SITE}/privacidade`,
+    `${SITE}/projetos/casa-na-cota-das-copas`,
+    `${SITE}/projetos/casa-duas-soleiras`,
+    SITE + "/projetos/casa-sombra-de-mare",
+    SITE + "/projetos/casa-entre-dois-terreiros",
+    SITE + "/privacidade",
   ]);
 });

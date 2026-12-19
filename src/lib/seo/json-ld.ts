@@ -1,9 +1,7 @@
 import type { EditorialImage } from "@/types/content";
 import { isShareableImage } from "./images";
 
-// Dados estruturados (ADR-009; UX04-14; IM07-57), vocabulário schema.org V30.1: Organization e
-// WebSite na principal; CreativeWork e BreadcrumbList (ListItem) nas páginas de projeto.
-
+// IM07-126. A autoria digital é independente dos estudos conceituais.
 const SCHEMA_CONTEXT = "https://schema.org";
 
 type JsonLdNode = { "@type": string; "@id"?: string; [key: string]: unknown };
@@ -30,13 +28,24 @@ export function jsonLdGraph(...nodes: JsonLdNode[]): JsonLdGraph {
   return { "@context": SCHEMA_CONTEXT, "@graph": nodes };
 }
 
-/** Identificador estável da organização, para os outros nós referirem por "@id". */
-export function organizationId(siteUrl: string): string {
-  return `${siteUrl}/#organizacao`;
-}
-
-export function organizationNode({ siteUrl, name }: { siteUrl: string; name: string }): JsonLdNode {
-  return { "@type": "Organization", "@id": organizationId(siteUrl), name, url: `${siteUrl}/` };
+export function digitalWorkNode({
+  siteUrl,
+  name,
+  description,
+}: {
+  siteUrl: string;
+  name: string;
+  description: string;
+}): JsonLdNode {
+  return {
+    "@type": "CreativeWork",
+    "@id": siteUrl + "/#projeto-digital",
+    name,
+    description,
+    url: siteUrl + "/",
+    inLanguage: "pt-BR",
+    isPartOf: { "@id": siteUrl + "/#site" },
+  };
 }
 
 export function webSiteNode({ siteUrl, name }: { siteUrl: string; name: string }): JsonLdNode {
@@ -46,7 +55,6 @@ export function webSiteNode({ siteUrl, name }: { siteUrl: string; name: string }
     name,
     url: `${siteUrl}/`,
     inLanguage: "pt-BR",
-    publisher: { "@id": organizationId(siteUrl) },
   };
 }
 
@@ -76,7 +84,6 @@ export function creativeWorkNode({
     ...(urls.size > 0 && { image: [...urls] }),
     url,
     inLanguage: "pt-BR",
-    creator: { "@id": organizationId(siteUrl) },
   };
 }
 

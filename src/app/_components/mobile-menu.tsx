@@ -12,7 +12,7 @@ import { FOOTER_NAV_ID, type NavItem } from "./navigation";
 
 export type MobileMenuProps = {
   items: readonly NavItem[];
-  /** E-mail e WhatsApp abaixo dos links (UX §7.2); até o C-08, só o marcador. */
+  /** Contato profissional abaixo dos links (IM07-95). */
   contact: string;
 };
 

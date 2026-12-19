@@ -4,7 +4,6 @@ import { office } from "./office";
 import { projects } from "./projects";
 import { containsProvisionalContent } from "./status";
 
-const site = { ...office, provisorio: false };
 const approved = {
   src: "/images/capa.jpg",
   width: 900,
@@ -14,8 +13,22 @@ const approved = {
   text: { alt: "Pátio aberto ao jardim" },
   provisorio: false,
 } satisfies ContentImage;
+const site = {
+  ...office,
+  author: "Teste",
+  contact: "https://www.linkedin.com/in/teste",
+  creditUrl: "https://example.org/repo",
+  privacy: { body: "Texto", description: "Política" },
+  demonstration: "Teste",
+  hero: approved,
+  model: approved,
+  sharingImage: approved,
+  provisorio: false,
+};
 const provisional = { ...approved, provisorio: true };
 const project: Project = {
+  ...projects[0]!,
+  sharingImage: approved,
   title: "Estudo",
   summary: "Projeto conceitual",
   slug: "estudo",
@@ -26,12 +39,18 @@ const project: Project = {
 };
 
 describe("estado do conteúdo visual (IM07-81)", () => {
-  it("a aprovação conceitual não exige um recorte social separado", () => {
+  it("conteúdo autorizado permite indexação", () => {
     expect(containsProvisionalContent(site, [project])).toBe(false);
-    expect(containsProvisionalContent({ ...site, sharingImage: approved }, [project])).toBe(false);
+    expect(containsProvisionalContent({ ...site, author: "[Nome]" }, [project])).toBe(true);
+    const missing: Project = { ...project };
+    delete missing.sharingImage;
+    expect(containsProvisionalContent(site, [missing])).toBe(true);
   });
 
   it("cada imagem provisória bloqueia a indexação independentemente do projeto", () => {
+    for (const key of ["hero", "model"]) {
+      expect(containsProvisionalContent({ ...site, [key]: provisional }, [project])).toBe(true);
+    }
     expect(containsProvisionalContent(site, [{ ...project, cover: provisional }])).toBe(true);
     expect(
       containsProvisionalContent(site, [{ ...project, gallery: [approved, provisional] }]),
@@ -44,12 +63,12 @@ describe("estado do conteúdo visual (IM07-81)", () => {
     );
   });
 
-  it("mesmo com os textos aprovados, as reservas dos dois projetos ainda bloqueiam", () => {
-    expect(projects).toHaveLength(2);
+  it("mesmo com os textos aprovados, as vistas dos quatro projetos ainda bloqueiam", () => {
+    expect(projects).toHaveLength(4);
     for (const item of projects) {
       expect(containsProvisionalContent(site, [{ ...item, provisorio: false }])).toBe(true);
       for (const image of [item.cover, ...item.gallery]) {
-        expect(image).not.toHaveProperty("src");
+        expect(image).toHaveProperty("src");
         expect(image.provisorio).toBe(true);
       }
     }

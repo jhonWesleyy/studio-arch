@@ -16,7 +16,8 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "prepare": "husky"
+    "prepare": "husky",
+    "content:check": "node --env-file=.env.production --input-type=module -e \"import { runnerImport } from 'vite'; await runnerImport('./src/app/_seo/check.mts')\""
   },
   "lint-staged": {
     "*.{ts,tsx,js,mjs,cjs}": [

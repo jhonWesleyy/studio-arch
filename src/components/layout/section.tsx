@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 export type SectionSurface = "canvas" | "subtle" | "inverse";
 
 export type SectionProps = {
+  /** A abertura preserva o espaço inferior. A variante compacta reduz ambos os lados. */
+  spacing?: "default" | "opening" | "compact" | "compactStart";
   /** Superfície (design-system.md §§4.3, 5.4); qual seção usa qual é a UX04-11. */
   surface?: SectionSurface;
   /** Destino de âncora (ux-architecture.md §7.4). */
@@ -10,6 +12,13 @@ export type SectionProps = {
   /** Região nomeada pelo próprio heading (design-system.md §4.3). */
   "aria-labelledby"?: string;
   children: ReactNode;
+};
+
+const paddings = {
+  default: "py-section-space",
+  opening: "pt-12 md:pt-16 lg:pt-24 pb-section-space",
+  compact: "py-16 lg:py-24",
+  compactStart: "pt-16 lg:pt-24 pb-section-space",
 };
 
 const surfaces: Record<SectionSurface, string> = {
@@ -23,6 +32,7 @@ const surfaces: Record<SectionSurface, string> = {
  * aciona a variante inverse dos descendentes (IM07-34). Não cria heading nem presume ordem.
  */
 export function Section({
+  spacing = "default",
   surface = "canvas",
   id,
   "aria-labelledby": labelledBy,
@@ -33,7 +43,7 @@ export function Section({
       id={id}
       aria-labelledby={labelledBy}
       data-surface={surface}
-      className={["py-section-space", surfaces[surface]].join(" ")}
+      className={[paddings[spacing], surfaces[surface]].join(" ")}
     >
       {children}
     </section>

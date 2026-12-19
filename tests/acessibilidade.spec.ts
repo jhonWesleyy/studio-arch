@@ -4,7 +4,14 @@ import { expect, test, waitForHydration } from "./fixtures/test";
 // Acessibilidade no navegador real (IM07-07, IM07-53): o que o jsdom não verifica — contraste
 // calculado (regra color-contrast ligada), alvos de 48 px medidos — em tela larga e estreita.
 
-const pages = ["/", "/projetos/casa-provisoria-1", "/privacidade"];
+const pages = [
+  "/",
+  "/projetos/casa-na-cota-das-copas",
+  "/projetos/casa-duas-soleiras",
+  "/projetos/casa-sombra-de-mare",
+  "/projetos/casa-entre-dois-terreiros",
+  "/privacidade",
+];
 
 const viewports = [
   { name: "larga", width: 1280, height: 720 },

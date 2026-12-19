@@ -8,7 +8,7 @@ import { pageMetadata, titleWithSiteName } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = pageMetadata({
   title: titleWithSiteName("Política de privacidade", office.name),
-  description: "[CONTEÚDO: descrição curta da política de privacidade]",
+  description: office.privacy.description,
   path: "/privacidade",
   siteName: office.name,
   ...(office.sharingImage && { image: office.sharingImage }),
@@ -19,7 +19,7 @@ export default function PrivacyPage() {
     <Section>
       <Container width="reading">
         <h1 className="font-display text-display-lg">Política de privacidade</h1>
-        <p className="mt-6">[CONTEÚDO: política de privacidade revisada (C-09)]</p>
+        <p className="mt-6">{office.privacy.body}</p>
       </Container>
     </Section>
   );

@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Planning and governance workspace for **Studio Arch**: a premium landing page for a high-end architecture firm, built through a staged, multi-agent process. Write project docs and stage deliverables in Brazilian Portuguese (pt-BR). Respond to the user in the language they use.
 
-**There is no application code yet**, so there are no build, lint or test commands. Code is only written in ETAPA 07 (Frontend Implementation). Until then, the work is producing Markdown deliverables for the current stage.
+The application is in this checkout. See `package.json` for runtime requirements and scripts. Read `claude/handoff/NEXT_ACTIONS.md` for the latest session handoff.
 
 ## Sources of truth (read in this order)
 
@@ -31,7 +31,7 @@ Standing rules, whatever the current stage:
 
 ## Layout
 
-The root holds only `CLAUDE.md`, `README.md`, `claude/` and `docs/`. It is kept clear because the application (`src/`, `public/`, `tests/`, `package.json`, configs) is created at the root in ETAPA 07. Do not add other root folders without an explicit decision.
+The repository root contains `CLAUDE.md`, `README.md`, `claude/`, `docs/` and the application (`src/`, `public/`, `tests/`, `package.json`, configs). Do not add other root folders without an explicit decision.
 
 - `docs/`: project documentation.
   - `PROJECT MASTER CONTEXT.md`, `PROJECT ROADMAP.md`, `AGENT OPERATING SYSTEM.md`.
@@ -56,7 +56,7 @@ Always keep approved facts, hypotheses, pending items, dependencies, risks and r
 
 ## Architecture baseline (ADRs validated on 2026-11-13)
 
-- Next.js (App Router; latest stable major, pinned in ETAPA 07 — 16 as of 2026-11-13), React 19, TypeScript strict (`strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noImplicitOverride`), Tailwind CSS v4, GSAP + ScrollTrigger, Three.js + React Three Fiber + Drei. Quality tooling: ESLint, Prettier, Husky, lint-staged. Runtime: Node LTS line with pnpm (exact versions pinned in ETAPA 07). The folder is not a Git repository; Git and hooks are created in ETAPA 07.
+- Next.js (App Router; latest stable major, pinned in ETAPA 07 — 16 as of 2026-11-13), React 19, TypeScript strict (`strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noImplicitOverride`), Tailwind CSS v4, GSAP + ScrollTrigger, Three.js + React Three Fiber + Drei. Quality tooling: ESLint, Prettier, Husky, lint-staged. Runtime versions are specified in `package.json`. Git and Husky hooks are already configured.
 - `src/` = `app/ features/ components/ lib/ motion/ three/ types/ styles/ content/`. Code is organized by feature: `features/{hero,manifesto,projects,method,studio,contact}/`, each owning its own components, hooks, data, motion and types.
 - **Server First:** everything starts as a Server Component. Use client components only when necessary, and keep motion and 3D isolated and lazy-loaded.
 - **Hard isolation rules:** Three.js code only in `three/` (never inside features); features mount scenes only through a lazy, client-only entry exported by `three/`. `motion/` owns GSAP setup, shared primitives, global providers and how animations behave under reduced motion; `features/*/motion/` may hold feature-specific timelines built on it. Detection of the reduced-motion preference lives in `lib/accessibility/`, consumed by both `motion/` and `three/`.

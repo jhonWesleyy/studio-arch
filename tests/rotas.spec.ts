@@ -3,9 +3,11 @@ import { expect, test } from "./fixtures/test";
 // Rotas da UX04-02 servidas pelo build de produção (IM07-01, critério 3).
 
 const routes = [
-  { path: "/", h1: "Studio Arch" },
-  { path: "/projetos/casa-provisoria-1", h1: "[CONTEÚDO: título do projeto 1]" },
-  { path: "/projetos/casa-provisoria-2", h1: "[CONTEÚDO: título do projeto 2]" },
+  { path: "/", h1: "Studio Arch — Arquitetura residencial contemporânea" },
+  { path: "/projetos/casa-na-cota-das-copas", h1: "Casa na Cota das Copas" },
+  { path: "/projetos/casa-duas-soleiras", h1: "Casa Duas Soleiras" },
+  { path: "/projetos/casa-sombra-de-mare", h1: "Casa Sombra de Maré" },
+  { path: "/projetos/casa-entre-dois-terreiros", h1: "Casa entre Dois Terreiros" },
   { path: "/privacidade", h1: "Política de privacidade" },
 ];
 
@@ -13,7 +15,7 @@ for (const { path, h1 } of routes) {
   test(`${path} responde 200 com o H1 esperado`, async ({ page }) => {
     const response = await page.goto(path);
     expect(response?.status()).toBe(200);
-    await expect(page.getByRole("heading", { level: 1 })).toContainText(h1);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(h1);
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
   });
 }

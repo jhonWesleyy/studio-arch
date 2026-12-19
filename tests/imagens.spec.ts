@@ -1,10 +1,11 @@
+import { projects, nextProject } from "../src/content/projects";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { ProjectCover, ProjectGallery } from "../src/features/projects/components/project-images";
 import type { ContentImage } from "../src/types/content";
 import { expect, test } from "./fixtures/test";
 
-const path = "/projetos/casa-provisoria-1";
+const path = "/projetos/casa-na-cota-das-copas";
 
 test("o otimizador recusa caminhos fora da lista local e consultas na origem", async ({
   request,
@@ -18,19 +19,29 @@ test("o otimizador recusa caminhos fora da lista local e consultas na origem", a
 
 test.use({ javaScriptEnabled: false });
 
-for (const id of [1, 2]) {
-  test(`projeto ${id}: reservas acessíveis e navegação sem JavaScript`, async ({ page }) => {
-    await page.goto(`/projetos/casa-provisoria-${id}`);
-    const figures = page.locator("main figure");
-    await expect(figures).toHaveCount(4);
-    await expect(figures.first()).toHaveText(`[CONTEÚDO: capa do projeto ${id}]`);
-    await expect(figures.last()).toHaveText(`[CONTEÚDO: imagem 4 do projeto ${id}]`);
-    await expect(page.locator("main img, head meta[property='og:image']")).toHaveCount(0);
+for (const project of projects) {
+  test(project.title + " — vistas, sequência e navegação sem JavaScript", async ({ page }) => {
+    await page.goto("/projetos/" + project.slug);
+    const images = page.locator("main figure img");
+    await expect(images).toHaveCount(6);
+    await expect(page.locator('main img[loading="lazy"]')).toHaveCount(5);
+    const views = [project.cover, ...project.gallery];
+    for (const [index, view] of views.entries()) {
+      if (!("src" in view)) throw Error("Reserva inesperada");
+      const image = images.nth(index);
+      await expect(image).toHaveAttribute("alt", view.text.alt);
+      expect(new URL((await image.getAttribute("src"))!, page.url()).searchParams.get("url")).toBe(
+        view.src,
+      );
+    }
     await expect(
-      page.getByText("Projeto conceitual de arquitetura desenvolvido para fins de portfólio."),
+      page.getByText("Projeto conceitual de arquitetura.", { exact: true }),
     ).toBeVisible();
     await page.setViewportSize({ width: 320, height: 680 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    const next = nextProject(project.slug)!;
+    await page.getByRole("link", { name: next.title }).click();
+    await expect(page).toHaveURL("/projetos/" + next.slug);
     await page.getByRole("link", { name: "Voltar a Projetos" }).click();
     await expect(page).toHaveURL("/#projetos");
   });
@@ -136,4 +147,59 @@ test("capa antecipada, galeria sob demanda e espaço estável com falha de decod
     "href",
     "/#projetos",
   );
+});
+
+test("principal sem JavaScript — leitura, grade, imagens e Método", async ({ page }) => {
+  await page.goto("/");
+  const main = page.locator("main");
+  await expect(main.locator("section")).toHaveCount(6);
+  await expect(main.locator("h2")).toHaveText([
+    "Manifesto",
+    "Projetos",
+    "Método",
+    "Estúdio",
+    "Contato",
+  ]);
+  await expect(main.locator("#metodo ol li")).toHaveCount(5);
+  for (const name of [
+    "Programa",
+    "Implantação",
+    "Organização espacial",
+    "Aberturas",
+    "Materialidade",
+  ]) {
+    await expect(main.getByRole("heading", { name, exact: true })).toBeVisible();
+  }
+  await expect(main.locator("#projetos a")).toHaveCount(4);
+  for (const p of projects)
+    await expect(main.getByRole("link", { name: p.title, exact: true })).toHaveCount(1);
+  await expect(main.locator('img[loading="lazy"]')).toHaveCount(5);
+  const hero = main.locator("img").first();
+  await expect(hero).toHaveAttribute("alt", /^Da entrada,/);
+  await expect(hero).toHaveAttribute("src", /01\.03\.webp/);
+  await expect(main.locator("#estudio img")).toHaveAttribute(
+    "alt",
+    /^Maquete da Casa entre Dois Terreiros/,
+  );
+  for (const width of [320, 390, 768, 1024, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 800 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    const metrics = await hero.evaluate((img) => {
+      const grid = img.closest(".grid")!;
+      const css = getComputedStyle(grid);
+      return {
+        columns: css.gridTemplateColumns.split(" ").map(parseFloat),
+        gap: parseFloat(css.columnGap),
+        width: img.getBoundingClientRect().width,
+        height: img.getBoundingClientRect().height,
+      };
+    });
+    const count = width >= 1024 ? 7 : 4;
+    const target =
+      metrics.columns.slice(-count).reduce((a, b) => a + b, 0) + (count - 1) * metrics.gap;
+    expect(Math.abs(target - metrics.width)).toBeLessThan(1);
+    expect(metrics.width / metrics.height).toBeCloseTo(1.5, 2);
+  }
+  await main.getByRole("link", { name: "Ver projetos" }).click();
+  await expect(page).toHaveURL("/#projetos");
 });

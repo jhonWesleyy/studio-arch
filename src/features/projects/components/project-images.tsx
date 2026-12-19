@@ -6,7 +6,7 @@ import {
 import type { EditorialImage } from "@/types/content";
 
 // As meias larguras formam pares. A abertura e as imagens deslocadas ocupam uma linha.
-const spans: Record<ImageComposition, string> = {
+const spans: Record<Extract<ImageComposition, "full" | "half" | "twoThirds">, string> = {
   full: "col-span-full",
   twoThirds: "col-span-full lg:col-span-8 lg:col-start-3",
   half: "col-span-full md:col-span-4 lg:col-span-6",
@@ -18,7 +18,7 @@ function ProjectFigure({
   cover = false,
 }: {
   image: EditorialImage;
-  composition: ImageComposition;
+  composition: keyof typeof spans;
   cover?: boolean;
 }) {
   const caption = "src" in image && !image.decorative && image.text.caption;
@@ -29,7 +29,7 @@ function ProjectFigure({
       <ArchitecturalImage image={image} composition={composition} preload={cover} />
       {(caption || credit || provisional) && (
         <figcaption className="mt-2 text-body-sm text-text-secondary">
-          {provisional && <p>[CONTEÚDO: imagem provisória]</p>}
+          {provisional && <p>[CONTEÚDO: publicação da imagem pendente]</p>}
           {caption && <p>{caption}</p>}
           {credit && <p>{credit}</p>}
         </figcaption>
@@ -54,7 +54,13 @@ export function ProjectGallery({ images }: { images: readonly EditorialImage[] }
           <ProjectFigure
             key={"src" in image ? image.src : image.text.marker}
             image={image}
-            composition={index % 3 === 0 ? "twoThirds" : "half"}
+            composition={
+              index === images.length - 1 && index % 3 === 1
+                ? "full"
+                : index % 3 === 0
+                  ? "twoThirds"
+                  : "half"
+            }
           />
         ))}
       </Grid>

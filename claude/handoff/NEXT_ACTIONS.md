@@ -1,12 +1,13 @@
 # Próximas ações
 
-**07.4 — Iniciar a Fase 2 na próxima sessão (IM07-126).** Usar o [prompt de abertura e roteiro de execução](INICIO-07.4-FASE-2.md). A [validação técnica](../../docs/deliverables/stage-07-implementation/validacao-tecnica-07.4.md) consolida as decisões de SEO, imagens, indexação e testes. As orientações abaixo prevalecem sobre o planejamento histórico.
+**Retomada em 19/12/2026** — Ler primeiro a [passagem da revisão visual do Método](CONTINUAR-07.4-METODO.md). Continuar no checkout atual, preservando os arquivos modificados e novos. Aguardar a avaliação do Método antes de avançar para Estúdio.
 
+**07.4 — Revisar a implementação local da Fase 2 (IM07-126).** Consultar o [registro da execução](../../docs/deliverables/stage-07-implementation/execucao-07.4.md) e o [roteiro original](INICIO-07.4-FASE-2.md). Aguardar avaliação do proprietário e autorização específica antes de qualquer commit. Não publicar o acervo.
+
+- Conferir a leitura do Método com leitor de tela e revisar a composição com o proprietário. O formulário e seu convite pertencem ao 07.5. Reservar Motion ao 07.6 e a cena ao 07.7.
+- Antes de liberar cada uso, registrar titular, direitos das entradas, regime, créditos e autorização no acervo. Atualizar os estados em `src/content/images.ts` e os dados obrigatórios em `src/content/office.ts`. Preservar o `noindex` e os marcadores enquanto houver pendências. Rodar `pnpm content:check` separadamente do build antes de publicar.
 - Antes de publicar o repositório, revisar segredos no histórico, decidir a visibilidade de `claude/` e `docs/` e preparar o README como estudo de caso provisório. Antes de publicar o site, definir nome profissional, LinkedIn e URL do repositório. Verificar acesso ao crédito. Migrar o link para o estudo de caso dedicado quando disponível.
 
-- Preparar as 24 vistas aprovadas em 1536 × 1024, sem ampliação, para `public/images/projetos/<slug>/`. Conferir os arquivos finais, completar a procedência e obter autorizações antes de publicar. Preservar marcadores e espaço reservado enquanto aplicável.
-- Ao substituir os dois projetos provisórios, adaptar os testes de rotas, imagens, SEO, acessibilidade e navegação que usam seus slugs ou marcadores. Conferir a sequência, os créditos, a capa candidata a LCP e a imagem social de cada página. Preservar o `noindex` com URL ou conteúdo provisório.
-- Reutilizar `ArchitecturalImage` nas seções e incluir o conteúdo novo na avaliação de `hasProvisionalContent`. O Hero reutiliza 01.03. O Estúdio usa a maquete do Campo.
 - Na Etapa 08, medir LCP, CLS e peso das variantes com o acervo aprovado e comparar WebP e AVIF.
 
 <details>
@@ -18,12 +19,11 @@
 
 </details>
 
-- **07.4.** Implementar os quatro estudos aprovados e as seções. Integrar as oito validações de imagens ao `content:check` (plano §5). C-20 atendido na curadoria.
 - **07.6.** Manter o Motion nesta fase, incluindo P-3 e O-3.
 
 ### Acompanhamento do portfólio conceitual
 
-As marcações abaixo acompanham as decisões editoriais. A implementação permanece pendente. Para contatos e formulário, as IM07-85 a IM07-98 prevalecem sobre as listas históricas anteriores, inclusive quanto ao provedor de e-mail.
+As marcações abaixo acompanham as decisões editoriais. Para contatos e formulário, as IM07-85 a IM07-98 prevalecem sobre as listas históricas anteriores, inclusive quanto ao provedor de e-mail.
 
 - [x] **C-01b** — Descritor aprovado na Rodada 03.
 - [x] **C-02** — Posicionamento aprovado na Rodada 03.
@@ -35,7 +35,7 @@ As marcações abaixo acompanham as decisões editoriais. A implementação perm
 - [ ] **C-13** — Definir opções de prazo no 07.5. Investimento removido (IM07-90).
 - [x] **C-14** — Sem prazo de resposta prometido (IM07-91).
 - [x] **C-19** — Omitir dados comerciais fictícios (IM07-93).
-- [ ] **IM07-57** — Estrutura aprovada pela IM07-126. Testar os grafos e as referências de autoria na saída HTML da Fase 2.
+- [x] **IM07-57** — Grafos da IM07-126 e ausência de autoria fictícia verificados no HTML.
 - [ ] **Formulário 07.5** — Definir a interação de preenchimento com exemplos e testar sua compatibilidade com o tempo mínimo. Combinar campo isca, tempo mínimo de preenchimento e limite de requisições, sem CAPTCHA. Implementar e testar a demonstração sem envio externo (IM07-85 a IM07-91).
 - [ ] **Etapa 10** — Adequar os critérios finais de publicação ao portfólio conceitual.
 

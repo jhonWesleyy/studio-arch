@@ -12,7 +12,7 @@ import { expect, gapBelowHeader, test, waitForHydration } from "./fixtures/test"
 // restauração do bfcache depois de uma navegação real, a página principal voltaria com o primeiro
 // marcador, mas sem o segundo.
 
-const PROJECT_TITLE = "[CONTEÚDO: título do projeto 1]";
+const PROJECT_TITLE = "Casa na Cota das Copas";
 
 type Watch = { documents: string[]; timeOrigin: number };
 
@@ -42,7 +42,10 @@ test("ida (principal → projeto) e volta pelo histórico sem recarga, com rolag
 }) => {
   await page.goto("/");
   await waitForHydration(page);
-  await page.locator("#projetos").evaluate((section) => section.scrollIntoView());
+  // O link deve estar inteiramente visível antes da medição para que o clique não role a página.
+  await page
+    .getByRole("link", { name: PROJECT_TITLE })
+    .evaluate((link) => link.scrollIntoView({ block: "center" }));
   const scrollBefore = await page.evaluate(() => window.scrollY);
   // A prova da restauração só vale se havia rolagem a restaurar.
   expect(scrollBefore).toBeGreaterThan(100);
@@ -51,7 +54,7 @@ test("ida (principal → projeto) e volta pelo histórico sem recarga, com rolag
 
   // Ida
   await page.getByRole("link", { name: PROJECT_TITLE }).click();
-  await expect(page).toHaveURL("/projetos/casa-provisoria-1");
+  await expect(page).toHaveURL("/projetos/casa-na-cota-das-copas");
   await expect(page.getByRole("heading", { level: 1, name: PROJECT_TITLE })).toBeVisible();
   await expectClientNavigation(page, ["__marcadorPrincipal"], watch);
 
@@ -75,7 +78,7 @@ test("ida (principal → projeto) e volta pelo histórico sem recarga, com rolag
 test("âncora de outra página (projeto → /#contato) sem recarga, heading focado e visível", async ({
   page,
 }) => {
-  await page.goto("/projetos/casa-provisoria-1");
+  await page.goto("/projetos/casa-na-cota-das-copas");
   await waitForHydration(page);
   const watch = await watchNavigation(page, "__marcadorProjeto");
 

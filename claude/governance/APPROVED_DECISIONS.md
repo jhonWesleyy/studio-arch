@@ -379,3 +379,14 @@ Aprovadas pelo usuário em conversa de 2026-11-13. Tratam da organização dos a
 ## Regras de registro
 
 Registrar cada decisão com identificador, decisão, aprovador, data e impacto. Não registrar aprovação retroativa sem evidência. O aceite de cada gate é registrado aqui e na seção de aceite do entregável da etapa.
+
+### 07.4 · Revisão visual local de 18 e 19/12/2026
+
+Decisões explícitas do proprietário na revisão por seção, em continuidade à IM07-126.
+
+- Hero aprovado após ajustar o espaço de entrada, o ritmo móvel, a quebra da frase e o sublinhado do link “Ver projetos”.
+- Manifesto aprovado após ajustar espaçamento, largura de leitura, quebras, escala móvel e título.
+- Projetos aprovado com a introdução da IM07-104, entrada compacta, Mata e Cidade em oito colunas no desktop, títulos equilibrados, intervalos móveis menores e hierarquia de metadados. Sem sublinhado permanente nos títulos.
+- Método recebeu autorização para aplicar seis refinamentos e avaliar os 16 px no celular. Essa autorização cobre o teste visual. O aceite da composição final continua pendente.
+
+Nenhuma dessas decisões autoriza commit, push, deploy ou aceite do G7.

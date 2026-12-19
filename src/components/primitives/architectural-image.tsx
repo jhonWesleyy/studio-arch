@@ -6,10 +6,14 @@ import type { EditorialImage } from "@/types/content";
 const content = "min(100vw, 90rem) - 2 * clamp(1.25rem, 5vw, 5rem)";
 const gap = "clamp(1rem, 2vw, 2rem)";
 const full = `calc(${content})`;
+const half = `(min-width: 48rem) calc((${content} - ${gap}) / 2), ${full}`;
+const wide = `(min-width: 64rem) calc((2 * (${content}) - ${gap}) / 3)`;
 const sizes = {
   full,
-  half: `(min-width: 48rem) calc((${content} - ${gap}) / 2), ${full}`,
-  twoThirds: `(min-width: 64rem) calc((2 * (${content}) - ${gap}) / 3), ${full}`,
+  hero: `(min-width: 64rem) calc((7 * (${content}) - 5 * ${gap}) / 12), ${half}`,
+  half,
+  twoThirds: `${wide}, ${full}`,
+  halfToTwoThirds: `${wide}, ${half}`,
 };
 
 export type ImageComposition = keyof typeof sizes;

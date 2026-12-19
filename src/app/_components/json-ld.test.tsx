@@ -1,13 +1,11 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { jsonLdGraph, organizationNode } from "@/lib/seo/json-ld";
+import { jsonLdGraph, webSiteNode } from "@/lib/seo/json-ld";
 import { JsonLd } from "./json-ld";
 
 // A tag renderizada (IM07-57): "</script>" no conteúdo não fecha a <script>.
 const ATTACK = '</script><script>alert("x")</script><!-- & \u2028\u2029';
-const graph = jsonLdGraph(
-  organizationNode({ siteUrl: "https://studio-arch.invalid", name: ATTACK }),
-);
+const graph = jsonLdGraph(webSiteNode({ siteUrl: "https://studio-arch.invalid", name: ATTACK }));
 
 describe("JsonLd", () => {
   it('renderizado, "</script>" no conteúdo não fecha a tag: uma única <script>', () => {
