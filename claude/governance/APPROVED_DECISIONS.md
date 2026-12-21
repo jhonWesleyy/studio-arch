@@ -1,8 +1,8 @@
 # Decisões formalmente aprovadas
 
-**Atualizado em:** 2026-12-18
+**Atualizado em:** 2026-12-21
 
-**Último acréscimo:** 2026-12-19 — prévia pública na Vercel antes da Etapa 10 (IM07-127).
+**Último acréscimo:** 2026-12-21 — revisão do 07.4 e modo acelerado (IM07-128 a IM07-131).
 
 ## Estado do gate
 
@@ -402,3 +402,15 @@ Em 19/12/2026 o proprietário aprovou publicar uma **prévia** do site antes da 
 
 Não é o deploy da Etapa 10 nem o aceite do G7. Domínio real (R-3), `content:check` com URL definitiva, créditos e autorização de publicação continuam pendentes para a publicação definitiva.
 
+
+### 07.4 · Revisão e modo acelerado (21/12/2026)
+
+Decisões do proprietário em 21/12/2026.
+
+**IM07-128 — Método.** Composição aprovada como está, com descrições de 16 px e entrelinha de 25,6 px no celular.
+
+**IM07-129 — Acessibilidade.** A conferência com leitor de tela e em aparelho físico passa para a Etapa 09. Os testes com axe continuam obrigatórios agora.
+
+**IM07-130 — Imagens conceituais.** O proprietário é o titular das imagens e autoriza o uso na prévia com `noindex`. Crédito “Studio Arch — visualização conceitual”. Manter os avisos de IA onde já aparecem e os marcadores de pendências reais. Atualizar o acervo, `images.ts` e `office.ts`. A publicação definitiva permanece pendente.
+
+**IM07-131 — Modo acelerado.** Dentro do escopo aprovado, ajustar espaçamento, quebras de linha, alinhamento e tamanho com tokens existentes sem nova consulta. Consultar o proprietário antes de criar token, incluir ou alterar texto, mudar Hero, Manifesto, Projetos ou Método, acrescentar dependência ou contrariar decisão registrada. Em exceção à IM07-84, basta um ciclo completo de verificação sem falha antes de cada commit. No fechamento do G7 voltam a valer três ciclos consecutivos. Cada commit exige autorização expressa.
