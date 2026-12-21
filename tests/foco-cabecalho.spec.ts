@@ -90,14 +90,17 @@ for (const viewport of viewports) {
       browserName,
     }) => {
       // Do SkipLink ao último link do rodapé.
-      const total = await page.locator("a:visible, button:visible").count();
-      expect(total).toBeGreaterThan(0);
+      const candidates = page.locator("a:visible, button:visible, input:visible, textarea:visible");
+      const last = page.locator("footer a:visible").last();
+      const total = await candidates.count();
       for (let step = 1; step <= total; step += 1) {
         await page.keyboard.press(focusKeys(browserName).next);
         const focused = page.locator(":focus");
         await expect(focused, `Tab ${step} com foco na página`).toHaveCount(1);
         await expectFocusVisibleBelowHeader(page, focused, `Tab ${step}`);
+        if (await last.evaluate((element) => element === document.activeElement)) break;
       }
+      await expect(last).toBeFocused();
     });
 
     test("foco por Shift+Tab, subindo a página, nunca fica sob o cabeçalho", async ({
@@ -107,17 +110,19 @@ for (const viewport of viewports) {
       // Do último link do rodapé (página rolada até o fim) de volta ao SkipLink. Ao subir, o
       // navegador revela cada elemento no topo da janela, onde fica o cabeçalho: é o caso que
       // depende do scroll-padding-top.
-      const focusable = page.locator("a:visible, button:visible");
-      const total = await focusable.count();
-      await focusable.last().focus();
+      const candidates = page.locator("a:visible, button:visible, input:visible, textarea:visible");
+      const skip = page.getByRole("link", { name: "Pular para o conteúdo" });
+      const total = await candidates.count();
+      await page.locator("footer a:visible").last().focus();
       expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
       for (let step = 1; step < total; step += 1) {
         await page.keyboard.press(focusKeys(browserName).previous);
         const focused = page.locator(":focus");
         await expect(focused, `Shift+Tab ${step} com foco na página`).toHaveCount(1);
         await expectFocusVisibleBelowHeader(page, focused, `Shift+Tab ${step}`);
+        if (await skip.evaluate((element) => element === document.activeElement)) break;
       }
-      await expect(page.getByRole("link", { name: "Pular para o conteúdo" })).toBeFocused();
+      await expect(skip).toBeFocused();
     });
 
     test("foco no cabeçalho e no SkipLink com a página rolada não a rola", async ({ page }) => {

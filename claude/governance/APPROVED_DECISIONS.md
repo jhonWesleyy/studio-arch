@@ -2,7 +2,7 @@
 
 **Atualizado em:** 2026-12-21
 
-**Último acréscimo:** 2026-12-21 — revisão do 07.4 e modo acelerado (IM07-128 a IM07-131).
+**Último acréscimo:** 2026-12-21 — opções e textos do formulário de demonstração (07.5).
 
 ## Estado do gate
 
@@ -414,3 +414,7 @@ Decisões do proprietário em 21/12/2026.
 **IM07-130 — Imagens conceituais.** O proprietário é o titular das imagens e autoriza o uso na prévia com `noindex`. Crédito “Studio Arch — visualização conceitual”. Manter os avisos de IA onde já aparecem e os marcadores de pendências reais. Atualizar o acervo, `images.ts` e `office.ts`. A publicação definitiva permanece pendente.
 
 **IM07-131 — Modo acelerado.** Dentro do escopo aprovado, ajustar espaçamento, quebras de linha, alinhamento e tamanho com tokens existentes sem nova consulta. Consultar o proprietário antes de criar token, incluir ou alterar texto, mudar Hero, Manifesto, Projetos ou Método, acrescentar dependência ou contrariar decisão registrada. Em exceção à IM07-84, basta um ciclo completo de verificação sem falha antes de cada commit. No fechamento do G7 voltam a valer três ciclos consecutivos. Cada commit exige autorização expressa.
+
+### 07.5 · Opções e textos do formulário (21/12/2026)
+
+O proprietário aprovou as listas de tipologias (C-07) e prazos (C-13) e os textos de apoio, validação e resposta do formulário. As listas constam no [registro do 07.5](../../docs/deliverables/stage-07-implementation/execucao-07.5.md). Os textos aprovados constam em [`copy.ts`](../../src/features/contact/copy.ts). Este registro complementa IM07-85, IM07-86, IM07-90 e IM07-91.

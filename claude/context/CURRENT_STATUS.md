@@ -17,7 +17,9 @@ Este é o único documento que declara o estado vigente das etapas e dos gates. 
 **Etapa 06 — 3D Architecture:** Concluída  
 **Etapa 07 — Frontend Implementation:** em andamento desde 2026-12-10. Plano de implementação na versão 0.11.
 
-**07.4 — revisão visual aprovada em 21/12/2026.** O proprietário aprovou Método pela IM07-128 e Estúdio e Contato após revisão conjunta a 1440, 390 e 320 px. Hero, Manifesto e Projetos já tinham aprovação na revisão anterior. A implementação e as evidências estão no [registro de execução](../../docs/deliverables/stage-07-implementation/execucao-07.4.md). Decisões IM07-128 a IM07-131 no commit documental `135a388`. O fechamento aguarda autorização para o commit de implementação na branch `codex/07.4-fechamento`. O formulário fica para o 07.5, após esse commit.
+**07.4 — concluído em 21/12/2026 (`e4ae8ad`).** O proprietário aprovou Método pela IM07-128 e Estúdio e Contato após revisão conjunta a 1440, 390 e 320 px. Hero, Manifesto e Projetos já tinham aprovação na revisão anterior. A implementação e as evidências estão no [registro de execução](../../docs/deliverables/stage-07-implementation/execucao-07.4.md). Decisões IM07-128 a IM07-131 no commit documental `135a388`. O commit de implementação foi autorizado pelo proprietário.
+
+**07.5 — em revisão visual.** Formulário de demonstração implementado em `codex/07.5-formulario`, a partir de `e4ae8ad`. Tipologias, prazos e textos aprovados pelo proprietário. Ver [registro da execução](../../docs/deliverables/stage-07-implementation/execucao-07.5.md).
 
 **Prévia pública na Vercel desde 19/12/2026 (IM07-127).** `https://studio-arch-two.vercel.app`, com `noindex`. O proprietário autorizou as imagens conceituais para uso na prévia pela IM07-130. A publicação definitiva segue condicionada à liberação de uso, ao domínio e às demais pendências do `content:check`. A conferência com leitor de tela e aparelho físico fica para a Etapa 09 (IM07-129).
 

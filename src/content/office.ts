@@ -51,7 +51,8 @@ export const office: Office = {
   contactInvitation:
     "Explore o formulário de demonstração ou entre em contato com o responsável pelo desenvolvimento do Studio Arch.",
   contact: "[CONTEÚDO: LinkedIn profissional]",
-  demonstration: "[CONTEÚDO: formulário de demonstração]",
+  demonstration:
+    "Formulário de demonstração. Utilize dados fictícios. As informações serão validadas no servidor, sem envio de mensagens.",
   privacy: {
     body: "[CONTEÚDO: política de privacidade revisada (C-09)]",
     description: "[CONTEÚDO: descrição curta da política de privacidade]",

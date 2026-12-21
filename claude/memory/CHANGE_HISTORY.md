@@ -1,5 +1,9 @@
 # Histórico de alterações
 
+## 2026-12-21 — 07.5 · Formulário de demonstração
+
+- Implementados os seis campos, os exemplos e o aviso de privacidade. A demonstração valida no servidor, aplica as três proteções e confirma na página sem entregar ou gravar a submissão. [Registro da execução](../../docs/deliverables/stage-07-implementation/execucao-07.5.md).
+
 ## 2026-12-21 — 07.4 · Revisão de Estúdio e Contato
 
 - Decisões IM07-128 a IM07-131 no commit documental `135a388`. O proprietário aprovou Estúdio e Contato em conjunto após as capturas nas três larguras.

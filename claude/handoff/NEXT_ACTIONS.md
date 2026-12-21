@@ -1,10 +1,10 @@
 # Próximas ações
 
-[Estado vigente da Etapa 07](../context/CURRENT_STATUS.md) · [Registro da execução do 07.4](../../docs/deliverables/stage-07-implementation/execucao-07.4.md)
+[Estado vigente da Etapa 07](../context/CURRENT_STATUS.md) · [Registro da execução do 07.5](../../docs/deliverables/stage-07-implementation/execucao-07.5.md)
 
-1. Aguardar autorização expressa do proprietário para o commit de fechamento do 07.4 em `codex/07.4-fechamento`, com os hooks normais.
-2. Após o commit, criar `codex/07.5-formulario` a partir de `codex/07.4-fechamento`. Propor as listas de tipologias (C-07) e prazos (C-13) e aguardar a escolha do proprietário antes de implementar essas opções.
-3. No 07.5, implementar a demonstração de contato conforme IM07-09 e IM07-85 a IM07-91. Revisar a composição a 1440, 390 e 320 px, verificar o funcionamento sem JavaScript e com axe e realizar um ciclo completo antes de pedir autorização para o commit (IM07-131).
+1. Conferir a revisão visual de Contato a 1440, 390 e 320 px. Aguardar a autorização expressa do proprietário antes do commit do 07.5 em `codex/07.5-formulario`, com os hooks normais.
+2. Antes de qualquer commit, conferir se a autoria e o committer usam o e-mail global `86580395+jhonWesleyy@users.noreply.github.com`, conforme instrução do proprietário.
+3. Após o commit do 07.5, seguir o plano de implementação para o Motion no 07.6.
 
 - Na Etapa 08, medir LCP, CLS e peso das variantes com o acervo aprovado e comparar WebP e AVIF.
 - Na Etapa 09, conferir o site com leitor de tela e em aparelho físico (IM07-129).
@@ -29,15 +29,15 @@ As marcações abaixo acompanham as decisões editoriais. Para contatos e formul
 - [x] **C-01b** — Descritor aprovado na Rodada 03.
 - [x] **C-02** — Posicionamento aprovado na Rodada 03.
 - [x] **C-06** — Quatro conceitos e descrições aprovados (IM07-102 e IM07-103).
-- [ ] **C-07** — Tipologias das fichas aprovadas. Coerência conferida na Fase 1C. Definir opções do formulário no 07.5.
+- [x] **C-07** — Tipologias do formulário aprovadas em 21/12/2026.
 - [ ] **C-08** — Definir LinkedIn antes da publicação. E-mail profissional opcional (IM07-95).
 - [ ] **C-09** — Conferir processamento, logs e hospedagem para concluir a política (IM07-89).
 - [x] **C-11** — Cinco etapas aprovadas na Rodada 05, atendendo à condição 2 do G6.
-- [ ] **C-13** — Definir opções de prazo no 07.5. Investimento removido (IM07-90).
+- [x] **C-13** — Opções de prazo para iniciar o projeto aprovadas em 21/12/2026.
 - [x] **C-14** — Sem prazo de resposta prometido (IM07-91).
 - [x] **C-19** — Omitir dados comerciais fictícios (IM07-93).
 - [x] **IM07-57** — Grafos da IM07-126 e ausência de autoria fictícia verificados no HTML.
-- [ ] **Formulário 07.5** — Definir a interação de preenchimento com exemplos e testar sua compatibilidade com o tempo mínimo. Combinar campo isca, tempo mínimo de preenchimento e limite de requisições, sem CAPTCHA. Implementar e testar a demonstração sem envio externo (IM07-85 a IM07-91).
+- [ ] **Formulário 07.5** — Revisar visualmente a demonstração e autorizar o commit (IM07-85 a IM07-91).
 - [ ] **Etapa 10** — Adequar os critérios finais de publicação ao portfólio conceitual.
 
 ### Registro histórico de continuidade após o 07.3a
