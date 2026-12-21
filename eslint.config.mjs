@@ -28,6 +28,7 @@ const elements = [
 // Categorias de arquivo (IM07-40). Em primitives/, um componente não importa outro: só o mapa de
 // classes compartilhado (action-styles.ts); cada teste importa só o componente de mesmo nome.
 const files = [
+  { category: "three-entry", pattern: "src/three/canvas/method-scene.ts", stopMatching: true },
   {
     category: "primitive-test",
     pattern: "src/components/primitives/*.test.tsx",
@@ -386,11 +387,38 @@ const PRIMITIVE_STYLES = {
   element: { type: "primitives" },
   file: { categories: "primitive-styles" },
 };
+const THREE_ENTRY = { element: { type: "three" }, file: { categories: "three-entry" } };
 
 const allow = (from, to) => ({
   from: { element: { type: from } },
   allow: { to: { element: { types: to } } },
 });
+
+const gsapImports = {
+  packages: ["gsap"],
+  message: "Importe GSAP apenas na camada src/motion/gsap/.",
+};
+const threeImports = {
+  packages: ["three", "@react-three/fiber", "@react-three/drei", "@types/three"],
+  message: "Importe dependências 3D apenas na camada src/three/.",
+};
+
+function restrictImports(...restrictions) {
+  const patterns = restrictions.map(({ packages, message }) => ({
+    regex: `^(?:${packages.map((name) => name.replaceAll("/", "\\u002f")).join("|")})(?:\\u002f|$)`,
+    message,
+  }));
+  return {
+    "no-restricted-imports": ["error", { patterns }],
+    "no-restricted-syntax": [
+      "error",
+      ...patterns.map(({ regex, message }) => ({
+        selector: `ImportExpression[source.value=/${regex}/]`,
+        message,
+      })),
+    ],
+  };
+}
 
 export default defineConfig([
   // O lint roda pela CLI do ESLint (não pelo next lint): ignorar explicitamente.
@@ -399,27 +427,16 @@ export default defineConfig([
   ...nextTs,
   {
     files: ["src/**/*.{ts,tsx}"],
-    ignores: ["src/motion/gsap/**"],
-    rules: {
-      "no-restricted-syntax": [
-        "error",
-        {
-          selector: "ImportExpression[source.value=/^gsap(?:\\u002f|$)/]",
-          message: "Importe GSAP apenas na camada src/motion/gsap/.",
-        },
-      ],
-      "no-restricted-imports": [
-        "error",
-        {
-          patterns: [
-            {
-              group: ["gsap", "gsap/**"],
-              message: "Importe GSAP apenas na camada src/motion/gsap/.",
-            },
-          ],
-        },
-      ],
-    },
+    ignores: ["src/motion/gsap/**", "src/three/**"],
+    rules: restrictImports(gsapImports, threeImports),
+  },
+  {
+    files: ["src/motion/gsap/**/*.{ts,tsx}"],
+    rules: restrictImports(threeImports),
+  },
+  {
+    files: ["src/three/**/*.{ts,tsx}"],
+    rules: restrictImports(gsapImports),
   },
   {
     files: ["src/**/*.{ts,tsx}"],
@@ -430,9 +447,8 @@ export default defineConfig([
     },
     rules: {
       // Grafo da seção 5.4 no nível das camadas, com a regra "nenhuma feature importa outra feature"
-      // (item 3) e as camadas internas de components/ (item 6; IM07-40, 07.2). A completar nos
-      // incrementos seguintes: entrada lazy de three/ e imports de GSAP e Three.js (D5, D16, D17;
-      // IM07-10). Entrada pública de motion/ (providers) fechada no 07.3 (IM07-50).
+      // (item 3), as camadas internas de components/ (item 6; IM07-40, 07.2) e as entradas
+      // públicas de motion/ e three/ (D5, D17; IM07-10).
       "boundaries/dependencies": [
         2,
         {
@@ -443,6 +459,7 @@ export default defineConfig([
           policies: [
             // app/ e features/ importam só componentes (nunca testes, fixtures nem o mapa de classes).
             { from: { element: { types: ["app", "feature"] } }, allow: { to: PRIMITIVE } },
+            { from: { element: { types: ["app", "feature"] } }, allow: { to: THREE_ENTRY } },
             allow("app", [
               "app",
               "feature",
@@ -450,7 +467,6 @@ export default defineConfig([
               "shared",
               // De motion/, app/ importa só a entrada pública (providers; D17, IM07-50).
               "motion-providers",
-              "three",
               "lib",
               "content",
               "types",
@@ -473,7 +489,6 @@ export default defineConfig([
               "shared",
               "motion",
               "motion-providers",
-              "three",
               "lib",
               "content",
               "types",

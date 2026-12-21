@@ -198,7 +198,11 @@ test("principal sem JavaScript — leitura, grade, imagens e Método", async ({ 
   await expect(main.locator("#projetos a")).toHaveCount(4);
   for (const p of projects)
     await expect(main.getByRole("link", { name: p.title, exact: true })).toHaveCount(1);
-  await expect(main.locator('img[loading="lazy"]')).toHaveCount(5);
+  await expect(main.locator('img[loading="lazy"]')).toHaveCount(6);
+  const poster = main.locator("#metodo picture img");
+  await expect(poster).toHaveAttribute("loading", "lazy");
+  await expect(poster).toHaveAttribute("alt", "");
+  await expect(main.locator("#metodo canvas")).toBeHidden();
   const hero = main.locator("img").first();
   await expect(hero).toHaveAttribute("alt", /^Da entrada,/);
   await expect(hero).toHaveAttribute("src", /01\.03\.webp/);

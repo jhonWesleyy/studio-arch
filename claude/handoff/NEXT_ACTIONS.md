@@ -2,6 +2,8 @@
 
 [Estado vigente da Etapa 07](../context/CURRENT_STATUS.md) · [Registro da execução do 07.5](../../docs/deliverables/stage-07-implementation/execucao-07.5.md)
 
+**07.7:** conferir cena, pôster e controle do Método na prévia com `noindex`. Medir LCP, CLS, INP e tempo por quadro com rolagem na Etapa 08 e executar os critérios manuais da arquitetura 3D na Etapa 09.
+
 0. Conferir o Motion na prévia com `noindex`. O formulário 07.5 foi registrado no commit `952eab8` e ainda tem revisão visual pendente.
 1. Conferir a revisão visual de Contato a 1440, 390 e 320 px. Não criar novo commit sem autorização expressa do proprietário, com os hooks normais.
 2. Antes de qualquer commit, conferir se a autoria e o committer usam o e-mail global `86580395+jhonWesleyy@users.noreply.github.com`, conforme instrução do proprietário.

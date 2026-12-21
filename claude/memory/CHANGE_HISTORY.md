@@ -1,5 +1,12 @@
 # Histórico de alterações
 
+## 2026-12-21 — Implementação inicial do volume 3D do Método
+
+- Three.js e tipos 0.187.0 e React Three Fiber 9.8.2 instalados no pnpm 12.28.0 com mínimo de 1.440 minutos em modo estrito, sem Drei. A tentativa anterior com 0.188.0 foi revertida por gerar exclusões de idade mínima. Auditoria npm sem vulnerabilidades conhecidas.
+- Cena procedural com pegada fixa, renderização sob demanda e pôster capturado do estado final. A amostra do quadro renderizado incluiu `color.surface.canvas` e `color.surface.raised` nas faces iluminadas. O maior WebP tem 6.546 bytes e o JPEG alternativo tem 19.345 bytes.
+- O teste do build de produção observa os chunks JavaScript pedidos após o GSAP nos eventos de aproximação da cena. Medição de até 187.126 bytes gzip e 155.190 bytes Brotli, contra o teto de 220.000 bytes. A condição inicial registrou zero scripts de Three.js. O empacotamento isolado preliminar do Vite e o total incluindo GSAP não foram usados como tamanho do pacote 3D do Next.
+- Testes do volume com três e cinco etapas e testes no Chromium para pausa ao navegar, perda de contexto, foco, fallback em tela estreita e altura reservada do controle com texto ampliado. Desempenho em dispositivo de referência e QA com leitor de tela seguem para as Etapas 08 e 09.
+
 ## 2026-12-21 — Implementação do 07.6
 
 - GSAP 3.15.1 instalado com autorização do proprietário. ScrollTrigger e CustomEase vêm no mesmo pacote. O carregamento ocorre depois do evento `load` e no período ocioso, respeitando reduced motion desde a abertura e durante a visita.

@@ -10,6 +10,33 @@ import {
 } from "@/lib/design-tokens/read-token";
 import type { DurationToken } from "@/lib/design-tokens/tokens";
 
+/** IN-01 permite progresso contínuo apenas para a cena, sem prender a rolagem. */
+export function observeSceneProgress(area: HTMLElement, onProgress: (progress: number) => void) {
+  gsap.registerPlugin(ScrollTrigger);
+  const current = { progress: 0 };
+  const animation = gsap.to(current, {
+    progress: 1,
+    duration: 1,
+    ease: "none",
+    paused: true,
+    onUpdate: () => onProgress(current.progress),
+  });
+  const trigger = ScrollTrigger.create({
+    trigger: area,
+    start: "top bottom",
+    end: "bottom 33.333%",
+    scrub: readDurationMs("motion.duration.fast") / 1000,
+    animation,
+  });
+  return {
+    current: () => trigger.progress,
+    dispose: () => {
+      trigger.kill();
+      animation.kill();
+    },
+  };
+}
+
 export function armReveal(
   scope: HTMLElement,
   groups: HTMLElement[][],
