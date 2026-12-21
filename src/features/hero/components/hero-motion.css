@@ -1,0 +1,24 @@
+/* G-01: o texto mantém o contraste desde o primeiro quadro. */
+/* 64rem = breakpoint.lg; CSS não aceita custom properties em media queries. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 64rem) and (pointer: fine) {
+  [data-hero-enter] {
+    animation: hero-enter-position var(--transition-duration-slow) var(--ease-enter) both;
+  }
+
+  [data-hero-enter="link"] {
+    animation-delay: var(--transition-duration-instant);
+  }
+
+  [data-hero-enter]:focus-within {
+    animation: none;
+  }
+}
+
+@keyframes hero-enter-position {
+  from {
+    transform: translateY(var(--motion-distance-subtle));
+  }
+  to {
+    transform: translateY(0);
+  }
+}

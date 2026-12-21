@@ -70,3 +70,15 @@
     font-weight: var(--text-body-md--font-weight);
   }
 }
+
+/* Feedback do menu nativo (Motion Architecture §7). Mantém a gestão de foco do dialog. */
+@media (prefers-reduced-motion: no-preference) {
+  dialog#menu-principal[open] {
+    opacity: 1;
+    transition: opacity var(--transition-duration-fast) var(--ease-standard);
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+}
