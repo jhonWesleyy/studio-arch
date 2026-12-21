@@ -5,6 +5,7 @@ import { office } from "@/content/office";
 import { publicEnv } from "@/lib/env/public-env";
 import { robotsMetadata } from "@/lib/seo/indexing";
 import { HeaderStateProvider } from "@/motion/providers/header-state-provider";
+import { MotionProvider } from "@/motion/providers/motion-provider";
 import { fontVariables } from "@/styles/tokens/fonts";
 import { AnchorFocus } from "./_components/anchor-focus";
 import { SiteFooter } from "./_components/site-footer";
@@ -37,7 +38,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
         <HeaderStateProvider>
           <SiteHeader />
           <main id={SKIP_LINK_TARGET_ID} tabIndex={-1}>
-            {children}
+            <MotionProvider>{children}</MotionProvider>
           </main>
           <SiteFooter />
         </HeaderStateProvider>

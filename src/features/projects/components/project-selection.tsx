@@ -2,8 +2,10 @@ import { Container } from "@/components/layout/container";
 import { Grid } from "@/components/layout/grid";
 import { Section } from "@/components/layout/section";
 import { ArchitecturalImage } from "@/components/primitives/architectural-image";
-import { Link } from "@/components/primitives/link";
+import { Reveal } from "@/motion/scroll-trigger/reveal";
 import type { Project } from "@/types/content";
+import { ProjectCardLink } from "../motion/project-card-link";
+import { ProjectCoverTransition } from "../motion/project-cover-transition";
 
 const layouts = [
   { span: "col-span-full md:col-span-4 lg:col-span-8", size: "halfToTwoThirds" },
@@ -36,25 +38,28 @@ export function ProjectSelection({ projects }: { projects: readonly Project[] })
             const layout = layouts[i] ?? layouts[0];
             return (
               <Grid key={slug}>
-                <article className={layout.span}>
-                  <div className="relative">
-                    <ArchitecturalImage image={cover} composition={layout.size} />
-                    <h3 className="mt-4 font-display text-heading-lg text-balance">
-                      <Link appearance="standalone" href={`/projetos/${slug}`}>
-                        {/* A capa também aceita clique. O anel acompanha só o título, mesmo em uma tela baixa. */}
-                        <span aria-hidden="true" className="absolute inset-0" />
-                        {title}
-                      </Link>
-                    </h3>
-                  </div>
-                  <p className="mt-2 text-body-md text-text-secondary">
+                <Reveal as="article" className={layout.span} sequence="stagger-on-large">
+                  <ProjectCardLink slug={slug} title={title}>
+                    {"src" in cover ? (
+                      <ProjectCoverTransition slug={slug}>
+                        <ArchitecturalImage image={cover} composition={layout.size} />
+                      </ProjectCoverTransition>
+                    ) : (
+                      <ArchitecturalImage image={cover} composition={layout.size} />
+                    )}
+                  </ProjectCardLink>
+                  <p data-reveal-item="details" className="mt-2 text-body-md text-text-secondary">
                     {location} · {year}
                   </p>
-                  <p className="text-body-sm text-text-secondary">{typology}</p>
+                  <p data-reveal-item="details" className="text-body-sm text-text-secondary">
+                    {typology}
+                  </p>
                   {"src" in cover && cover.text.credit && (
-                    <p className="text-body-sm">{cover.text.credit}</p>
+                    <p data-reveal-item="details" className="text-body-sm">
+                      {cover.text.credit}
+                    </p>
                   )}
-                </article>
+                </Reveal>
               </Grid>
             );
           })}

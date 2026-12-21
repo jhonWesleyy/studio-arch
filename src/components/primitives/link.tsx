@@ -8,6 +8,7 @@ export type LinkAppearance = "inline" | "standalone" | "primary" | "secondary";
 export type LinkProps = {
   href: string;
   appearance?: LinkAppearance;
+  transitionTypes?: string[];
   /** Marca o link da página ou da seção atual (navegação, 07.3). */
   "aria-current"?: "page" | "location";
   children: ReactNode;
@@ -43,13 +44,19 @@ const isInternalRoute = (href: string) => href.startsWith("/") && !href.startsWi
 export function Link({
   href,
   appearance = "inline",
+  transitionTypes,
   "aria-current": ariaCurrent,
   children,
 }: LinkProps) {
   const className = appearances[appearance];
   if (isInternalRoute(href)) {
     return (
-      <NextLink href={href} aria-current={ariaCurrent} className={className}>
+      <NextLink
+        href={href}
+        aria-current={ariaCurrent}
+        className={className}
+        {...(transitionTypes ? { transitionTypes } : {})}
+      >
         {children}
       </NextLink>
     );

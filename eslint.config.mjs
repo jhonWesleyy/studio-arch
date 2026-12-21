@@ -399,6 +399,30 @@ export default defineConfig([
   ...nextTs,
   {
     files: ["src/**/*.{ts,tsx}"],
+    ignores: ["src/motion/gsap/**"],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: "ImportExpression[source.value=/^gsap(?:\\u002f|$)/]",
+          message: "Importe GSAP apenas na camada src/motion/gsap/.",
+        },
+      ],
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: ["gsap", "gsap/**"],
+              message: "Importe GSAP apenas na camada src/motion/gsap/.",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: ["src/**/*.{ts,tsx}"],
     plugins: { boundaries },
     settings: {
       "boundaries/elements": elements,

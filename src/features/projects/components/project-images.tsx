@@ -4,6 +4,8 @@ import {
   type ImageComposition,
 } from "@/components/primitives/architectural-image";
 import type { EditorialImage } from "@/types/content";
+import { Reveal } from "@/motion/scroll-trigger/reveal";
+import { ProjectCoverTransition } from "../motion/project-cover-transition";
 
 // As meias larguras formam pares. A abertura e as imagens deslocadas ocupam uma linha.
 const spans: Record<Extract<ImageComposition, "full" | "half" | "twoThirds">, string> = {
@@ -16,17 +18,24 @@ function ProjectFigure({
   image,
   composition,
   cover = false,
+  coverSlug,
 }: {
   image: EditorialImage;
   composition: keyof typeof spans;
   cover?: boolean;
+  coverSlug?: string | undefined;
 }) {
   const caption = "src" in image && !image.decorative && image.text.caption;
   const credit = "src" in image && image.text.credit;
   const provisional = "src" in image && image.provisorio;
-  return (
-    <figure className={spans[composition]}>
-      <ArchitecturalImage image={image} composition={composition} preload={cover} />
+  const picture = <ArchitecturalImage image={image} composition={composition} preload={cover} />;
+  const contents = (
+    <>
+      {coverSlug && "src" in image ? (
+        <ProjectCoverTransition slug={coverSlug}>{picture}</ProjectCoverTransition>
+      ) : (
+        picture
+      )}
       {(caption || credit || provisional) && (
         <figcaption className="mt-2 text-body-sm text-text-secondary">
           {provisional && <p>[CONTEÚDO: publicação da imagem pendente]</p>}
@@ -34,14 +43,21 @@ function ProjectFigure({
           {credit && <p>{credit}</p>}
         </figcaption>
       )}
-    </figure>
+    </>
+  );
+  return cover ? (
+    <figure className={spans[composition]}>{contents}</figure>
+  ) : (
+    <Reveal as="figure" className={spans[composition]}>
+      {contents}
+    </Reveal>
   );
 }
 
-export function ProjectCover({ image }: { image: EditorialImage }) {
+export function ProjectCover({ image, slug }: { image: EditorialImage; slug?: string }) {
   return (
     <div className="mt-8">
-      <ProjectFigure image={image} composition="full" cover />
+      <ProjectFigure image={image} composition="full" cover coverSlug={slug} />
     </div>
   );
 }

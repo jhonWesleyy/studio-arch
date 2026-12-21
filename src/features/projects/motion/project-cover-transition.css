@@ -1,0 +1,55 @@
+/* Na ida, só a capa muda de posição. O heading e o cabeçalho ficam acima dela. */
+:root:active-view-transition-type(project-cover)::view-transition {
+  pointer-events: none;
+}
+
+:root:active-view-transition-type(project-cover)::view-transition-old(root) {
+  display: none;
+}
+
+:root:active-view-transition-type(project-cover) header[data-header-state] {
+  view-transition-name: project-header;
+}
+
+:root:active-view-transition-type(project-cover)::view-transition-old(project-header) {
+  display: none;
+}
+
+:root:active-view-transition-type(project-cover)::view-transition-new(root),
+::view-transition-new(project-header),
+::view-transition-new(.project-heading) {
+  animation: none;
+}
+
+::view-transition-group(.project-heading),
+::view-transition-group(project-header) {
+  z-index: 1;
+  animation: none;
+}
+
+::view-transition-group(.project-cover) {
+  animation-duration: 0s;
+}
+
+::view-transition-old(.project-cover),
+::view-transition-new(.project-cover) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(.project-cover) {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 64rem) and (pointer: fine) {
+  ::view-transition-group(.project-cover) {
+    animation-duration: var(--transition-duration-narrative);
+    animation-timing-function: var(--ease-standard);
+  }
+
+  :root:active-view-transition-type(project-cover):has(:focus-visible)::view-transition-group(
+      .project-cover
+    ) {
+    animation-duration: 0s;
+  }
+}

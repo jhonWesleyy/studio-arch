@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 2026-12-21 — Implementação do 07.6
+
+- GSAP 3.15.1 instalado com autorização do proprietário. ScrollTrigger e CustomEase vêm no mesmo pacote. O carregamento ocorre depois do evento `load` e no período ocioso, respeitando reduced motion desde a abertura e durante a visita.
+- Entradas de Manifesto, Projetos, galeria e Método usam os tokens existentes. A capa de projeto usa a View Transitions API do App Router sem flag experimental. Em tela estreita, toque, preferência de movimento reduzido ou sem capa de origem disponível, a navegação é direta. A volta pelo histórico preserva a rolagem. O menu ganhou transição de fechamento em CSS com devolução imediata do foco.
+- Lint, tipos, formatação, build, 342 testes unitários, 94 Playwright e auditoria npm passaram. A suíte cobre carregamento tardio, reduced motion, foco, contraste com axe, navegação sem JavaScript e transição de capa em Chromium. As verificações formais de desempenho e com leitor de tela seguem nas etapas 08 e 09.
+
 ## 2026-12-21 — Início parcial do Motion
 
 - Implementação local de G-01 e da abertura do menu por opacidade com CSS e tokens existentes; testes E2E de Hero adicionados.

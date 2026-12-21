@@ -73,9 +73,18 @@
 
 /* Feedback do menu nativo (Motion Architecture §7). Mantém a gestão de foco do dialog. */
 @media (prefers-reduced-motion: no-preference) {
+  dialog#menu-principal {
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity var(--transition-duration-fast) var(--ease-standard),
+      display var(--transition-duration-fast) allow-discrete,
+      overlay var(--transition-duration-fast) allow-discrete;
+  }
+
   dialog#menu-principal[open] {
     opacity: 1;
-    transition: opacity var(--transition-duration-fast) var(--ease-standard);
+    pointer-events: auto;
 
     @starting-style {
       opacity: 0;

@@ -5,7 +5,7 @@ import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { office } from "@/content/office";
 import { findProject, nextProject, projects } from "@/content/projects";
-import { ProjectCover, ProjectGallery } from "@/features/projects";
+import { ProjectCover, ProjectGallery, ProjectHeading } from "@/features/projects";
 import { publicEnv } from "@/lib/env/public-env";
 import { breadcrumbNode, creativeWorkNode, jsonLdGraph } from "@/lib/seo/json-ld";
 import { pageMetadata, titleWithSiteName } from "@/lib/seo/metadata";
@@ -67,7 +67,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       <JsonLd data={structuredData} />
       <Section>
         <Container>
-          <h1 className="font-display text-heading-xl md:text-display-lg">{project.title}</h1>
+          <ProjectHeading title={project.title} />
           <p className="mt-4 text-text-secondary">
             {project.location} · {project.year} · {project.typology}
           </p>
@@ -75,7 +75,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <p className="mt-6 text-body-sm text-text-secondary">
             Visualizações conceituais geradas com IA.
           </p>
-          <ProjectCover image={project.cover} />
+          <ProjectCover image={project.cover} slug={project.slug} />
         </Container>
       </Section>
       <Section surface="subtle" aria-labelledby="ficha-titulo">

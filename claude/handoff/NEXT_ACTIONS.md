@@ -2,10 +2,9 @@
 
 [Estado vigente da Etapa 07](../context/CURRENT_STATUS.md) · [Registro da execução do 07.5](../../docs/deliverables/stage-07-implementation/execucao-07.5.md)
 
-0. O início parcial do 07.6 está registrado no estado vigente. Obter autorização para instalar GSAP e ScrollTrigger. O formulário 07.5 foi registrado no commit `952eab8` e ainda tem revisão visual pendente.
+0. Conferir o Motion na prévia com `noindex`. O formulário 07.5 foi registrado no commit `952eab8` e ainda tem revisão visual pendente.
 1. Conferir a revisão visual de Contato a 1440, 390 e 320 px. Não criar novo commit sem autorização expressa do proprietário, com os hooks normais.
 2. Antes de qualquer commit, conferir se a autoria e o committer usam o e-mail global `86580395+jhonWesleyy@users.noreply.github.com`, conforme instrução do proprietário.
-3. Prosseguir com o Motion no 07.6 segundo o plano e as autorizações registradas.
 
 - Na Etapa 08, medir LCP, CLS e peso das variantes com o acervo aprovado e comparar WebP e AVIF.
 - Na Etapa 09, conferir o site com leitor de tela e em aparelho físico (IM07-129).
