@@ -15,6 +15,7 @@ const approved = {
 } satisfies ContentImage;
 const site = {
   ...office,
+  imageUsage: "public" as const,
   author: "Teste",
   contact: "https://www.linkedin.com/in/teste",
   creditUrl: "https://example.org/repo",
@@ -41,6 +42,7 @@ const project: Project = {
 describe("estado do conteúdo visual (IM07-81)", () => {
   it("conteúdo autorizado permite indexação", () => {
     expect(containsProvisionalContent(site, [project])).toBe(false);
+    expect(containsProvisionalContent({ ...site, imageUsage: "preview" }, [project])).toBe(true);
     expect(containsProvisionalContent({ ...site, author: "[Nome]" }, [project])).toBe(true);
     const missing: Project = { ...project };
     delete missing.sharingImage;
@@ -63,14 +65,25 @@ describe("estado do conteúdo visual (IM07-81)", () => {
     );
   });
 
-  it("mesmo com os textos aprovados, as vistas dos quatro projetos ainda bloqueiam", () => {
+  it("mantém as imagens creditadas e restritas à prévia (IM07-130)", () => {
     expect(projects).toHaveLength(4);
-    for (const item of projects) {
-      expect(containsProvisionalContent(site, [{ ...item, provisorio: false }])).toBe(true);
-      for (const image of [item.cover, ...item.gallery]) {
-        expect(image).toHaveProperty("src");
-        expect(image.provisorio).toBe(true);
-      }
+    const images = [
+      office.hero,
+      office.model,
+      office.sharingImage,
+      ...projects.flatMap((item) => [item.cover, ...item.gallery, item.sharingImage]),
+    ];
+    for (const image of images) {
+      expect(image).toMatchObject({
+        provisorio: false,
+        creditRequired: true,
+        text: { credit: "Studio Arch — visualização conceitual" },
+      });
     }
+    expect(office.imageUsage).toBe("preview");
+    expect(containsProvisionalContent({ ...site, imageUsage: office.imageUsage }, projects)).toBe(
+      true,
+    );
+    expect(containsProvisionalContent(site, projects)).toBe(false);
   });
 });

@@ -2,6 +2,7 @@ import type { Office } from "../types/content";
 import { hero, model, sharingImage } from "./images";
 
 export const office: Office = {
+  imageUsage: "preview", // IM07-130. A autorização não inclui a publicação definitiva.
   hero,
   model,
   sharingImage,
@@ -47,6 +48,8 @@ export const office: Office = {
     "Este site faz parte de um portfólio profissional de desenvolvimento front-end. A sequência das imagens, o ritmo dos textos e a navegação traduzem para a tela o percurso por cada casa.",
   ],
   author: "[Nome]",
+  contactInvitation:
+    "Explore o formulário de demonstração ou entre em contato com o responsável pelo desenvolvimento do Studio Arch.",
   contact: "[CONTEÚDO: LinkedIn profissional]",
   demonstration: "[CONTEÚDO: formulário de demonstração]",
   privacy: {

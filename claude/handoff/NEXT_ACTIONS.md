@@ -1,14 +1,15 @@
 # Próximas ações
 
-**Retomada em 19/12/2026** — Ler primeiro a [passagem da revisão visual do Método](CONTINUAR-07.4-METODO.md). Continuar no checkout atual, preservando os arquivos modificados e novos. Aguardar a avaliação do Método antes de avançar para Estúdio.
+[Estado vigente da Etapa 07](../context/CURRENT_STATUS.md) · [Registro da execução do 07.4](../../docs/deliverables/stage-07-implementation/execucao-07.4.md)
 
-**07.4 — Revisar a implementação local da Fase 2 (IM07-126).** Consultar o [registro da execução](../../docs/deliverables/stage-07-implementation/execucao-07.4.md) e o [roteiro original](INICIO-07.4-FASE-2.md). Aguardar avaliação do proprietário e autorização específica antes de qualquer commit. Não publicar o acervo.
-
-- Conferir a leitura do Método com leitor de tela e revisar a composição com o proprietário. O formulário e seu convite pertencem ao 07.5. Reservar Motion ao 07.6 e a cena ao 07.7.
-- Antes de liberar cada uso, registrar titular, direitos das entradas, regime, créditos e autorização no acervo. Atualizar os estados em `src/content/images.ts` e os dados obrigatórios em `src/content/office.ts`. Preservar o `noindex` e os marcadores enquanto houver pendências. Rodar `pnpm content:check` separadamente do build antes de publicar.
-- Antes de publicar o repositório, revisar segredos no histórico, decidir a visibilidade de `claude/` e `docs/` e preparar o README como estudo de caso provisório. Antes de publicar o site, definir nome profissional, LinkedIn e URL do repositório. Verificar acesso ao crédito. Migrar o link para o estudo de caso dedicado quando disponível.
+1. Aguardar autorização expressa do proprietário para o commit de fechamento do 07.4 em `codex/07.4-fechamento`, com os hooks normais.
+2. Após o commit, criar `codex/07.5-formulario` a partir de `codex/07.4-fechamento`. Propor as listas de tipologias (C-07) e prazos (C-13) e aguardar a escolha do proprietário antes de implementar essas opções.
+3. No 07.5, implementar a demonstração de contato conforme IM07-09 e IM07-85 a IM07-91. Revisar a composição a 1440, 390 e 320 px, verificar o funcionamento sem JavaScript e com axe e realizar um ciclo completo antes de pedir autorização para o commit (IM07-131).
 
 - Na Etapa 08, medir LCP, CLS e peso das variantes com o acervo aprovado e comparar WebP e AVIF.
+- Na Etapa 09, conferir o site com leitor de tela e em aparelho físico (IM07-129).
+- Antes da publicação definitiva, resolver as pendências do `content:check`, incluindo a liberação de uso das imagens, o nome profissional, o LinkedIn, o destino do crédito, a política e o domínio. Manter o `noindex` e os marcadores enquanto houver pendências.
+- A auditoria do repositório público foi registrada na execução do 07.4. A recomendação é manter os registros técnicos, substituir caminhos locais por relativos e atualizar o README como estudo de caso.
 
 <details>
 <summary>Planejamento anterior à implementação do 07.3b</summary>

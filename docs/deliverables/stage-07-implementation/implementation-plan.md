@@ -1,10 +1,10 @@
 # Etapa 07 — Frontend Implementation: plano de implementação
 
-**Status:** 07.3b concluído em 2026-12-17. O próximo incremento previsto é o 07.4. Estado da etapa e do gate em `claude/context/CURRENT_STATUS.md`.
+**Versão:** 0.11 — 2026-12-21
 
-**Versão:** 0.10 — 2026-12-17
+A revisão visual do 07.4 e as evidências da verificação constam no [registro de execução](execucao-07.4.md). O [estado vigente](../../../claude/context/CURRENT_STATUS.md) registra o aceite e os próximos passos.
 
-**Nota de revisão de 2026-12-17.** O usuário aprovou o diff do 07.3b (IM07-61 a IM07-84). As duas páginas provisórias utilizam as reservas da IM07-64. A entrega dos arquivos e dos dados de origem da seção 11 continua pendente. A aprovação do incremento não encerra a curadoria nem autoriza a publicação.
+**Nota de revisão.** Aplicar a IM07-131 aos commits no modo acelerado. Um ciclo completo de verificação sem falhas basta por commit. Os três ciclos consecutivos da IM07-01 seguem como critério do G7. A conferência com leitor de tela e aparelho físico fica para a Etapa 09 (IM07-129), com axe no incremento atual.
 
 <details>
 <summary>Status da versão 0.9 antes da implementação</summary>
@@ -67,7 +67,7 @@ Ordem e escopo aprovados pelo usuário em 2026-12-10 (IM07-20).
 | 07.3a | Sistema da marca (IM07-60; acréscimo ao plano da IM07-20, sem mudar a ordem) | `passagem-marca.md`; `design-system.md` §17.1; IM07-47, IM07-49 | SVGs em `public/brand/`, favicon, logo no cabeçalho e no rodapé, testes de cor, de servir os arquivos e de largura a 320 px | Aprovação e commit só da marca |
 | 07.3b | Infraestrutura e conteúdo visual de arquitetura | IM07-61 a IM07-84, UX §§6, 9 a 11, Design System §17.2, ADR-005, ADR-009 e ADR-010 | Capa e sequência nas páginas dos dois projetos provisórios, estados pendentes, SEO e indexação verificados, comparação do CSS e três ciclos da verificação padrão | Aprovação do usuário antes de cada commit, com registro separado do código |
 | 07.4 | Seções em Server Components com conteúdo provisório | UX §§5, 6, 9, 10; UX04-01, 03, 04, 09, 11, 12; IM07-02 | Página completa e navegável sem JavaScript; ordem de foco da UX §7.5; marcadores de conteúdo visíveis | Aprovação e commit |
-| 07.5 | Formulário de contato | UX §8; UX04-08, 10; O-1; D13; IM07-09 | Fluxos de sucesso, erro de validação e falha testados; confirmação em H3; proteção sem desafio visual | Aprovação e commit |
+| 07.5 | Formulário de demonstração | UX §8; O-1; D13; IM07-09 e IM07-85 a IM07-91 | Seis campos e preenchimento com exemplos, validação no servidor, proteção sem CAPTCHA e confirmação em H3 com foco, inclusive sem JavaScript | Aprovação e commit |
 | 07.6 | Motion | `motion-architecture.md` §§4 a 10; MO05-01 a 07; P-2, P-3, O-2, O-3; IM07-15 | GSAP fora do carregamento inicial; testes sob reduced motion (inclusive mudança durante a visita); condição de MO05-01 decidida pela verificação | Aprovação e commit |
 | 07.7 | Cena 3D do Method | `3d-architecture.md` §§4 a 13 e §14 (linha 07); 3D06-01 a 09; IM07-04 | Cena parametrizada testada com 3 e 5 etapas; pacote 3D medido (≤ 220 KB); fallbacks e controle "Parar animação"; pôster gerado da cena | Aprovação e commit; pacote acima de 220 KB volta ao usuário |
 | 07.8 | Estabilização e dossiê do gate | Seção 2; seção 4 | Critérios da seção 2 cumpridos; dossiê com revisão do agente 07 | Decisão do usuário sobre o gate |
@@ -108,9 +108,9 @@ Justificativa da ordem: tudo que é visual depende dos tokens; componentes vêm 
 | 07.4 | Seis seções em Server Components, ordem e superfícies | UX04-01, 03, 04, 09, 11, 12; ADR-005 |
 | 07.4 | Conteúdo provisório marcado; `content:check` separado do build | IM07-02, IM07-03; C-01 a C-22 |
 | 07.4 | Imagens otimizadas, carregamento antecipado perto da tela | ADR-010; P-3 |
-| 07.5 | Campos, validação no envio, resumo de erros, estados de envio | UX04-08; UX §§8.2 a 8.6 |
-| 07.5 | Confirmação de sucesso em H3 com foco | UX04-10; O-1 |
-| 07.5 | Zod, Server Action, transporte de e-mail atrás de interface, campo isca e tempo mínimo | IM07-09; UX §8.5 |
+| 07.5 | Seis campos, preenchimento com exemplos, aviso de demonstração e link de privacidade, erros e estados de envio | UX §§8.2 a 8.6; IM07-85, IM07-88 a IM07-91 |
+| 07.5 | Confirmação de sucesso em H3 com foco, inclusive sem JavaScript | IM07-86; O-1 |
+| 07.5 | Zod, Server Action, transporte de demonstração também em produção, campo isca, tempo mínimo e limite de requisições | IM07-09, IM07-87; UX §8.5 |
 | 07.6 | Ganchos G-01, G-03 a G-07 e G-09; primitiva de reveal; GSAP sob demanda | `motion-architecture.md` §§4 a 9; MO05-01 a 07 |
 | 07.6 | Lint que impede GSAP em `components/` e `app/` | `motion-architecture.md` §13; D16, D17 |
 | 07.6 | Critério "telas pequenas e toque" = abaixo de lg ou sem ponteiro fino | IM07-15 |
@@ -588,21 +588,19 @@ O cache já tinha 557 MB de outros projetos (`chromium-1243`, `chromium_headless
 | Completar a regra de fronteira: entrada lazy de `three/`, imports de GSAP e Three.js (camadas internas de `components/` concluídas no 07.2; `motion/providers/` no 07.3) | Antes do primeiro código de cada camada (IM07-10) |
 | Conferência de segurança: `pnpm audit` e atualizações de segurança do Next 16 (avisos do Next desligados, IM07-44) | Começo de cada incremento; atualização só com aprovação do usuário |
 | Verificação automática de contraste, altura de 48 px e foco visível: **feita no 07.3** (Playwright com axe, Chromium; foco sob o cabeçalho também no WebKit). Falta o Safari real (iOS e macOS) | Etapa 09 |
-| Imagem de compartilhamento e descrição para buscadores (C-15); hoje Twitter Card `summary` e descrição como marcador | 07.4 e conteúdo do escritório |
-| Tipo `Organization` do JSON-LD: rever com o conteúdo real (`LocalBusiness`, se houver endereço divulgado, C-19) | Conteúdo do escritório |
+| Recortes sociais e descrições da principal e dos projetos integrados. Falta a descrição da política de privacidade | Etapa 10 (C-09, C-15) |
+| Titularidade registrada e uso de imagens liberado para a prévia com `noindex`. Conferir condições e liberação para a publicação definitiva | Etapa 10 (IM07-130) |
 | Largura total do `Button` em telas pequenas, se o formulário pedir | 07.5, como proposta |
 | Revisão da compatibilidade do `eslint-config-next` com o ESLint 10 (reconferida no 07.2: ainda incompatível) | Começo de cada incremento; migração só com aprovação do usuário |
 | Favicon para tamanhos pequenos (a 16 px só a silhueta é legível; traço escuro em abas escuras) e `apple-icon` em PNG (IM07-60) | Aba Design (versão do símbolo para tamanhos pequenos), com nova aprovação do usuário |
-| Provedor real de e-mail | Usuário, antes da Etapa 10 (IM07-09) |
+| Definir opções de tipologia e prazo do formulário de demonstração | 07.5 (C-07, C-13) |
 | Plataforma de CI | Etapa 10 (IM07-18) |
 | URL base real (domínio) e `content:check` | Antes do deploy, Etapa 10 (IM07-03, IM07-05; R-3) |
 | Conteúdo C-01 a C-22 (P1 bloqueia a publicação) | Escritório; Etapa 10 |
-| C-11 (número de etapas do método) | Escritório; condição 2 do G6 |
+| C-11 definido com cinco etapas, atendendo à condição 2 do G6 | Encerrado pela Rodada 05 do briefing do 07.4 |
 | Estabilidade das View Transitions no framework | 07.6 (condição de MO05-01) |
-| Receber do proprietário os arquivos e os dados de origem. Até a aprovação, sinalizar o conteúdo provisório e reservar as áreas pendentes | 07.3b, IM07-63, IM07-64 e IM07-70 |
-| Definir quatro projetos, nomes, conceitos e slugs. Selecionar imagens, conferir o mínimo do C-20 e integrar o comando de validação | 07.4, IM07-65 a IM07-68 e IM07-82 |
 | Avaliar AVIF e as metas de entrega em comparação com WebP | Etapa 08, IM07-74 e IM07-78 |
-| Acompanhar as 13 pendências do portfólio em `claude/handoff/NEXT_ACTIONS.md`, inclusive a representação institucional da IM07-57 e os critérios da Etapa 10 | Revisão de conteúdo e publicação |
+| Acompanhar as pendências do portfólio em `claude/handoff/NEXT_ACTIONS.md` e os critérios da Etapa 10 | Revisão de conteúdo e publicação |
 
 ## 12. Riscos
 
@@ -643,3 +641,4 @@ O cache já tinha 557 MB de outros projetos (`chromium-1243`, `chromium_headless
 | 0.8 | 2026-12-17 | Incremento 07.3a concluído (commits `3784fe3`, registro da decisão, e `5e91992`, código), aprovado pelo usuário depois da conferência no navegador. Logo do cabeçalho com 24 px de altura abaixo de `breakpoint.sm` e 32 px a partir dele: no teste a 320 px com o "Menu", os 32 px não cabiam (a logo era espremida para 22 px). `brand-assets.test.ts` em `src/styles/tokens/` (regra `arch/no-primitive-tokens`). Verificação: 311 testes unitários e 60 de ponta a ponta, sem erro nem aviso. Status atualizado |
 | 0.9 | 2026-12-17 | Registro das IM07-61 a IM07-84. Inclusão do 07.3b nas seções 3 e 4, critérios de imagens na seção 5 e pendências na seção 11. Implementação pendente. |
 | 0.10 | 2026-12-17 | 07.3b concluído com aprovação do usuário. Decisões em `7ebabe9` e código em `babeb69`. Primitiva de imagem, capa e sequência nos dois projetos provisórios, SEO e indexação. Três ciclos consecutivos aprovados com 320 testes unitários e 64 de ponta a ponta por ciclo. CSS com dez classes novas em uso e acréscimo de 526 bytes. Acervo e quatro projetos conceituais pendentes para o 07.4. |
+| 0.11 | 2026-12-21 | Registra a revisão do 07.4, as IM07-128 a IM07-131 e os requisitos vigentes do formulário de demonstração. Evidências e pendências em `execucao-07.4.md`. |

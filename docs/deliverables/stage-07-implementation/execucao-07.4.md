@@ -2,6 +2,10 @@
 
 18/12/2026 · Base documental `6e75264`, checkout principal em `main`, inicialmente limpo. Autorização IM07-126. [Roteiro](../../../claude/handoff/INICIO-07.4-FASE-2.md) e [estado vigente](../../../claude/context/CURRENT_STATUS.md).
 
+## Registro inicial de 18/12/2026
+
+As seções A a C registram a primeira execução. A revisão de 21/12/2026 está no fim do documento.
+
 ## Bloco A · Conteúdo e imagens
 
 - Conferidos Node 26.15.0 e pnpm 12.28.0. O registro npm ficou inacessível por DNS na execução restrita. A repetição de `pnpm audit` com rede concluiu sem vulnerabilidades conhecidas. Conferidos os [avisos do Next](https://github.com/vercel/next.js/security/advisories) e a [versão 16.5.2 instalada](https://github.com/vercel/next.js/releases/tag/v16.5.2). Sem mudanças de dependências ou lockfile.
@@ -23,3 +27,13 @@ As seis seções são Server Components em `src/features/`. A página compõe as
 - `pnpm content:check` é independente do build. Saída 1 esperada pelas 31 utilizações de imagens sem liberação, conteúdo institucional, nome profissional, LinkedIn, destino do crédito, política e descrição de privacidade, demonstração e domínio. O e-mail profissional é opcional. Não há erro de arquivo, dimensões, alternativa textual ou quantidade de vistas. Os oito grupos têm testes com dados simulados.
 - Pendente a leitura com tecnologia assistiva real. Testes automatizados de nomes acessíveis não comprovam a fala do leitor de tela. Medições formais de LCP, CLS e comparação com AVIF ficam na Etapa 08. Safari real e QA formal ficam na Etapa 09.
 - Antes de publicação, revisar processamento, hospedagem e logs da política, verificar destino do crédito e domínio, obter as autorizações e resolver o verificador. Antes de abrir o repositório, revisar segredos no histórico, visibilidade de `claude/` e `docs/` e README como estudo de caso. Não houve commit, push ou deploy.
+
+## Revisão de 21/12/2026
+
+- O proprietário aprovou o Método com descrições móveis de 16 px e entrelinha de 25,6 px (IM07-128). A conferência com leitor de tela e em aparelho físico passou para a Etapa 09 (IM07-129).
+- Estúdio e Contato foram revisados juntos em Chromium a 1440, 390 e 320 px e aprovados pelo proprietário. As seções usam espaçamento vertical de 96 px no desktop e 64 px no celular, com duas metades alinhadas na grade do desktop. Os parágrafos do Estúdio usam quebras equilibradas e 16 px no celular. Contato inclui a frase de convite aprovada, os marcadores e o link de privacidade. O formulário pertence ao 07.5.
+- O proprietário registrou a titularidade e autorizou a prévia com `noindex` (IM07-130). Atualizados o inventário `07.4/revisoes/curadoria-20.json` e o conteúdo da aplicação. O crédito é “Studio Arch — visualização conceitual”. Os avisos de IA foram preservados. Os recortes sociais e as imagens no JSON-LD das fichas passaram a ser emitidos na prévia. A restrição de uso das imagens mantém o `noindex` e bloqueia a publicação definitiva no `content:check`, independentemente dos outros marcadores.
+- As capturas mostraram as duas seções sem rolagem horizontal. O axe não encontrou violações nas duas seções nas três larguras. Os testes de navegador passaram a conferir os créditos, os recortes sociais e as imagens no JSON-LD com `noindex`. A verificação de largura considera o espaço reservado à barra de rolagem. A prova de falha de imagem aguarda a conclusão das cargas antes de conferir a decodificação.
+- Auditoria somente de leitura dos 27 commits públicos e do commit local adicional. Não foram identificados segredos reais. Os arquivos `.env` históricos contêm URLs públicas de configuração, locais ou provisórias. Os documentos expõem caminhos locais, instruções para agentes e pendências de implementação. Recomenda-se manter os registros técnicos, usar caminhos relativos e atualizar o README como estudo de caso.
+- Conforme a IM07-131, um ciclo completo passou com Node 26.15.0 e pnpm 12.28.0. Build, lint, tipos, formatação, 328 testes Vitest e 81 Playwright passaram. O Playwright rodou 70 testes no Chromium e 11 no WebKit. O Node avisou que `FORCE_COLOR` teve precedência sobre `NO_COLOR`.
+- O `pnpm content:check`, executado à parte, retornou 1 pelas pendências esperadas: uso das imagens restrito à prévia, conteúdo institucional provisório, nome profissional, LinkedIn, destino do crédito, política e descrição de privacidade, demonstração e domínio provisório. Não houve erro de arquivo, dimensão, texto alternativo ou quantidade de imagens. O e-mail profissional é opcional.

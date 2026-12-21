@@ -1,3 +1,4 @@
+import { office } from "../src/content/office";
 import { projects } from "../src/content/projects";
 import type { Page } from "@playwright/test";
 import { expect, test } from "./fixtures/test";
@@ -58,7 +59,10 @@ for (const { path, title, description, types } of pages) {
     await expect(meta(page, 'property="og:title"')).toHaveAttribute("content", title);
     await expect(meta(page, 'property="og:url"')).toHaveAttribute("content", absolute(path));
     await expect(meta(page, 'property="og:locale"')).toHaveAttribute("content", "pt_BR");
-    await expect(meta(page, 'name="twitter:card"')).toHaveAttribute("content", "summary");
+    await expect(meta(page, 'name="twitter:card"')).toHaveAttribute(
+      "content",
+      "summary_large_image",
+    );
     // Não indexável pelas duas vias, da mesma decisão (IM07-55).
     await expect(meta(page, 'name="robots"')).toHaveAttribute("content", "noindex");
     expect(response?.headers()["x-robots-tag"]).toBe("noindex");
@@ -66,12 +70,24 @@ for (const { path, title, description, types } of pages) {
     const graphs = await jsonLdGraphs(page);
     const found = graphs.flatMap((graph) => graph["@graph"].map((node) => node["@type"]));
     expect(found).toEqual(types);
-    await expect(page.locator('meta[property="og:image"],meta[name="twitter:image"]')).toHaveCount(
-      0,
-    );
+    const project = projects.find((item) => path === "/projetos/" + item.slug);
+    const social = project ? project.sharingImage : office.sharingImage;
+    if (!social) throw Error("Recorte social ausente");
+    for (const selector of ['property="og:image"', 'name="twitter:image"']) {
+      await expect(meta(page, selector)).toHaveAttribute("content", SITE + social.src);
+    }
     expect(JSON.stringify(graphs)).not.toMatch(
-      /Organization|#organizacao|Person|"creator"|"publisher"|"image"/,
+      /Organization|#organizacao|Person|"creator"|"publisher"/,
     );
+    if (project) {
+      const urls = [project.cover, ...project.gallery].map((image) => {
+        if (!("src" in image)) throw Error("Vista ausente");
+        return SITE + image.src;
+      });
+      expect(graphs[0]?.["@graph"][0]).toMatchObject({ image: urls });
+    } else {
+      expect(JSON.stringify(graphs)).not.toContain('"image"');
+    }
     if (path === "/")
       expect(graphs[0]?.["@graph"]).toMatchObject([
         { "@id": SITE + "/#site" },

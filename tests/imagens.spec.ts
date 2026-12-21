@@ -1,4 +1,5 @@
 import { projects, nextProject } from "../src/content/projects";
+import type { Page } from "@playwright/test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { ProjectCover, ProjectGallery } from "../src/features/projects/components/project-images";
@@ -19,11 +20,23 @@ test("o otimizador recusa caminhos fora da lista local e consultas na origem", a
 
 test.use({ javaScriptEnabled: false });
 
+// O espaço reservado por scrollbar-gutter: stable varia conforme o navegador.
+async function expectNoOverflow(page: Page) {
+  const { content, available } = await page.evaluate(() => ({
+    content: document.documentElement.scrollWidth,
+    available: document.body.clientWidth,
+  }));
+  expect(content).toBeLessThanOrEqual(available);
+}
+
 for (const project of projects) {
   test(project.title + " — vistas, sequência e navegação sem JavaScript", async ({ page }) => {
     await page.goto("/projetos/" + project.slug);
     const images = page.locator("main figure img");
     await expect(images).toHaveCount(6);
+    await expect(
+      page.getByText("Studio Arch — visualização conceitual", { exact: true }),
+    ).toHaveCount(6);
     await expect(page.locator('main img[loading="lazy"]')).toHaveCount(5);
     const views = [project.cover, ...project.gallery];
     for (const [index, view] of views.entries()) {
@@ -38,7 +51,7 @@ for (const project of projects) {
       page.getByText("Projeto conceitual de arquitetura.", { exact: true }),
     ).toBeVisible();
     await page.setViewportSize({ width: 320, height: 680 });
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    await expectNoOverflow(page);
     const next = nextProject(project.slug)!;
     await page.getByRole("link", { name: next.title }).click();
     await expect(page).toHaveURL("/projetos/" + next.slug);
@@ -134,6 +147,13 @@ test("capa antecipada, galeria sob demanda e espaço estável com falha de decod
   });
   const before = await next.boundingBox();
   release();
+  // A troca de srcset durante o redimensionamento pode interromper decode().
+  // Aguarda o fim das quatro cargas, inclusive a da capa inválida.
+  await expect
+    .poll(() =>
+      images.evaluateAll((nodes) => nodes.every((node) => (node as HTMLImageElement).complete)),
+    )
+    .toBe(true);
   const decoded = await images.evaluateAll(async (nodes) => {
     const results = await Promise.allSettled(
       nodes.map((node) => (node as HTMLImageElement).decode()),
@@ -152,6 +172,11 @@ test("capa antecipada, galeria sob demanda e espaço estável com falha de decod
 test("principal sem JavaScript — leitura, grade, imagens e Método", async ({ page }) => {
   await page.goto("/");
   const main = page.locator("main");
+  await expect(
+    main.getByText("Studio Arch — visualização conceitual", { exact: true }),
+  ).toHaveCount(6);
+  await expect(main.getByText(/geradas? com IA/)).toHaveCount(3);
+  await expect(main.getByText(/publicação .*pendente/)).toHaveCount(0);
   await expect(main.locator("section")).toHaveCount(6);
   await expect(main.locator("h2")).toHaveText([
     "Manifesto",
@@ -183,7 +208,7 @@ test("principal sem JavaScript — leitura, grade, imagens e Método", async ({ 
   );
   for (const width of [320, 390, 768, 1024, 1440, 1920]) {
     await page.setViewportSize({ width, height: 800 });
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    await expectNoOverflow(page);
     const metrics = await hero.evaluate((img) => {
       const grid = img.closest(".grid")!;
       const css = getComputedStyle(grid);

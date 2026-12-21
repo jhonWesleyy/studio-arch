@@ -16,6 +16,7 @@ export type EditorialImage =
 
 /** Escritório (UX §9.1). */
 export type Office = {
+  imageUsage: "preview" | "public";
   provisorio: boolean;
   name: string;
   /** Descritor de atividade, parte do H1 (UX04-09). */
@@ -33,6 +34,7 @@ export type Office = {
   demonstration: string;
   /** Canal profissional obrigatório. */
   contact: string;
+  contactInvitation: string;
   /** Descrição para buscadores da página principal (UX §11.3; C-15). */
   searchDescription: string;
   /** Imagem institucional compartilhada pela principal e por /privacidade (C-15). */

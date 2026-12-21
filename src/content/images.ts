@@ -1,15 +1,16 @@
 import type { ContentImage } from "../types/content";
 
-// IM07-124. A curadoria não libera divulgação. Registrar cada autorização no acervo.
+// IM07-130. O uso do acervo é restrito à prévia por office.imageUsage.
 function generated(src: ContentImage["src"], alt: string, social = false) {
   return {
     src,
     width: social ? 1200 : 1536,
     height: social ? 630 : 1024,
     origin: "generated",
-    provisorio: true,
+    creditRequired: true,
+    provisorio: false,
     decorative: false,
-    text: { alt },
+    text: { alt, credit: "Studio Arch — visualização conceitual" },
   } satisfies ContentImage;
 }
 

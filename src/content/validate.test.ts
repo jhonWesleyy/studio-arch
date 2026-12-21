@@ -16,6 +16,7 @@ const image: ContentImage = {
 };
 const site: Office = {
   ...office,
+  imageUsage: "public" as const,
   author: "Teste",
   creditUrl: "https://example.org/repo",
   contact: "https://www.linkedin.com/in/teste",

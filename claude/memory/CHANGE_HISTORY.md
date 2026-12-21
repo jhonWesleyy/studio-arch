@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 2026-12-21 — 07.4 · Revisão de Estúdio e Contato
+
+- Decisões IM07-128 a IM07-131 no commit documental `135a388`. O proprietário aprovou Estúdio e Contato em conjunto após as capturas nas três larguras.
+- Ajustados espaçamento, grade e tipografia móvel com os tokens existentes. Integrados o convite aprovado e os créditos do acervo, com uso das imagens limitado à prévia com `noindex`. [Registro da execução](../../docs/deliverables/stage-07-implementation/execucao-07.4.md).
+
 ## 2026-12-19 — Prévia pública na Vercel
 
 - IM07-127. Commit `e6be4b0`, repositório `jhonWesleyy/studio-arch` e projeto na Vercel. Prévia em `https://studio-arch-two.vercel.app`, com `noindex`. Verificado no ar: página inicial, quatro fichas de projeto e privacidade com status 200, oito imagens sem falha, canonical e `og:url` no endereço da prévia.

@@ -2,6 +2,7 @@ import type { Office } from "../types/content";
 
 export function pendingText(site: Office) {
   const errors: string[] = [];
+  if (site.imageUsage === "preview") errors.push("Uso das imagens restrito à prévia");
   if (site.provisorio) errors.push("Conteúdo institucional provisório");
   for (const [label, value] of Object.entries({
     nome: site.author,
