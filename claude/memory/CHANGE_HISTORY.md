@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 2026-12-21 — Início parcial do Motion
+
+- Implementação local de G-01 e da abertura do menu por opacidade com CSS e tokens existentes; testes E2E de Hero adicionados.
+- A execução inicial foi limitada pelo bloqueio da porta local e do acesso ao registro npm. Com as permissões necessárias, o axe apontou baixo contraste no Hero durante a entrada em tela estreita. A frase e o link passaram a manter a opacidade total em todos os tamanhos, com deslocamento de entrada apenas em tela larga com ponteiro fino.
+- Três ciclos completos de lint, tipos, formatação, build, 339 testes unitários e 88 E2E passaram. A auditoria npm não encontrou vulnerabilidades conhecidas. O proprietário autorizou a atualização da prévia com `noindex` e reservou o `content:check` para a publicação definitiva. GSAP e ScrollTrigger aguardam autorização de instalação.
+
 ## 2026-12-21 — 07.5 · Formulário de demonstração
 
 - Implementados os seis campos, os exemplos e o aviso de privacidade. A demonstração valida no servidor, aplica as três proteções e confirma na página sem entregar ou gravar a submissão. [Registro da execução](../../docs/deliverables/stage-07-implementation/execucao-07.5.md).

@@ -21,6 +21,8 @@ Este é o único documento que declara o estado vigente das etapas e dos gates. 
 
 **07.5 — em revisão visual.** Formulário de demonstração implementado em `codex/07.5-formulario`, a partir de `e4ae8ad`. Tipologias, prazos e textos aprovados pelo proprietário. Ver [registro da execução](../../docs/deliverables/stage-07-implementation/execucao-07.5.md).
 
+**07.6 — início parcial em 21/12/2026.** A frase e o link do Hero ficam totalmente opacos desde o primeiro quadro. A entrada CSS de G-01 usa apenas deslocamento em tela larga com ponteiro fino. A abertura do menu usa opacidade. A implementação usa tokens existentes e passou por três ciclos de lint, typecheck, formatação, build, 339 testes unitários e 88 E2E. A auditoria npm não encontrou vulnerabilidades conhecidas. A instalação de GSAP/ScrollTrigger aguarda autorização expressa (IM07-131). Os demais ganchos do 07.6 e o fechamento do menu com animação permanecem pendentes.
+
 **Prévia pública na Vercel desde 19/12/2026 (IM07-127).** `https://studio-arch-two.vercel.app`, com `noindex`. O proprietário autorizou as imagens conceituais para uso na prévia pela IM07-130. A publicação definitiva segue condicionada à liberação de uso, ao domínio e às demais pendências do `content:check`. A conferência com leitor de tela e aparelho físico fica para a Etapa 09 (IM07-129).
 
 <details>
