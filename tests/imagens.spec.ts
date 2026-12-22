@@ -236,20 +236,19 @@ test("principal sem JavaScript — leitura, grade, imagens e Método", async ({ 
   for (const width of [320, 390, 768, 1024, 1440, 1920]) {
     await page.setViewportSize({ width, height: 800 });
     await expectNoOverflow(page);
-    const metrics = await hero.evaluate((img) => {
-      const stage = img.closest(".prime-hero-stage")!;
-      const bounds = stage.getBoundingClientRect();
-      const image = img.getBoundingClientRect();
+    const metrics = await hero.evaluate((img: HTMLImageElement) => {
+      const stage = img.closest<HTMLElement>(".prime-hero-stage")!;
       return {
-        stageWidth: bounds.width,
-        stageHeight: bounds.height,
-        imageWidth: image.width,
-        imageHeight: image.height,
+        stageWidth: stage.clientWidth,
+        stageHeight: stage.clientHeight,
+        // O zoom CSS do Hero também roda sem JavaScript e transforma a caixa visual.
+        imageWidth: img.offsetWidth,
+        imageHeight: img.offsetHeight,
         objectFit: getComputedStyle(img).objectFit,
       };
     });
-    expect(Math.abs(metrics.stageWidth - metrics.imageWidth)).toBeLessThan(1);
-    expect(Math.abs(metrics.stageHeight - metrics.imageHeight)).toBeLessThan(1);
+    expect(metrics.imageWidth, `largura da imagem a ${width} px`).toBe(metrics.stageWidth);
+    expect(metrics.imageHeight, `altura da imagem a ${width} px`).toBe(metrics.stageHeight);
     expect(metrics.objectFit).toBe("cover");
     await expect(hero).toHaveAttribute("sizes", "100vw");
     await expect(main.getByRole("heading", { level: 1 })).toBeVisible();

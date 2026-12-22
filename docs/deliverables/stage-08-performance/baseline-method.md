@@ -45,3 +45,17 @@ node tests/performance/measure-method.mjs > /tmp/studio-arch-08-baseline.json
 ```
 
 `STUDIO_PERF_RUNS` ajusta o número de rodadas e `STUDIO_PERF_URL` define a URL. O roteiro registra as medições por navegação no JSON e usa Metal nos Macs compatíveis.
+
+## Prime Edition com Turbopack
+
+Em 22/12/2026, o roteiro local foi repetido no build de produção da Prime Edition, base `e05d67c`, em Chromium 160.0.8195.19. O limite de passos da rolagem passou a considerar a altura do Método para atravessar a coluna sticky. Foram três rodadas por perfil.
+
+| Perfil | LCP mediano | CLS máximo | INP mediano no roteiro |
+|---|---:|---:|---:|
+| Desktop com 3D | 28 ms | 0 | 32 ms |
+| Desktop com pôster | 28 ms | 0 | 24 ms |
+| Mobile emulado com pôster | 1.092 ms | 0,001 | 32 ms |
+
+O desktop com ANGLE Metal registrou 381 intervalos com comandos WebGL e p95 de 16,7 ms nas três rodadas. A aproximação e a passagem pelo Método tiveram zero tarefas longas nos três perfis. O CLS do Método foi zero em todas as rodadas. O INP mede as interações percorridas em laboratório. A auditoria do site público foi registrada no [relatório Lighthouse](./lighthouse-and-image-formats.md#prime-edition-na-vercel).
+
+No teste de ponta a ponta, os scripts da cena ficaram fora da carga inicial. O pacote sob demanda mediu 187.144 bytes em gzip e 155.205 bytes em Brotli, dentro do teto de 220.000 bytes.

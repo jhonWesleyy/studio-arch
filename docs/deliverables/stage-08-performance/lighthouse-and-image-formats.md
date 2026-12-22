@@ -83,3 +83,18 @@ node tests/performance/compare-images.mjs
 ```
 
 O roteiro grava `variantes.json`, `navegacoes.json` e `comparacao.png`. `STUDIO_IMAGE_URL`, `STUDIO_IMAGE_RUNS` e `STUDIO_IMAGE_OUTPUT` permitem ajustar servidor, rodadas e pasta de saída.
+
+## Prime Edition na Vercel
+
+Em 22/12/2026, o Lighthouse 13.9.1 auditou a versão pública Prime Edition em Chrome 159, com os mesmos perfis de desktop e mobile e throttling simulado. Foram três rodadas por combinação na inicial e na ficha Casa na Cota das Copas. Resultados de laboratório, em medianas.
+
+| Página | Perfil | Performance | Acessibilidade | Boas práticas | SEO | LCP | CLS | TBT |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Inicial | Desktop | 100 | 100 | 100 | 69 | 429 ms | 0 | 0 ms |
+| Inicial | Mobile | 100 | 100 | 100 | 69 | 1.585 ms | 0,001 | 21 ms |
+| Casa na Cota das Copas | Desktop | 100 | 100 | 100 | 69 | 551 ms | 0 | 0 ms |
+| Casa na Cota das Copas | Mobile | 100 | 100 | 100 | 69 | 1.446 ms | 0,001 | 2,5 ms |
+
+- Performance ficou entre 99 e 100 nas 12 rodadas. O maior LCP foi 1.976 ms na inicial mobile. O preload responsivo e a prioridade alta das duas imagens de abertura passaram na auditoria.
+- A única perda de SEO foi `is-crawlable`, pelo `noindex` deliberado da prévia (IM07-127). O Lighthouse apontou margem para compressão adicional das fotos. A entrega segue com o WebP e a qualidade já adotados.
+- Para reproduzir, use o procedimento acima com a URL pública da Vercel e `--chrome-flags=--headless`. As medições anteriores no servidor local seguem como referência de outro ambiente.

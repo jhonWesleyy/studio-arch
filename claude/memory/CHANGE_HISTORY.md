@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 2026-12-22 — Validação da Prime Edition
+
+- O teste do Hero sem JavaScript passou a verificar as dimensões de layout, que permanecem estáveis durante o zoom CSS de entrada. O roteiro de performance percorre a coluna fixa do Método com um limite calculado pela altura da seção.
+- Lint, tipos, formatação, 349 testes unitários, build padrão com Turbopack e 102 testes Playwright passaram. A auditoria Lighthouse da prévia pública está no [registro de performance](../../docs/deliverables/stage-08-performance/lighthouse-and-image-formats.md#prime-edition-na-vercel).
+
 ## 2026-12-22 — Otimização da capa de projeto
 
 - A capa ganhou `fetchpriority="high"` no preload e na imagem. O otimizador WebP ganhou variantes de 656 px e 1.280 px. Na reauditoria do Lighthouse, o LCP mediano da ficha caiu 452 ms em mobile e 141 ms em desktop. [Linha de base e reauditoria](../../docs/deliverables/stage-08-performance/lighthouse-and-image-formats.md#reauditoria-após-ajuste-da-capa).

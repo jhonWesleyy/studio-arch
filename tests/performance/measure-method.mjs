@@ -221,16 +221,23 @@ async function measure(browser, profile, run) {
     if (profile.live) await stop.waitFor({ timeout: 10_000 });
     else await poster.evaluate((image) => image.decode());
 
+    const step = 65;
+    // A cena sticky só sai do viewport depois que a coluna de etapas passa.
+    const sectionBottom = await page
+      .locator("#metodo")
+      .evaluate((section) => section.getBoundingClientRect().bottom);
+    const maxSteps = Math.ceil((sectionBottom + profile.height) / step);
     const methodStart = await page.evaluate(() => {
       window.studioPerf.startFrames();
       return performance.now();
     });
-    for (let index = 0; index < 32; index++) {
+    for (let index = 0; ; index++) {
       const bounds = await area.boundingBox();
       const remaining = bounds.y + bounds.height - profile.height / 3;
       if (remaining < 30) break;
-      if (index === 31) throw new Error(`A área do Método não foi percorrida em ${profile.name}`);
-      await scroll(Math.min(remaining, 65));
+      if (index >= maxSteps)
+        throw new Error(`A área do Método não foi percorrida em ${profile.name}`);
+      await scroll(Math.min(remaining, step));
       if (!profile.mobile) await page.waitForTimeout(52);
     }
     const methodEnd = await page.evaluate(() => {
