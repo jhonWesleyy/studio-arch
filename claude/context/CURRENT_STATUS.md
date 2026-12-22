@@ -2,7 +2,7 @@
 
 Este é o único documento que declara o estado vigente das etapas e dos gates. Os demais apontam para cá. Em status de aprovação, prevalece `claude/governance/APPROVED_DECISIONS.md`.
 
-**Atualizado em:** 2026-12-21
+**Atualizado em:** 2026-12-22
 **Etapa 01 — Arquitetura Base:** Concluída  
 **Gate da Etapa 01:** Aceito em 2026-11-13 pelo usuário, proprietário do projeto (registro G1)  
 **Gate da Etapa 02:** Aceito em 2026-11-13 pelo usuário, proprietário do projeto (registro G2)  
@@ -44,6 +44,8 @@ Este é o único documento que declara o estado vigente das etapas e dos gates. 
 </details>
 
 **Gate da Etapa 07 ("Build estável"):** Não avaliado. Interpretação aprovada em IM07-01.
+
+**Etapa 08 — diagnóstico em `codex/08-performance`.** Medições locais de LCP, CLS, INP e cadência de quadros com rolagem até o Método. Auditoria Lighthouse e comparação WebP/AVIF concluídas em laboratório. A entrega segue em WebP. O preload prioritário e as novas larguras da capa reduziram o LCP mediano da ficha de 2.781 para 2.329 ms em mobile e de 825 para 684 ms em desktop. O proprietário autorizou o commit e a integração à prévia com `noindex`. [Medição do Método](../../docs/deliverables/stage-08-performance/baseline-method.md) · [Auditoria e comparação](../../docs/deliverables/stage-08-performance/lighthouse-and-image-formats.md).
 
 ## Evidência
 

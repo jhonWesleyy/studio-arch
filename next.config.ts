@@ -21,6 +21,8 @@ const nextConfig: NextConfig = {
       { pathname: "/images/**", search: "" },
       { pathname: "/brand/**", search: "" },
     ],
+    // Mantém os tamanhos padrão e cobre os alvos de ~650 px (mobile) e ~1.215 px (desktop).
+    deviceSizes: [640, 656, 750, 828, 1080, 1200, 1280, 1920, 2048, 3840],
   },
   headers: async () => robotsHeaderRules(siteIndexing),
   experimental: {

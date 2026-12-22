@@ -22,12 +22,14 @@ type ArchitecturalImageProps = {
   image: EditorialImage;
   composition: ImageComposition;
   preload?: boolean;
+  fetchPriority?: "high";
 };
 
 export function ArchitecturalImage({
   image,
   composition,
   preload = false,
+  fetchPriority,
 }: ArchitecturalImageProps) {
   // A proporção vem do conteúdo e independe da resposta da rede, inclusive sem JavaScript.
   const aspectRatio = `${image.width} / ${image.height}`;
@@ -51,7 +53,7 @@ export function ArchitecturalImage({
         alt={image.text.alt}
         sizes={sizes[composition]}
         className="h-full w-full"
-        {...(preload ? { preload: true } : { loading: "lazy" })}
+        {...(preload ? { preload: true, fetchPriority } : { loading: "lazy" })}
       />
     </div>
   );

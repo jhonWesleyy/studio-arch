@@ -1,5 +1,18 @@
 # Histórico de alterações
 
+## 2026-12-22 — Otimização da capa de projeto
+
+- A capa ganhou `fetchpriority="high"` no preload e na imagem. O otimizador WebP ganhou variantes de 656 px e 1.280 px. Na reauditoria do Lighthouse, o LCP mediano da ficha caiu 452 ms em mobile e 141 ms em desktop. [Linha de base e reauditoria](../../docs/deliverables/stage-08-performance/lighthouse-and-image-formats.md#reauditoria-após-ajuste-da-capa).
+
+## 2026-12-22 — Lighthouse e formatos de imagem
+
+- Lighthouse 13.9.1 instalado em desenvolvimento com a idade mínima em modo estrito. As 12 auditorias de desktop e mobile tiveram performance entre 96 e 100, acessibilidade e boas práticas 100 e SEO 69 devido ao `noindex`.
+- A comparação com AVIF ocorreu em uma cópia temporária do Next e mediu bytes, primeira resposta, fidelidade aos originais e LCP/CLS com cache aquecido. O menor peso reduziu o LCP no roteiro mobile. A configuração principal continua WebP. [Resultados e protocolo](../../docs/deliverables/stage-08-performance/lighthouse-and-image-formats.md).
+
+## 2026-12-21 — Diagnóstico inicial da Etapa 08
+
+- Criada `codex/08-performance` a partir de `85f13d2`. Medidos LCP, CLS, INP e intervalos entre quadros em 15 navegações do build de produção, incluindo cinco com a cena do Método em Chromium com Metal. [Protocolo e resultados](../../docs/deliverables/stage-08-performance/baseline-method.md).
+
 ## 2026-12-21 — Implementação inicial do volume 3D do Método
 
 - Three.js e tipos 0.187.0 e React Three Fiber 9.8.2 instalados no pnpm 12.28.0 com mínimo de 1.440 minutos em modo estrito, sem Drei. A tentativa anterior com 0.188.0 foi revertida por gerar exclusões de idade mínima. Auditoria npm sem vulnerabilidades conhecidas.

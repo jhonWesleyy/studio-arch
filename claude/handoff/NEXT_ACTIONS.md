@@ -2,13 +2,14 @@
 
 [Estado vigente da Etapa 07](../context/CURRENT_STATUS.md) · [Registro da execução do 07.5](../../docs/deliverables/stage-07-implementation/execucao-07.5.md)
 
-**07.7:** conferir cena, pôster e controle do Método na prévia com `noindex`. Medir LCP, CLS, INP e tempo por quadro com rolagem na Etapa 08 e executar os critérios manuais da arquitetura 3D na Etapa 09.
+**07.7:** executar os critérios manuais da arquitetura 3D na Etapa 09.
+
+**Etapa 08:** partir do [diagnóstico do Método](../../docs/deliverables/stage-08-performance/baseline-method.md) e da [auditoria Lighthouse e comparação de formatos](../../docs/deliverables/stage-08-performance/lighthouse-and-image-formats.md). O G7 segue sem aceite. Restam a medição no dispositivo de referência e a avaliação de streaming e hidratação. A configuração de entrega segue em WebP até decisão do proprietário.
 
 0. Conferir o Motion na prévia com `noindex`. O formulário 07.5 foi registrado no commit `952eab8` e ainda tem revisão visual pendente.
 1. Conferir a revisão visual de Contato a 1440, 390 e 320 px. Não criar novo commit sem autorização expressa do proprietário, com os hooks normais.
 2. Antes de qualquer commit, conferir se a autoria e o committer usam o e-mail global `86580395+jhonWesleyy@users.noreply.github.com`, conforme instrução do proprietário.
 
-- Na Etapa 08, medir LCP, CLS e peso das variantes com o acervo aprovado e comparar WebP e AVIF.
 - Na Etapa 09, conferir o site com leitor de tela e em aparelho físico (IM07-129).
 - Antes da publicação definitiva, resolver as pendências do `content:check`, incluindo a liberação de uso das imagens, o nome profissional, o LinkedIn, o destino do crédito, a política e o domínio. Manter o `noindex` e os marcadores enquanto houver pendências.
 - A auditoria do repositório público foi registrada na execução do 07.4. A recomendação é manter os registros técnicos, substituir caminhos locais por relativos e atualizar o README como estudo de caso.

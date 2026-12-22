@@ -28,7 +28,13 @@ function ProjectFigure({
   const caption = "src" in image && !image.decorative && image.text.caption;
   const credit = "src" in image && image.text.credit;
   const provisional = "src" in image && image.provisorio;
-  const picture = <ArchitecturalImage image={image} composition={composition} preload={cover} />;
+  const picture = (
+    <ArchitecturalImage
+      image={image}
+      composition={composition}
+      {...(cover ? { preload: true, fetchPriority: "high" } : {})}
+    />
+  );
   const contents = (
     <>
       {coverSlug && "src" in image ? (

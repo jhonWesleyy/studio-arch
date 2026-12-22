@@ -20,6 +20,29 @@ test("o otimizador recusa caminhos fora da lista local e consultas na origem", a
 
 test.use({ javaScriptEnabled: false });
 
+test.describe("capa no perfil mobile do Lighthouse", () => {
+  test.use({ viewport: { width: 412, height: 823 }, deviceScaleFactor: 1.75, isMobile: true });
+
+  test("preload prioritário e breakpoint de imagem de 656 px", async ({ page }) => {
+    await page.goto(path);
+    const cover = page.locator("main figure img").first();
+    const preload = page.locator('head link[rel="preload"][as="image"][imagesrcset]');
+    await expect(preload).toHaveCount(1);
+    await expect(preload).toHaveAttribute("fetchpriority", "high");
+    await expect(cover).toHaveAttribute("fetchpriority", "high");
+    await expect(preload).toHaveAttribute(
+      "imagesrcset",
+      (await cover.getAttribute("srcset")) ?? "",
+    );
+    await expect(preload).toHaveAttribute("imagesizes", (await cover.getAttribute("sizes")) ?? "");
+    const selectedWidth = await cover.evaluate(async (image: HTMLImageElement) => {
+      await image.decode();
+      return new URL(image.currentSrc).searchParams.get("w");
+    });
+    expect(selectedWidth).toBe("656");
+  });
+});
+
 // O espaço reservado por scrollbar-gutter: stable varia conforme o navegador.
 async function expectNoOverflow(page: Page) {
   const { content, available } = await page.evaluate(() => ({
