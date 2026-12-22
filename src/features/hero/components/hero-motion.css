@@ -22,3 +22,18 @@
     transform: translateY(0);
   }
 }
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 64rem) and (pointer: fine) {
+  .prime-hero-image img {
+    animation: prime-opening var(--transition-duration-narrative) var(--ease-standard) both;
+  }
+}
+
+@keyframes prime-opening {
+  from {
+    transform: scale(1.035);
+  }
+  to {
+    transform: scale(1);
+  }
+}

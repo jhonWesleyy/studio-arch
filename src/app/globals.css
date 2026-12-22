@@ -23,6 +23,7 @@
 @import "../styles/tokens/primitive.css";
 @import "../styles/tokens/semantic.css";
 @import "../styles/utilities.css";
+@import "../styles/prime.css";
 
 /* Estilos base: só html e body, só com tokens semânticos. */
 @layer base {

@@ -16,7 +16,7 @@ export function SiteFooter() {
     <footer>
       <Section surface="inverse">
         <Container>
-          <div className="flex flex-col gap-8 lg:flex-row lg:justify-between">
+          <div className="prime-footer flex flex-col gap-8 lg:flex-row lg:justify-between">
             <div className="flex flex-col gap-10">
               <Image
                 src="/brand/studio-arch-secundaria-inverso.svg"
@@ -27,15 +27,17 @@ export function SiteFooter() {
               />
               <div className="flex flex-col gap-2">
                 <p>Projeto conceitual de arquitetura.</p>
-                <p className="text-body-sm">
-                  Design e desenvolvimento front-end por{" "}
-                  {office.creditUrl ? (
-                    <Link href={office.creditUrl}>{office.author}</Link>
-                  ) : (
-                    office.author
-                  )}
-                  .
-                </p>
+                {!office.author.startsWith("[") && (
+                  <p className="text-body-sm">
+                    Design e desenvolvimento front-end por{" "}
+                    {office.creditUrl ? (
+                      <Link href={office.creditUrl}>{office.author}</Link>
+                    ) : (
+                      office.author
+                    )}
+                    .
+                  </p>
+                )}
               </div>
             </div>
             <nav aria-label="Rodapé" id={FOOTER_NAV_ID}>
@@ -54,7 +56,7 @@ export function SiteFooter() {
                 </li>
               </ul>
             </nav>
-            <p>{office.contact}</p>
+            {!office.contact.startsWith("[") && <p>{office.contact}</p>}
           </div>
         </Container>
       </Section>

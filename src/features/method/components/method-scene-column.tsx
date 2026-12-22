@@ -106,7 +106,8 @@ export function MethodSceneColumn({
       }
     }
 
-    const scroll = runtime?.observeSceneProgress(area, (value) => {
+    const progressArea = area.closest<HTMLElement>(".prime-method-layout") ?? area;
+    const scroll = runtime?.observeSceneProgress(progressArea, (value) => {
       progress = value;
       draw();
     });
@@ -274,7 +275,7 @@ export function MethodSceneColumn({
   const show = phase === "running" && displayScene;
 
   return (
-    <div className="col-span-full lg:col-span-5">
+    <div className="prime-method-visual col-span-full lg:col-span-5">
       <div className="method-scene-controls">
         <div className="method-scene-reserve" aria-hidden="true" inert>
           <Button type="button" variant="quiet" tabIndex={-1}>

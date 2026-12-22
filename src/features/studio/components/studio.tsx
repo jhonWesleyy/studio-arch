@@ -9,12 +9,12 @@ export function Studio() {
     <Section spacing="compact" id="estudio" aria-labelledby="estudio-titulo">
       <Container>
         <Grid>
-          <div className="col-span-full self-center md:col-span-4 lg:col-span-6">
-            <h2 id="estudio-titulo" className="font-display text-heading-xl">
+          <div className="prime-studio-copy col-span-full self-center md:col-span-4 lg:col-span-6">
+            <h2 id="estudio-titulo" className="font-display prime-section-heading">
               Estúdio
             </h2>
             {office.studio.map((text) => (
-              <p key={text} className="mt-4 text-balance text-body-md md:mt-6 md:text-body-lg">
+              <p key={text} className="mt-4 text-pretty text-body-md md:mt-6 md:text-body-lg">
                 {text}
               </p>
             ))}

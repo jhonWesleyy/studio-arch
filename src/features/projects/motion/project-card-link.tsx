@@ -32,8 +32,9 @@ export function ProjectCardLink({
   }, []);
 
   return (
-    <div className="relative">
+    <div className="relative prime-project-link">
       <div
+        className="prime-project-image"
         ref={coverRef}
         data-reveal-item="cover"
         onLoadCapture={() => setLoaded(true)}
@@ -41,7 +42,7 @@ export function ProjectCardLink({
       >
         {children}
       </div>
-      <h3 className="mt-4 font-display text-heading-lg text-balance">
+      <h3 className="prime-project-title font-display text-balance">
         <Link
           appearance="standalone"
           href={`/projetos/${slug}`}
@@ -52,6 +53,7 @@ export function ProjectCardLink({
           {/* A área clicável permanece fora da transformação do texto. */}
           <span aria-hidden="true" className="absolute inset-0" />
           <span data-reveal-item="details">{title}</span>
+          <span aria-hidden="true" className="prime-arrow" />
         </Link>
       </h3>
     </div>

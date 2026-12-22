@@ -1,0 +1,456 @@
+/* Studio Arch — direção Prime. A fotografia define a escala, a tipografia define o ritmo.
+ * Superfícies e controles continuam ligados aos tokens aprovados.
+ */
+.prime-hero {
+  background: var(--color-surface-inverse);
+  color: var(--color-text-inverse);
+}
+
+.prime-hero-stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  min-height: calc(100svh - var(--spacing-20));
+  overflow: clip;
+}
+
+.prime-hero-image {
+  position: absolute;
+  inset: 0;
+}
+
+.prime-hero-image > div {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: clip;
+}
+
+.prime-hero-image img {
+  object-fit: cover;
+  object-position: 53% 50%;
+}
+
+.prime-hero-image::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(
+    180deg,
+    transparent 15%,
+    color-mix(in srgb, var(--color-surface-inverse) 67%, transparent) 38%,
+    color-mix(in srgb, var(--color-surface-inverse) 92%, transparent) 70%,
+    var(--color-surface-inverse) 100%
+  );
+}
+
+.prime-hero-copy {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--container-content-max);
+  margin-inline: auto;
+  padding: var(--spacing-24) var(--spacing-page-gutter) var(--spacing-24);
+}
+
+.prime-hero-copy h1 {
+  max-width: 12ch;
+  font-size: clamp(2.25rem, 7vw, 6rem);
+  line-height: 0.99;
+  letter-spacing: -0.035em;
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+.prime-hero-action {
+  margin-top: var(--spacing-6);
+  max-width: 27ch;
+}
+
+.prime-hero-link {
+  margin-top: var(--spacing-4);
+}
+
+.prime-hero-link a {
+  gap: var(--spacing-4);
+  padding-inline: var(--spacing-4);
+  border: 1px solid var(--color-text-inverse);
+  border-radius: var(--radius-none);
+}
+
+.prime-hero-credit {
+  position: absolute;
+  z-index: 2;
+  inset-inline: var(--spacing-page-gutter);
+  bottom: var(--spacing-4);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--spacing-3);
+  justify-content: space-between;
+  color: var(--color-text-inverse);
+  font-size: var(--text-body-sm);
+}
+
+.prime-arrow {
+  display: inline-flex;
+  flex: 0 0 auto;
+  width: var(--spacing-5);
+  height: var(--spacing-5);
+  align-items: center;
+  justify-content: center;
+  color: currentColor;
+}
+
+.prime-arrow::before {
+  content: "";
+  width: 65%;
+  height: 1px;
+  background: currentColor;
+  transform: translateX(20%);
+}
+
+.prime-arrow::after {
+  content: "";
+  width: 42%;
+  height: 42%;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  transform: translateX(-40%) rotate(45deg);
+}
+
+.prime-section-heading {
+  font-size: clamp(2.75rem, 7vw, 6rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.prime-section-label {
+  color: inherit;
+  border-top: 1px solid currentColor;
+  padding-top: var(--spacing-3);
+  width: fit-content;
+  min-width: var(--spacing-24);
+}
+
+.prime-manifesto {
+  display: grid;
+  gap: var(--spacing-6);
+  max-width: var(--container-content-max);
+  padding-block: var(--spacing-8);
+}
+
+.prime-manifesto-text {
+  max-width: 28ch;
+  font-size: clamp(1.65rem, 3.25vw, 3.5rem);
+  line-height: 1.23;
+  letter-spacing: -0.025em;
+}
+
+.prime-manifesto-text:nth-of-type(2) {
+  font-size: clamp(1.4rem, 2.5vw, 2.5rem);
+  max-width: 38ch;
+}
+
+.prime-manifesto-text:last-child {
+  color: var(--color-text-inverse);
+  font-style: italic;
+}
+
+.prime-section-intro {
+  display: grid;
+  gap: var(--spacing-6);
+  align-items: end;
+  padding-bottom: var(--spacing-8);
+  border-bottom: 1px solid var(--color-border-strong);
+}
+.prime-section-intro > div {
+  max-width: 36ch;
+}
+
+.prime-project-gallery {
+  margin-top: var(--spacing-8);
+}
+
+.prime-project-gallery > .grid {
+  row-gap: clamp(var(--spacing-12), 8vw, var(--spacing-32));
+}
+
+.prime-project {
+  align-self: start;
+  min-width: 0;
+}
+
+.prime-project-image {
+  overflow: hidden;
+  background: var(--color-surface-subtle);
+}
+
+.prime-project-image img {
+  object-fit: cover;
+}
+
+.prime-project-title {
+  margin-top: var(--spacing-4);
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.prime-project-title a {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-4);
+  width: 100%;
+}
+
+.prime-project-title .prime-arrow {
+  width: var(--spacing-8);
+  height: var(--spacing-8);
+}
+
+.prime-project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--spacing-1) var(--spacing-4);
+  margin-top: var(--spacing-2);
+  padding-block: var(--spacing-2);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.prime-method-layout {
+  margin-top: var(--spacing-8);
+}
+
+.prime-method-steps {
+  display: flex;
+  flex-direction: column;
+}
+.prime-method-step {
+  border-top: 1px solid var(--color-border-strong);
+  padding-block: var(--spacing-6);
+}
+
+.prime-method-step:last-child {
+  border-bottom: 1px solid var(--color-border-strong);
+}
+
+.prime-method-step p {
+  max-width: 54ch;
+}
+
+.prime-step-number {
+  font-family: var(--font-sans);
+  font-size: var(--text-body-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.prime-method-visual {
+  align-self: start;
+  min-width: 0;
+}
+
+.prime-method-visual .method-scene-area {
+  background-color: var(--color-surface-canvas);
+}
+
+.prime-studio-copy {
+  padding-block: var(--spacing-8);
+}
+
+.prime-studio-copy p:first-of-type {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.6vw, 2.5rem);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  max-width: 29ch;
+}
+
+.prime-contact-panel {
+  background: var(--color-surface-canvas);
+  padding: var(--spacing-6);
+  border-top: 1px solid var(--color-border-strong);
+}
+
+.prime-contact-panel input:not([type="radio"]):not([type="hidden"]),
+.prime-contact-panel textarea {
+  background-color: transparent;
+  border-radius: var(--radius-none);
+  border-width: 0 0 1px;
+  padding-inline: 0;
+}
+
+.prime-contact-panel button {
+  border-radius: var(--radius-none);
+}
+
+.prime-contact-panel fieldset label {
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.prime-contact-panel button[type="submit"] {
+  min-width: min(100%, 14rem);
+}
+
+.prime-footer {
+  border-top: 1px solid var(--color-text-inverse);
+  padding-top: var(--spacing-8);
+}
+.prime-footer nav {
+  min-width: min(100%, 14rem);
+}
+.prime-footer nav a {
+  width: 100%;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-text-inverse) 35%, transparent);
+  border-radius: var(--radius-none);
+}
+.prime-mobile-nav li {
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+header[data-header-state] nav a {
+  text-underline-offset: var(--spacing-1);
+  border-radius: var(--radius-none);
+}
+
+header[data-header-state] nav a[href="/#contato"] {
+  border-color: var(--color-text-primary);
+}
+
+.prime-detail-intro {
+  display: grid;
+  align-items: end;
+  gap: var(--spacing-6);
+}
+
+.prime-detail-gallery > .grid {
+  row-gap: clamp(var(--spacing-8), 5vw, var(--spacing-16));
+}
+
+.prime-detail-facts > div {
+  padding-block: var(--spacing-3);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.prime-detail-next a {
+  width: 100%;
+  padding-bottom: var(--spacing-3);
+  border-bottom: 1px solid var(--color-border-strong);
+  text-underline-offset: var(--spacing-2);
+}
+
+@media (min-width: 48rem) {
+  .prime-hero-copy {
+    padding-bottom: var(--spacing-32);
+  }
+  .prime-hero-image::after {
+    background:
+      linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--color-surface-inverse) 68%, transparent),
+        transparent 78%
+      ),
+      linear-gradient(
+        180deg,
+        transparent 18%,
+        color-mix(in srgb, var(--color-surface-inverse) 88%, transparent) 72%,
+        var(--color-surface-inverse) 100%
+      );
+  }
+  .prime-hero-copy h1 {
+    max-width: 15ch;
+  }
+  .prime-manifesto {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    column-gap: var(--spacing-8);
+    row-gap: var(--spacing-8);
+    align-items: start;
+  }
+  .prime-manifesto-text {
+    grid-column: 2;
+  }
+  .prime-section-intro,
+  .prime-detail-intro {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+  .prime-project-offset {
+    margin-top: var(--spacing-16);
+  }
+  #estudio figure {
+    grid-column: 1 / span 4;
+    grid-row: 1;
+  }
+  .prime-studio-copy {
+    grid-column: 5 / span 4;
+    grid-row: 1;
+  }
+  .prime-contact-panel {
+    padding: var(--spacing-8);
+  }
+}
+
+@media (min-width: 64rem) {
+  .prime-hero-copy {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    align-items: end;
+    gap: var(--spacing-12);
+  }
+  .prime-hero-action {
+    margin-top: 0;
+    justify-self: end;
+  }
+  .prime-project-offset {
+    margin-top: var(--spacing-24);
+  }
+  #estudio figure {
+    grid-column: 1 / span 6;
+  }
+  .prime-studio-copy {
+    grid-column: 7 / span 6;
+    padding-inline-start: var(--spacing-8);
+  }
+  .prime-method-step {
+    padding-block: var(--spacing-8);
+  }
+  .prime-method-visual {
+    position: sticky;
+    top: calc(var(--spacing-20) + var(--spacing-4));
+  }
+  .prime-method-visual .method-scene-area {
+    max-width: 52svh;
+    margin-inline: auto;
+  }
+  .prime-contact-panel {
+    padding: var(--spacing-12);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (pointer: fine) {
+  .prime-project-image img {
+    transition: transform var(--transition-duration-narrative) var(--ease-standard);
+  }
+  .prime-project-link:hover .prime-project-image img {
+    transform: scale(1.035);
+  }
+  .prime-arrow {
+    transition: transform var(--transition-duration-fast) var(--ease-standard);
+  }
+  .prime-project-link:hover .prime-arrow,
+  .prime-hero-link a:hover .prime-arrow {
+    transform: translateX(var(--spacing-1));
+  }
+  .prime-hero-link a {
+    transition:
+      background-color var(--transition-duration-fast) var(--ease-standard),
+      color var(--transition-duration-fast) var(--ease-standard);
+  }
+  .prime-hero-link a:hover {
+    background: var(--color-text-inverse);
+    color: var(--color-surface-inverse);
+    text-decoration: none;
+  }
+}

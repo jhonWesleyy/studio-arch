@@ -237,20 +237,22 @@ test("principal sem JavaScript — leitura, grade, imagens e Método", async ({ 
     await page.setViewportSize({ width, height: 800 });
     await expectNoOverflow(page);
     const metrics = await hero.evaluate((img) => {
-      const grid = img.closest(".grid")!;
-      const css = getComputedStyle(grid);
+      const stage = img.closest(".prime-hero-stage")!;
+      const bounds = stage.getBoundingClientRect();
+      const image = img.getBoundingClientRect();
       return {
-        columns: css.gridTemplateColumns.split(" ").map(parseFloat),
-        gap: parseFloat(css.columnGap),
-        width: img.getBoundingClientRect().width,
-        height: img.getBoundingClientRect().height,
+        stageWidth: bounds.width,
+        stageHeight: bounds.height,
+        imageWidth: image.width,
+        imageHeight: image.height,
+        objectFit: getComputedStyle(img).objectFit,
       };
     });
-    const count = width >= 1024 ? 7 : 4;
-    const target =
-      metrics.columns.slice(-count).reduce((a, b) => a + b, 0) + (count - 1) * metrics.gap;
-    expect(Math.abs(target - metrics.width)).toBeLessThan(1);
-    expect(metrics.width / metrics.height).toBeCloseTo(1.5, 2);
+    expect(Math.abs(metrics.stageWidth - metrics.imageWidth)).toBeLessThan(1);
+    expect(Math.abs(metrics.stageHeight - metrics.imageHeight)).toBeLessThan(1);
+    expect(metrics.objectFit).toBe("cover");
+    await expect(hero).toHaveAttribute("sizes", "100vw");
+    await expect(main.getByRole("heading", { level: 1 })).toBeVisible();
   }
   await main.getByRole("link", { name: "Ver projetos" }).click();
   await expect(page).toHaveURL("/#projetos");

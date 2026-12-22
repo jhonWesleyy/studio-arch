@@ -65,16 +65,20 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   return (
     <>
       <JsonLd data={structuredData} />
-      <Section>
+      <Section spacing="compactStart">
         <Container>
-          <ProjectHeading title={project.title} />
-          <p className="mt-4 text-text-secondary">
-            {project.location} · {project.year} · {project.typology}
-          </p>
-          <p className="mt-6 max-w-reading-max text-body-lg">{project.summary}</p>
-          <p className="mt-6 text-body-sm text-text-secondary">
-            Visualizações conceituais geradas com IA.
-          </p>
+          <div className="prime-detail-intro">
+            <ProjectHeading title={project.title} />
+            <div>
+              <p className="text-text-secondary">
+                {project.location} · {project.year} · {project.typology}
+              </p>
+              <p className="mt-6 max-w-reading-max text-body-lg">{project.summary}</p>
+              <p className="mt-6 text-body-sm text-text-secondary">
+                Visualizações conceituais geradas com IA.
+              </p>
+            </div>
+          </div>
           <ProjectCover image={project.cover} slug={project.slug} />
         </Container>
       </Section>
@@ -83,7 +87,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <h2 id="ficha-titulo" className="font-display text-heading-xl">
             Ficha técnica
           </h2>
-          <dl className="mt-8 flex flex-col gap-4">
+          <dl className="prime-detail-facts mt-8 flex flex-col gap-4">
             {Object.entries({
               Localização: project.location,
               "Ano do estudo": project.year,
@@ -119,7 +123,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <h2 id="proximo-titulo" className="font-display text-heading-xl">
             Próximo projeto
           </h2>
-          <ul className="mt-8 flex flex-col items-start gap-4">
+          <ul className="prime-detail-next mt-8 flex flex-col gap-4">
             {next !== undefined && (
               <li>
                 <Link href={`/projetos/${next.slug}`} appearance="standalone">

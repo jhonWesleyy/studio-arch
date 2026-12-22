@@ -8,13 +8,13 @@ import { ProjectCardLink } from "../motion/project-card-link";
 import { ProjectCoverTransition } from "../motion/project-cover-transition";
 
 const layouts = [
-  { span: "col-span-full md:col-span-4 lg:col-span-8", size: "halfToTwoThirds" },
+  { span: "col-span-full md:col-span-4 lg:col-span-7", size: "sevenColumns" },
   {
-    span: "col-span-full md:col-span-4 md:col-start-5 lg:col-span-8 lg:col-start-5",
-    size: "halfToTwoThirds",
+    span: "col-span-full md:col-span-4 lg:col-span-5 prime-project-offset",
+    size: "fiveColumns",
   },
   { span: "col-span-full", size: "full" },
-  { span: "col-span-full lg:col-span-8 lg:col-start-3", size: "twoThirds" },
+  { span: "col-span-full lg:col-span-8 lg:col-start-5", size: "twoThirds" },
 ] as const;
 
 export function ProjectSelection({ projects }: { projects: readonly Project[] }) {
@@ -22,23 +22,32 @@ export function ProjectSelection({ projects }: { projects: readonly Project[] })
   return (
     <Section id="projetos" spacing="compactStart" aria-labelledby="projetos-titulo">
       <Container>
-        <h2 id="projetos-titulo" className="font-display text-heading-xl">
-          Projetos
-        </h2>
-        <p className="mt-4 text-body-lg text-balance">
-          Quatro estudos conceituais de arquitetura residencial.
-        </p>
-        <p className="mt-2 text-body-sm text-text-secondary">
-          Visualizações conceituais geradas com IA.
-          {projects.some((p) => p.cover.provisorio) &&
-            " [CONTEÚDO: publicação das imagens pendente]"}
-        </p>
-        <div className="mt-10 flex flex-col gap-12 md:gap-16">
-          {projects.map(({ slug, title, cover, location, year, typology }, i) => {
-            const layout = layouts[i] ?? layouts[0];
-            return (
-              <Grid key={slug}>
-                <Reveal as="article" className={layout.span} sequence="stagger-on-large">
+        <div className="prime-section-intro">
+          <h2 id="projetos-titulo" className="font-display prime-section-heading">
+            Projetos
+          </h2>
+          <div>
+            <p className="text-body-lg text-pretty">
+              Quatro estudos conceituais de arquitetura residencial.
+            </p>
+            <p className="mt-2 text-body-sm text-text-secondary">
+              Visualizações conceituais geradas com IA.
+              {projects.some((p) => p.cover.provisorio) &&
+                " [CONTEÚDO: publicação das imagens pendente]"}
+            </p>
+          </div>
+        </div>
+        <div className="prime-project-gallery">
+          <Grid>
+            {projects.map(({ slug, title, cover, location, year, typology }, i) => {
+              const layout = layouts[i] ?? layouts[0];
+              return (
+                <Reveal
+                  key={slug}
+                  as="article"
+                  className={layout.span + " prime-project"}
+                  sequence="stagger-on-large"
+                >
                   <ProjectCardLink slug={slug} title={title}>
                     {"src" in cover ? (
                       <ProjectCoverTransition slug={slug}>
@@ -48,21 +57,23 @@ export function ProjectSelection({ projects }: { projects: readonly Project[] })
                       <ArchitecturalImage image={cover} composition={layout.size} />
                     )}
                   </ProjectCardLink>
-                  <p data-reveal-item="details" className="mt-2 text-body-md text-text-secondary">
-                    {location} · {year}
-                  </p>
-                  <p data-reveal-item="details" className="text-body-sm text-text-secondary">
-                    {typology}
-                  </p>
+                  <div className="prime-project-meta">
+                    <p data-reveal-item="details" className="text-body-md text-text-secondary">
+                      {location} · {year}
+                    </p>
+                    <p data-reveal-item="details" className="text-body-sm text-text-secondary">
+                      {typology}
+                    </p>
+                  </div>
                   {"src" in cover && cover.text.credit && (
                     <p data-reveal-item="details" className="text-body-sm">
                       {cover.text.credit}
                     </p>
                   )}
                 </Reveal>
-              </Grid>
-            );
-          })}
+              );
+            })}
+          </Grid>
         </div>
       </Container>
     </Section>

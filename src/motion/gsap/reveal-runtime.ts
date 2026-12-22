@@ -78,6 +78,17 @@ export function armReveal(
           { willChange: large.matches ? "opacity, transform" : "opacity" },
           start,
         );
+        const covers = large.matches
+          ? group.filter((target) => target.classList.contains("prime-project-image"))
+          : [];
+        if (covers.length) {
+          timeline.fromTo(
+            covers,
+            { clipPath: "inset(4% 0 0 0)" },
+            { clipPath: "inset(0% 0 0 0)", duration: seconds, ease },
+            start,
+          );
+        }
         timeline.to(
           group,
           {

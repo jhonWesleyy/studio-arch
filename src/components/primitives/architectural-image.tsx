@@ -10,6 +10,9 @@ const half = `(min-width: 48rem) calc((${content} - ${gap}) / 2), ${full}`;
 const wide = `(min-width: 64rem) calc((2 * (${content}) - ${gap}) / 3)`;
 const sizes = {
   full,
+  panorama: "100vw",
+  sevenColumns: `(min-width: 64rem) calc((7 * (${content}) - 5 * ${gap}) / 12), ${half}`,
+  fiveColumns: `(min-width: 64rem) calc((5 * (${content}) - 7 * ${gap}) / 12), ${half}`,
   hero: `(min-width: 64rem) calc((7 * (${content}) - 5 * ${gap}) / 12), ${half}`,
   half,
   twoThirds: `${wide}, ${full}`,

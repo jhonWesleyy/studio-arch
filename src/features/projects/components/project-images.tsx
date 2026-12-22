@@ -70,7 +70,7 @@ export function ProjectCover({ image, slug }: { image: EditorialImage; slug?: st
 
 export function ProjectGallery({ images }: { images: readonly EditorialImage[] }) {
   return (
-    <div className="mt-10">
+    <div className="mt-10 prime-detail-gallery">
       <Grid>
         {images.map((image, index) => (
           <ProjectFigure

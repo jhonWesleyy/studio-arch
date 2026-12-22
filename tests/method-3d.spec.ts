@@ -136,3 +136,17 @@ test("em tela estreita o pôster está disponível sem carregar o pacote 3D", as
   await expect(page.getByRole("button", { name: "Parar animação" })).toHaveCount(0);
   expect([...scripts].some(threeChunk)).toBe(false);
 });
+
+test("Prime: canvas não provoca overflow ao trocar desktop por mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await approachMethod(page);
+  await expect(page.locator("#metodo canvas")).toHaveAttribute("data-method-scene", "live");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator("#metodo canvas")).toHaveAttribute("data-method-scene", "poster");
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    ),
+  ).toBeLessThanOrEqual(0);
+});

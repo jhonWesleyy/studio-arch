@@ -110,7 +110,7 @@ export function MobileMenu({ items, contact }: MobileMenuProps) {
             </Button>
           </div>
           <nav aria-label="Principal">
-            <ul className="flex flex-col gap-4 py-8">
+            <ul className="prime-mobile-nav flex flex-col gap-4 py-8">
               {items.map((item) => (
                 <li key={item.href} className="font-display text-display-lg">
                   <Link href={item.href} appearance="standalone">
@@ -120,7 +120,9 @@ export function MobileMenu({ items, contact }: MobileMenuProps) {
               ))}
             </ul>
           </nav>
-          <p className="text-body-md text-text-secondary">{contact}</p>
+          {!contact.startsWith("[") && (
+            <p className="text-body-md text-text-secondary">{contact}</p>
+          )}
         </Container>
       </dialog>
     </div>

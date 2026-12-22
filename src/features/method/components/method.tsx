@@ -12,23 +12,26 @@ export function Method() {
   return (
     <Section surface="subtle" spacing="compact" id="metodo" aria-labelledby={headingId}>
       <Container>
-        <h2 id={headingId} tabIndex={-1} className="font-display text-heading-xl">
+        <h2 id={headingId} tabIndex={-1} className="font-display prime-section-heading">
           Método
         </h2>
-        <div className="mt-8 md:mt-12">
+        <div className="prime-method-layout">
           <Grid>
             <Reveal
               as="ol"
               role="list"
               duration="motion.duration.normal"
               sequence="stagger"
-              className="col-span-full flex flex-col gap-10 md:gap-12 lg:col-span-7"
+              className="col-span-full prime-method-steps lg:col-span-7"
             >
               {office.steps.map(({ title, description }, index) => (
-                <li key={title} data-reveal-item="">
+                <li key={title} data-reveal-item="" className="prime-method-step">
                   <Grid>
-                    <h3 className="col-span-full flex items-baseline gap-2 font-display text-heading-md md:col-span-4 lg:col-span-full">
-                      <span aria-hidden="true" className="whitespace-nowrap text-text-secondary">
+                    <h3 className="col-span-full flex items-baseline gap-4 font-display text-heading-lg md:col-span-4 lg:col-span-full">
+                      <span
+                        aria-hidden="true"
+                        className="prime-step-number whitespace-nowrap text-text-secondary"
+                      >
                         {String(index + 1).padStart(2, "0")} —
                       </span>
                       <span>{title}</span>

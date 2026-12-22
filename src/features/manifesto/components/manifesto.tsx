@@ -7,15 +7,12 @@ export function Manifesto() {
   return (
     <Section surface="inverse" spacing="compact" aria-labelledby="manifesto-titulo">
       <Container>
-        <Reveal as="div" className="mx-auto max-w-reading-max">
-          <h2 id="manifesto-titulo" className="text-body-sm">
+        <Reveal as="div" className="prime-manifesto">
+          <h2 id="manifesto-titulo" className="prime-section-label text-body-sm">
             Manifesto
           </h2>
           {office.manifesto.map((text) => (
-            <p
-              key={text}
-              className="mt-8 text-pretty font-display text-heading-md last:text-balance sm:text-balance sm:text-heading-lg"
-            >
+            <p key={text} className="prime-manifesto-text font-display text-pretty">
               {text}
             </p>
           ))}

@@ -27,7 +27,7 @@ const pages = [
   {
     path: "/privacidade",
     title: "Política de privacidade — Studio Arch",
-    description: "[CONTEÚDO: descrição curta da política de privacidade]",
+    description: "Informações sobre a demonstração do Studio Arch.",
     types: [],
   },
 ];
