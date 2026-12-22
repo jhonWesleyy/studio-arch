@@ -90,7 +90,9 @@ for (const viewport of viewports) {
       browserName,
     }) => {
       // Do SkipLink ao último link do rodapé.
-      const candidates = page.locator("a:visible, button:visible, input:visible, textarea:visible");
+      const candidates = page.locator(
+        "a:visible, button:visible, input:visible, select:visible, textarea:visible",
+      );
       const last = page.locator("footer a:visible").last();
       const total = await candidates.count();
       for (let step = 1; step <= total; step += 1) {
@@ -110,7 +112,9 @@ for (const viewport of viewports) {
       // Do último link do rodapé (página rolada até o fim) de volta ao SkipLink. Ao subir, o
       // navegador revela cada elemento no topo da janela, onde fica o cabeçalho: é o caso que
       // depende do scroll-padding-top.
-      const candidates = page.locator("a:visible, button:visible, input:visible, textarea:visible");
+      const candidates = page.locator(
+        "a:visible, button:visible, input:visible, select:visible, textarea:visible",
+      );
       const skip = page.getByRole("link", { name: "Pular para o conteúdo" });
       const total = await candidates.count();
       await page.locator("footer a:visible").last().focus();

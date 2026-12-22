@@ -35,7 +35,7 @@ test("Prime: manual de conteúdo provisório não aparece no site, sem simular c
   await page.goto("/");
   await expect(page.locator("body")).not.toContainText("[CONTEÚDO: LinkedIn profissional]");
   await expect(page.locator("footer")).not.toContainText("[Nome]");
-  await expect(page.getByText(/Utilize dados fictícios/)).toBeVisible();
+  await expect(page.getByText(/Use dados fictícios/)).toBeVisible();
   await page.goto("/privacidade");
   await expect(page.locator("main")).toContainText("A política de privacidade está em revisão.");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");

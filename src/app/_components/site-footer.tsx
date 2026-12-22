@@ -29,15 +29,19 @@ export function SiteFooter() {
                 <p>Projeto conceitual de arquitetura.</p>
                 {!office.author.startsWith("[") && (
                   <p className="text-body-sm">
-                    Design e desenvolvimento front-end por{" "}
-                    {office.creditUrl ? (
-                      <Link href={office.creditUrl}>{office.author}</Link>
-                    ) : (
-                      office.author
-                    )}
-                    .
+                    Design e desenvolvimento front-end por {office.author}.
                   </p>
                 )}
+                <div className="flex flex-wrap gap-x-6">
+                  <Link href={office.contact} appearance="standalone">
+                    <span className="underline">LinkedIn</span>
+                  </Link>
+                  {office.creditUrl && (
+                    <Link href={office.creditUrl} appearance="standalone">
+                      <span className="underline">GitHub</span>
+                    </Link>
+                  )}
+                </div>
               </div>
             </div>
             <nav aria-label="Rodapé" id={FOOTER_NAV_ID}>
@@ -51,12 +55,11 @@ export function SiteFooter() {
                 ))}
                 <li>
                   <Link href="/privacidade" appearance="standalone">
-                    Política de privacidade
+                    <span className="underline">Política de privacidade</span>
                   </Link>
                 </li>
               </ul>
             </nav>
-            {!office.contact.startsWith("[") && <p>{office.contact}</p>}
           </div>
         </Container>
       </Section>

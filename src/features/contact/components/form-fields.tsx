@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { FieldName } from "../form-state";
-import { textLimits } from "../fields";
+import { exampleValues, textLimits } from "../fields";
 import { contactCopy } from "../copy";
 
 export const fieldLabels = {
@@ -54,18 +54,9 @@ type TextFieldProps = {
   focus: boolean;
   maxLength: number;
   help?: string;
-  placeholder?: string;
 };
 
-export function TextField({
-  name,
-  value,
-  error,
-  focus,
-  maxLength,
-  help,
-  placeholder,
-}: TextFieldProps) {
+export function TextField({ name, value, error, focus, maxLength, help }: TextFieldProps) {
   const id = fieldId(name);
   const helpId = id + "-ajuda";
   const description = [help && helpId, error && errorId(name)].filter(Boolean).join(" ");
@@ -76,7 +67,8 @@ export function TextField({
     className: inputClass,
     defaultValue: value,
     maxLength,
-    placeholder,
+    autoComplete: "off",
+    placeholder: exampleValues[name],
     required,
     "aria-invalid": error ? true : undefined,
     "aria-describedby": description || undefined,
@@ -90,13 +82,9 @@ export function TextField({
         <LabelText name={name} required={required} />
       </label>
       {name === "message" ? (
-        <textarea {...field} rows={4} />
+        <textarea {...field} rows={2} />
       ) : (
-        <input
-          {...field}
-          type={name === "email" ? "email" : "text"}
-          autoComplete={name === "location" ? undefined : name}
-        />
+        <input {...field} type={name === "email" ? "email" : "text"} />
       )}
       {help && (
         <p id={helpId} className="text-text-secondary">
@@ -108,7 +96,7 @@ export function TextField({
   );
 }
 
-export function RadioFields({
+export function SelectField({
   name,
   options,
   value,
@@ -122,32 +110,32 @@ export function RadioFields({
   focus: boolean;
 }) {
   const required = name === "projectType";
+  const id = fieldId(name);
   return (
-    <fieldset aria-describedby={error ? errorId(name) : undefined} className="min-w-0">
-      <legend>
+    <div className="flex min-w-0 flex-col gap-2">
+      <label htmlFor={id}>
         <LabelText name={name} required={required} />
-      </legend>
-      <div className="mt-2 grid lg:grid-columns-layout lg:gap-x-4">
-        {options.map((option, index) => (
-          <label key={option.value} className="flex min-h-12 items-center gap-3 py-2 lg:col-span-6">
-            <input
-              id={index === 0 ? fieldId(name) : undefined}
-              type="radio"
-              autoComplete="off"
-              name={name}
-              value={option.value}
-              defaultChecked={value === option.value}
-              required={required}
-              aria-describedby={error ? errorId(name) : undefined}
-              className="size-5 shrink-0 accent-action-primary focus-visible:focus-ring"
-              autoFocus={focus && index === 0}
-            />
+      </label>
+      <select
+        id={id}
+        name={name}
+        defaultValue={options.some((option) => option.value === value) ? value : ""}
+        required={required}
+        autoComplete="off"
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? errorId(name) : undefined}
+        className={inputClass}
+        autoFocus={focus}
+      >
+        <option value="">Selecione uma opção</option>
+        {options.map((option) => (
+          <option key={option.value} value={option.value}>
             {option.label}
-          </label>
+          </option>
         ))}
-      </div>
+      </select>
       {error && <FieldError name={name} error={error} />}
-    </fieldset>
+    </div>
   );
 }
 

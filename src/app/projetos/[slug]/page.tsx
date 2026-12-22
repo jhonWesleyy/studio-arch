@@ -67,6 +67,11 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       <JsonLd data={structuredData} />
       <Section spacing="compactStart">
         <Container>
+          <div className="mb-4">
+            <Link href={`/#projeto-${slug}`} appearance="standalone">
+              <span className="underline">Voltar à seleção de projetos</span>
+            </Link>
+          </div>
           <div className="prime-detail-intro">
             <ProjectHeading title={project.title} />
             <div>

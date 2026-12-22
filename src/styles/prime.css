@@ -30,7 +30,13 @@
 
 .prime-hero-image img {
   object-fit: cover;
-  object-position: 53% 50%;
+  object-position: 44% 50%;
+}
+
+@media (min-width: 48rem) {
+  .prime-hero-image img {
+    object-position: 53% 50%;
+  }
 }
 
 .prime-hero-image::after {
@@ -285,10 +291,6 @@
 
 .prime-contact-panel button {
   border-radius: var(--radius-none);
-}
-
-.prime-contact-panel fieldset label {
-  border-bottom: 1px solid var(--color-border-subtle);
 }
 
 .prime-contact-panel button[type="submit"] {

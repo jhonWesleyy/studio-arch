@@ -55,6 +55,6 @@ function focusDestination(id: string) {
   const destination = target.hasAttribute("tabindex")
     ? target
     : (target.querySelector<HTMLElement>(HEADINGS) ?? target);
-  if (!destination.hasAttribute("tabindex")) destination.setAttribute("tabindex", "-1");
+  if (!destination.matches("a[href], [tabindex]")) destination.setAttribute("tabindex", "-1");
   destination.focus({ preventScroll: true });
 }

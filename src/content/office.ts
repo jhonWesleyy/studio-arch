@@ -47,12 +47,12 @@ export const office: Office = {
     "O Studio Arch é um escritório fictício de arquitetura residencial contemporânea. Seus quatro projetos conceituais exploram diferentes maneiras de morar no Brasil.",
     "Este site faz parte de um portfólio profissional de desenvolvimento front-end. A sequência das imagens, o ritmo dos textos e a navegação traduzem para a tela o percurso por cada casa.",
   ],
-  author: "[Nome]",
-  contactInvitation:
-    "Explore o formulário de demonstração ou entre em contato com o responsável pelo desenvolvimento do Studio Arch.",
-  contact: "[CONTEÚDO: LinkedIn profissional]",
+  author: "Jhonatta Morais",
+  creditUrl: "https://github.com/jhonWesleyy",
+  contactInvitation: "Fale com Jhonatta Morais, desenvolvedor deste portfólio.",
+  contact: "https://www.linkedin.com/in/jhonattawesley-lm97/",
   demonstration:
-    "Formulário de demonstração. Utilize dados fictícios. As informações serão validadas no servidor, sem envio de mensagens.",
+    "Use dados fictícios. O servidor valida os campos da simulação sem enviar mensagens.",
   privacy: {
     body: "[CONTEÚDO: política de privacidade revisada (C-09)]",
     description: "[CONTEÚDO: descrição curta da política de privacidade]",

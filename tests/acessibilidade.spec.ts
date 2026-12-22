@@ -29,6 +29,12 @@ for (const viewport of viewports) {
         const results = await new AxeBuilder({ page }).analyze();
         expect(results.violations.map((violation) => violation.id)).toEqual([]);
 
+        // Mede o alvo em repouso para evitar erro de subpixel da translação de entrada.
+        await page.locator('[data-hero-enter="link"]').evaluateAll(async (elements) => {
+          await Promise.allSettled(
+            elements.flatMap((element) => element.getAnimations().map(({ finished }) => finished)),
+          );
+        });
         // Controles e links fora de texto corrido: altura mínima de 48 px (DS03-02).
         const heights = await page
           .locator('a:visible:not([href="#conteudo"]), button:visible')

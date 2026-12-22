@@ -45,6 +45,7 @@ export function ProjectCardLink({
       <h3 className="prime-project-title font-display text-balance">
         <Link
           appearance="standalone"
+          id={`projeto-${slug}`}
           href={`/projetos/${slug}`}
           {...(large && !reduced && loaded
             ? { transitionTypes: [projectCoverTransitionType] }

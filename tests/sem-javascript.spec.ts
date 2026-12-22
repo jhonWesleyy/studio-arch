@@ -10,9 +10,9 @@ test("links internos funcionam como links comuns (com recarga)", async ({ page }
   await page.getByRole("link", { name: "Casa na Cota das Copas" }).click();
   await expect(page).toHaveURL("/projetos/casa-na-cota-das-copas");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Casa na Cota das Copas");
-  await page.getByRole("link", { name: "Voltar a Projetos" }).click();
-  await expect(page).toHaveURL("/#projetos");
-  await expect(page.getByRole("heading", { level: 2, name: "Projetos" })).toBeInViewport();
+  await page.getByRole("link", { name: "Voltar à seleção de projetos" }).click();
+  await expect(page).toHaveURL("/#projeto-casa-na-cota-das-copas");
+  await expect(page.getByRole("link", { name: "Casa na Cota das Copas" })).toBeInViewport();
 });
 
 test("cabeçalho fica no estado topo, mesmo rolando", async ({ page }) => {

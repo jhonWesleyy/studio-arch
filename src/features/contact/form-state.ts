@@ -13,8 +13,8 @@ export type FieldErrors = Partial<Record<FieldName, "invalid" | "too-long">>;
 type EditableForm = { values: FieldValues; formKey?: string };
 
 export type FormState =
-  | { status: "initial" }
-  | ({ status: "example" } & EditableForm)
+  | { status: "initial" | "reset" }
+  | ({ status: "example"; errors?: FieldErrors } & EditableForm)
   | ({ status: "invalid"; errors: FieldErrors } & EditableForm)
   | ({ status: "failed"; reason: "slow-down" | "rate-limit" | "unavailable" } & EditableForm)
   | { status: "success" };

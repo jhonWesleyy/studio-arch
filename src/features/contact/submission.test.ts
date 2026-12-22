@@ -26,6 +26,27 @@ describe("Server Action da demonstração", () => {
     expect(simulateDelivery).not.toHaveBeenCalled();
   });
 
+  it("completa campos vazios e preserva valores editados e erros ainda válidos", async () => {
+    const data = filledForm();
+    data.set("intent", "example");
+    data.set("name", "Ana Exemplo");
+    data.set("email", "inválido");
+    data.set("projectType", "serra");
+    data.set("message", "");
+    await expect(
+      submitContact(Date.now(), data, {
+        status: "invalid",
+        values: exampleValues,
+        errors: { email: "invalid" },
+      }),
+    ).resolves.toEqual({
+      status: "example",
+      values: { ...exampleValues, name: "Ana Exemplo", email: "inválido", projectType: "serra" },
+      errors: { email: "invalid" },
+    });
+    expect(simulateDelivery).not.toHaveBeenCalled();
+  });
+
   it("bloqueia a isca, a submissão rápida e os dados inválidos antes do transporte", async () => {
     const now = Date.now();
     const data = filledForm();

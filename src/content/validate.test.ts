@@ -93,7 +93,9 @@ describe("publicação IM07-82", () => {
     expect(
       validateContent({ ...site, model: { ...image, provisorio: true } }, selection, inspect),
     ).toEqual(["Estúdio — publicação pendente"]);
-    expect(validateContent(office, selection, inspect)).toContain("LinkedIn pendente");
+    const previewErrors = validateContent(office, selection, inspect);
+    expect(previewErrors).not.toContain("LinkedIn pendente");
+    expect(previewErrors).toContain("privacidade pendente");
   });
   it("exige recorte próprio para cada destino", () => {
     const missing = structuredClone(site);

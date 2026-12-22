@@ -23,7 +23,8 @@ export default function PrivacyPage() {
         <h1 className="font-display text-display-lg">Política de privacidade</h1>
         <p className="mt-6">
           {office.privacy.body.startsWith("[")
-            ? "A política de privacidade está em revisão. " + office.demonstration
+            ? "A política de privacidade está em revisão. O Studio Arch é um projeto de portfólio e o formulário serve para testar uma simulação. " +
+              office.demonstration
             : office.privacy.body}
         </p>
       </Container>

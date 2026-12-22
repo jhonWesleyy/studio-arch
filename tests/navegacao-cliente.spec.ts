@@ -95,3 +95,17 @@ test("âncora de outra página (projeto → /#contato) sem recarga, heading foca
   // O heading de destino fica inteiro abaixo do cabeçalho (WCAG 2.4.11; UX §7.4).
   await expect.poll(() => gapBelowHeader(page, heading)).toBeGreaterThanOrEqual(0);
 });
+
+test("retorno pelo topo da ficha foca o projeto na seleção", async ({ page }) => {
+  await page.goto("/#projetos");
+  await waitForHydration(page);
+  const watch = await watchNavigation(page, "__marcadorRetorno");
+  const card = page.getByRole("link", { name: "Casa na Cota das Copas" });
+  await card.press("Enter");
+  await expect(page).toHaveURL("/projetos/casa-na-cota-das-copas");
+  await page.getByRole("link", { name: "Voltar à seleção de projetos" }).press("Enter");
+  await expect(page).toHaveURL("/#projeto-casa-na-cota-das-copas");
+  await expect(card).toBeFocused();
+  await expect(card).toBeInViewport();
+  await expectClientNavigation(page, ["__marcadorRetorno"], watch);
+});

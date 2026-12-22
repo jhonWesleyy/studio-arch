@@ -11,7 +11,8 @@ export function Hero() {
         <figure className="prime-hero-image">
           <ArchitecturalImage image={image} composition="panorama" preload fetchPriority="high" />
           <figcaption className="prime-hero-credit text-body-sm">
-            Visualização conceitual gerada com IA.
+            <span>Projeto conceitual de portfólio.</span>
+            <span>Visualização conceitual gerada com IA.</span>
             {"src" in image && image.provisorio && " [CONTEÚDO: publicação da imagem pendente]"}
             {"src" in image && image.text.credit && <span>{image.text.credit}</span>}
           </figcaption>

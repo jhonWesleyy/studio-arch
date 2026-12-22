@@ -170,20 +170,18 @@ test("capa antecipada, galeria sob demanda e espaço estável com falha de decod
   });
   const before = await next.boundingBox();
   release();
-  // A troca de srcset durante o redimensionamento pode interromper decode().
-  // Aguarda o fim das quatro cargas, inclusive a da capa inválida.
+  // Confere o resultado final: uma troca de candidato responsivo pode rejeitar decode()
+  // durante o redimensionamento, mesmo para uma imagem válida.
   await expect
     .poll(() =>
-      images.evaluateAll((nodes) => nodes.every((node) => (node as HTMLImageElement).complete)),
+      images.evaluateAll(async (nodes) => {
+        const results = await Promise.allSettled(
+          nodes.map((node) => (node as HTMLImageElement).decode()),
+        );
+        return results.map((result) => result.status);
+      }),
     )
-    .toBe(true);
-  const decoded = await images.evaluateAll(async (nodes) => {
-    const results = await Promise.allSettled(
-      nodes.map((node) => (node as HTMLImageElement).decode()),
-    );
-    return results.map((result) => result.status);
-  });
-  expect(decoded).toEqual(["rejected", "fulfilled", "fulfilled", "fulfilled"]);
+    .toEqual(["rejected", "fulfilled", "fulfilled", "fulfilled"]);
   expect(await next.boundingBox()).toEqual(before);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(page.getByRole("link", { name: "Voltar a Projetos" })).toHaveAttribute(

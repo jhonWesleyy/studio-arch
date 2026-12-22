@@ -36,17 +36,19 @@ test("exemplos, validação no servidor, andamento e foco na confirmação", asy
   await contact.getByRole("button", { name: contactCopy.example }).click();
   await expect(contact.getByLabel(nameLabel)).toHaveValue(exampleValues.name);
   await expect(contact.getByLabel(nameLabel)).toBeFocused();
-  await expect(contact.getByRole("radio", { name: "Casa urbana" })).toBeChecked();
+  await expect(contact.getByLabel(/^Tipo de projeto/)).toHaveValue("urbana");
   await contact.getByLabel(nameLabel).fill("Ana Exemplo");
-  await contact.getByRole("radio", { name: "Casa de serra" }).check();
+  await contact.getByLabel(/^Tipo de projeto/).selectOption("serra");
+  await contact.getByLabel(emailLabel).clear();
   await contact.getByRole("button", { name: contactCopy.example }).click();
-  await expect(contact.getByLabel(nameLabel)).toHaveValue(exampleValues.name);
-  await expect(contact.getByRole("radio", { name: "Casa urbana" })).toBeChecked();
+  await expect(contact.getByLabel(nameLabel)).toHaveValue("Ana Exemplo");
+  await expect(contact.getByLabel(/^Tipo de projeto/)).toHaveValue("serra");
+  await expect(contact.getByLabel(emailLabel)).toHaveValue(exampleValues.email);
   await contact.getByLabel(emailLabel).fill("inválido");
   await button.click();
   await expect(contact.getByLabel(emailLabel)).toBeFocused();
   await expect(contact.getByLabel(emailLabel)).toHaveAttribute("aria-invalid", "true");
-  await expect(contact.getByLabel(nameLabel)).toHaveValue(exampleValues.name);
+  await expect(contact.getByLabel(nameLabel)).toHaveValue("Ana Exemplo");
 
   await contact.getByLabel(emailLabel).fill(exampleValues.email);
   // Garante que o teste aguarde o intervalo mínimo real antes de simular a transmissão.
@@ -72,6 +74,12 @@ test("exemplos, validação no servidor, andamento e foco na confirmação", asy
   }
   await expectSuccess(page);
   expect(requests).toBe(1);
+  const example = contact.getByRole("button", { name: contactCopy.example });
+  await contact.getByRole("button", { name: contactCopy.restart }).press("Enter");
+  await expect(example).toBeFocused();
+  await expect(contact.getByLabel(nameLabel)).toHaveValue("");
+  await expect(contact.getByLabel(emailLabel)).toHaveValue("");
+  await expect(contact.getByLabel(/^Tipo de projeto/)).toHaveValue("");
 });
 
 test("formulário e erros passam no axe a 320 px", async ({ page }) => {
@@ -89,7 +97,7 @@ test("formulário e erros passam no axe a 320 px", async ({ page }) => {
     expect(result.violations.map((rule) => rule.id)).toEqual([]);
   }
   const layout = await contact
-    .locator("fieldset label, form input:not([type=radio]):visible, textarea, button")
+    .locator("form input:visible, select, textarea, button:visible")
     .evaluateAll((elements) => elements.map((element) => element.getBoundingClientRect().height));
   expect(Math.min(...layout)).toBeGreaterThanOrEqual(48);
 });
@@ -105,10 +113,56 @@ test.describe("sem JavaScript", () => {
     await contact.getByRole("button", { name: contactCopy.example }).click();
     await expect(contact.getByLabel(nameLabel)).toBeFocused();
     await expect(contact.getByLabel(emailLabel)).toHaveValue(exampleValues.email);
-    await expect(contact.getByRole("radio", { name: "Casa urbana" })).toBeChecked();
-    await expect(contact.getByRole("radio", { name: "Após 6 meses e em até 1 ano" })).toBeChecked();
+    await expect(contact.getByLabel(/^Tipo de projeto/)).toHaveValue("urbana");
+    await expect(contact.getByLabel(/^Prazo previsto/)).toHaveValue("ate-1-ano");
     await new Promise((resolve) => setTimeout(resolve, minimumFillTimeMs));
     await contact.getByRole("button", { name: send }).click();
     await expectSuccess(page);
+    await contact.getByRole("button", { name: contactCopy.restart }).click();
+    await expect(contact.getByRole("button", { name: contactCopy.example })).toBeFocused();
+    await expect(contact.getByLabel(nameLabel)).toHaveValue("");
   });
+});
+
+test("atalho por teclado, contatos profissionais e feedback do preenchimento", async ({ page }) => {
+  await page.goto(pagePath);
+  await waitForHydration(page);
+  const contact = section(page);
+  for (const region of [contact, page.getByRole("contentinfo")]) {
+    await expect(region.getByRole("link", { name: "LinkedIn" })).toHaveAttribute(
+      "href",
+      "https://www.linkedin.com/in/jhonattawesley-lm97/",
+    );
+    await expect(region.getByRole("link", { name: "GitHub" })).toHaveAttribute(
+      "href",
+      "https://github.com/jhonWesleyy",
+    );
+  }
+  await contact.getByRole("link", { name: "Testar formulário" }).press("Enter");
+  await expect(contact.getByRole("heading", { name: "Formulário de demonstração" })).toBeFocused();
+  await expect(contact.getByLabel(nameLabel)).toHaveAttribute("autocomplete", "off");
+  await expect(contact.getByLabel(emailLabel)).toHaveAttribute("autocomplete", "off");
+
+  let release!: () => void;
+  const waitForRelease = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route("/", async (route) => {
+    if (route.request().method() === "POST") await waitForRelease;
+    await route.continue();
+  });
+  await page.keyboard.press("Tab");
+  await expect(contact.getByRole("link", { name: "Política de privacidade" })).toBeFocused();
+  await page.keyboard.press("Tab");
+  const example = contact.getByRole("button", { name: contactCopy.example });
+  await expect(example).toBeFocused();
+  await example.press("Enter");
+  try {
+    await expect(contact.getByText(contactCopy.examplePending, { exact: true })).toBeVisible();
+    await expect(contact.getByText(contactCopy.pending, { exact: true })).toHaveCount(0);
+  } finally {
+    release();
+  }
+  await expect(contact.getByLabel(nameLabel)).toBeFocused();
+  await expect(contact.getByText(contactCopy.exampleReady, { exact: true })).toBeVisible();
 });
