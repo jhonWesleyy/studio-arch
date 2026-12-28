@@ -1,5 +1,9 @@
 # Histórico de alterações
 
+## 2026-12-22 — Documentação para o JW.labs
+
+- README atualizado para refletir a aplicação executável, arquitetura, recursos, instruções e resultados de laboratório da Prime Edition. Criado o [case técnico do Studio Arch](../../docs/case-studies/studio-arch.md), incluindo evidências, limitações e resumo para o portfólio. Validada a existência e os anchors dos links locais dos dois documentos; `pnpm test` passou com 350 testes em 35 arquivos. Alteração exclusivamente documental, sem mudança de escopo, código ou aceite de gates.
+
 ## 2026-12-22 — Validação da Prime Edition
 
 - O teste do Hero sem JavaScript passou a verificar as dimensões de layout, que permanecem estáveis durante o zoom CSS de entrada. O roteiro de performance percorre a coluna fixa do Método com um limite calculado pela altura da seção.
