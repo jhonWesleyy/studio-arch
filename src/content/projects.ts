@@ -91,9 +91,11 @@ export function findProject(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);
 }
 
-/** Próximo projeto na ordem da seleção; depois do último, volta ao primeiro (UX §6.4). */
-export function nextProject(slug: string): Project | undefined {
+/** Vizinhos na ordem da seleção, que é circular nas duas pontas (UX §6.4). */
+export function neighborProjects(slug: string): { previous: Project; next: Project } | undefined {
   const index = projects.findIndex((project) => project.slug === slug);
   if (index === -1 || projects.length < 2) return undefined;
-  return projects[(index + 1) % projects.length];
+  const previous = projects.at(index - 1);
+  const next = projects[(index + 1) % projects.length];
+  return previous && next && { previous, next };
 }

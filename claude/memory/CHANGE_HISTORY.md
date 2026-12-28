@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 2026-12-28 — Página de projeto e itálico da Source Serif 4
+
+- Ficha técnica em faixa, “Sobre o projeto” em duas colunas e bloco “Outros projetos” com o anterior e o próximo (IM07-132). `nextProject` deu lugar a `neighborProjects`, que devolve os dois vizinhos na ordem circular da seleção. Sem token nem dependência nova.
+- `fonts.ts` passou a incluir o arquivo itálico (51.576 bytes). O `next/font` o pré-carrega também nas páginas de projeto, que não o usam. O efeito no Lighthouse ainda não foi medido.
+- Lint, tipos, formatação, 350 testes unitários, build e 93 testes Playwright no Chromium passaram em Node 22, fora da versão exigida pelo projeto. Os testes no WebKit não foram executados.
+
 ## 2026-12-22 — Documentação para o JW.labs
 
 - README atualizado para refletir a aplicação executável, arquitetura, recursos, instruções e resultados de laboratório da Prime Edition. Criado o [case técnico do Studio Arch](../../docs/case-studies/studio-arch.md), incluindo evidências, limitações e resumo para o portfólio. Validada a existência e os anchors dos links locais dos dois documentos; `pnpm test` passou com 350 testes em 35 arquivos. Alteração exclusivamente documental, sem mudança de escopo, código ou aceite de gates.

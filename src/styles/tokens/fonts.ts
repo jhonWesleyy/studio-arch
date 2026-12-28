@@ -6,9 +6,19 @@ import localFont from "next/font/local";
 // As custom properties definidas aqui são primitivas (nível de valor literal: o nome da família).
 
 export const sourceSerif4 = localFont({
-  src: "../../../node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2",
-  weight: "200 900",
-  style: "normal",
+  src: [
+    {
+      path: "../../../node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2",
+      weight: "200 900",
+      style: "normal",
+    },
+    // Itálico desenhado, usado no fecho do Manifesto; sem ele o navegador inclina a romana.
+    {
+      path: "../../../node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-italic.woff2",
+      weight: "200 900",
+      style: "italic",
+    },
+  ],
   display: "swap",
   variable: "--primitive-font-source-serif-4",
   // TC-04: fonte substituta ajustada (Times New Roman) antes de Georgia, serif.
