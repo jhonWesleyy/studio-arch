@@ -1,4 +1,4 @@
-import { projects, nextProject } from "../src/content/projects";
+import { projects, neighborProjects } from "../src/content/projects";
 import type { Page } from "@playwright/test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -60,7 +60,7 @@ for (const project of projects) {
     await expect(
       page.getByText("Studio Arch — visualização conceitual", { exact: true }),
     ).toHaveCount(6);
-    await expect(page.locator('main img[loading="lazy"]')).toHaveCount(5);
+    await expect(page.locator('main figure img[loading="lazy"]')).toHaveCount(5);
     const views = [project.cover, ...project.gallery];
     for (const [index, view] of views.entries()) {
       if (!("src" in view)) throw Error("Reserva inesperada");
@@ -75,7 +75,17 @@ for (const project of projects) {
     ).toBeVisible();
     await page.setViewportSize({ width: 320, height: 680 });
     await expectNoOverflow(page);
-    const next = nextProject(project.slug)!;
+    const { previous, next } = neighborProjects(project.slug)!;
+    const neighbors = page.getByRole("region", { name: "Outros projetos" });
+    await expect(neighbors.getByRole("heading", { level: 3 })).toHaveText([
+      previous.title,
+      next.title,
+    ]);
+    await expect(neighbors.locator('img[loading="lazy"]')).toHaveCount(2);
+    await expect(page.getByRole("link", { name: previous.title })).toHaveAttribute(
+      "href",
+      "/projetos/" + previous.slug,
+    );
     await page.getByRole("link", { name: next.title }).click();
     await expect(page).toHaveURL("/projetos/" + next.slug);
     await page.getByRole("link", { name: "Voltar a Projetos" }).click();
@@ -164,7 +174,7 @@ test("capa antecipada, galeria sob demanda e espaço estável com falha de decod
     );
     expect(Math.max(...errors)).toBeLessThan(1);
   }
-  const next = page.getByRole("heading", { name: "Ficha técnica" });
+  const next = page.getByRole("heading", { name: "Sobre o projeto" });
   await page.evaluate(async () => {
     await document.fonts.ready;
   });

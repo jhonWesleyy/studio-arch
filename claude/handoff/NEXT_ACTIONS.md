@@ -4,6 +4,8 @@
 
 **07.7:** executar os critérios manuais da arquitetura 3D na Etapa 09.
 
+**Página de projeto (IM07-132):** revisar o pull request de `claude/pagina-de-projeto`, executar os testes de foco no WebKit e medir no Lighthouse o efeito do arquivo itálico.
+
 **Etapa 08:** partir do [diagnóstico do Método](../../docs/deliverables/stage-08-performance/baseline-method.md) e da [auditoria Lighthouse e comparação de formatos](../../docs/deliverables/stage-08-performance/lighthouse-and-image-formats.md). O G7 segue sem aceite. Restam a medição no dispositivo de referência e a avaliação de streaming e hidratação. A configuração de entrega segue em WebP até decisão do proprietário.
 
 0. Conferir o Motion na prévia com `noindex`. O formulário 07.5 foi registrado no commit `952eab8` e ainda tem revisão visual pendente.

@@ -418,3 +418,14 @@ Decisões do proprietário em 21/12/2026.
 ### 07.5 · Opções e textos do formulário (21/12/2026)
 
 O proprietário aprovou as listas de tipologias (C-07) e prazos (C-13) e os textos de apoio, validação e resposta do formulário. As listas constam no [registro do 07.5](../../docs/deliverables/stage-07-implementation/execucao-07.5.md). Os textos aprovados constam em [`copy.ts`](../../src/features/contact/copy.ts). Este registro complementa IM07-85, IM07-86, IM07-90 e IM07-91.
+
+### Etapa 07 · Página de projeto e itálico (28/12/2026)
+
+**IM07-132 — Página de projeto.** O proprietário aprovou em 28/12/2026, com o antes e o depois a 1440 e 390 px, a revisão da página individual, inspirada em um projeto dele no Framer:
+
+- Ficha técnica em faixa logo abaixo do título e antes da capa, sem repetir local, ano e tipologia na abertura. O H2 “Ficha técnica” permanece para leitores de tela.
+- “Sobre o projeto” com o título ao lado do texto a partir de 48rem.
+- Bloco final “Outros projetos” com “Projeto anterior” e “Próximo projeto” lado a lado, com a capa de cada um. “Voltar a Projetos” e “Contato” permanecem. Altera a UX §6.4 e §11.1 e a IM07-92 no destaque exclusivo do próximo projeto.
+- Itálico desenhado da Source Serif 4 no fecho do Manifesto, no lugar da inclinação feita pelo navegador. A família, os pesos e os tokens não mudam.
+
+A versão da Source Serif 4 com ajuste óptico foi comparada e não foi adotada.
