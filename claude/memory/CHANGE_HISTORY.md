@@ -1,10 +1,20 @@
 # Histórico de alterações
 
+## 2026-12-28 — Integração da página de projeto
+
+- O proprietário autorizou o merge do [PR 1](https://github.com/jhonWesleyy/studio-arch/pull/1), integrado à `main` por rebase no commit `e321fc0` e publicado na prévia com `noindex`.
+- Na revisão, em Node 26.15.0, passaram lint, tipos, formatação, build, 350 testes unitários e 104 testes Playwright (93 no Chromium e os 11 de foco no WebKit). Ficam superadas as pendências de Node e de WebKit da entrada seguinte.
+- Lighthouse mobile local, mediana de três execuções contra a `main` anterior, conforme a descrição do PR e não repetido na revisão: performance 100 → 100 na principal e 99 → 98 na página de projeto, com o LCP de 2,12 s para 2,26 s.
+
 ## 2026-12-28 — Página de projeto e itálico da Source Serif 4
 
 - Ficha técnica em faixa, “Sobre o projeto” em duas colunas e bloco “Outros projetos” com o anterior e o próximo (IM07-132). `nextProject` deu lugar a `neighborProjects`, que devolve os dois vizinhos na ordem circular da seleção. Sem token nem dependência nova.
 - `fonts.ts` passou a incluir o arquivo itálico (51.576 bytes). O `next/font` o pré-carrega também nas páginas de projeto, que não o usam. O efeito no Lighthouse ainda não foi medido.
 - Lint, tipos, formatação, 350 testes unitários, build e 93 testes Playwright no Chromium passaram em Node 22, fora da versão exigida pelo projeto. Os testes no WebKit não foram executados.
+
+## 2026-12-22 — Documentação para o JW.labs
+
+- README atualizado para refletir a aplicação executável, arquitetura, recursos, instruções e resultados de laboratório da Prime Edition. Criado o [case técnico do Studio Arch](../../docs/case-studies/studio-arch.md), incluindo evidências, limitações e resumo para o portfólio. Validada a existência e os anchors dos links locais dos dois documentos; `pnpm test` passou com 350 testes em 35 arquivos. Alteração exclusivamente documental, sem mudança de escopo, código ou aceite de gates.
 
 ## 2026-12-22 — Validação da Prime Edition
 

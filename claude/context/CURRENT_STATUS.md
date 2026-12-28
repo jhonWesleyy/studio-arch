@@ -25,7 +25,7 @@ Este é o único documento que declara o estado vigente das etapas e dos gates. 
 
 **07.7 — implementado em `codex/07.7-3d`, a partir de `ba81a8a`.** Three.js e tipos 0.187.0 e React Three Fiber 9.8.2 foram instalados com a idade mínima de 1.440 minutos em modo estrito, sem exceções. O Método recebe a cena procedural, pôster responsivo e controle de pausa com estado em memória. O build de produção serviu 0 KB de 3D inicialmente e até 187,1 KB em gzip e 155,2 KB em Brotli para os scripts sob demanda observados após o GSAP. O proprietário autorizou o commit e a integração na prévia com `noindex`.
 
-**Página de projeto — revisão aprovada em 28/12/2026 (IM07-132).** Implementada em `claude/pagina-de-projeto`, a partir de `2a3bafe`, e ainda fora da `main`.
+**Página de projeto — revisão aprovada em 28/12/2026 (IM07-132).** Integrada à `main` no commit `e321fc0`, pelo [PR 1](https://github.com/jhonWesleyy/studio-arch/pull/1), e publicada na prévia com `noindex`.
 
 **Prévia pública na Vercel desde 19/12/2026 (IM07-127).** `https://studio-arch-two.vercel.app`, com `noindex`. O proprietário autorizou as imagens conceituais para uso na prévia pela IM07-130. A publicação definitiva segue condicionada à liberação de uso, ao domínio e às demais pendências do `content:check`. A conferência com leitor de tela e aparelho físico fica para a Etapa 09 (IM07-129).
 
