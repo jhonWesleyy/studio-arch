@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 2026-12-28 — Página de projeto e itálico da Source Serif 4
+
+- Ficha técnica em faixa, “Sobre o projeto” em duas colunas e bloco “Outros projetos” com o anterior e o próximo (IM07-132). `nextProject` deu lugar a `neighborProjects`, que devolve os dois vizinhos na ordem circular da seleção. Sem token nem dependência nova.
+- `fonts.ts` passou a incluir o arquivo itálico (51.576 bytes). O `next/font` o pré-carrega também nas páginas de projeto, que não o usam. O efeito no Lighthouse ainda não foi medido.
+- Lint, tipos, formatação, 350 testes unitários, build e 93 testes Playwright no Chromium passaram em Node 22, fora da versão exigida pelo projeto. Os testes no WebKit não foram executados.
+
 ## 2026-12-22 — Validação da Prime Edition
 
 - O teste do Hero sem JavaScript passou a verificar as dimensões de layout, que permanecem estáveis durante o zoom CSS de entrada. O roteiro de performance percorre a coluna fixa do Método com um limite calculado pela altura da seção.
