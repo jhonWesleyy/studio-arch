@@ -4,7 +4,10 @@
 
 **07.7:** executar os critérios manuais da arquitetura 3D na Etapa 09.
 
-**Página de projeto (IM07-132):** revisar o pull request de `claude/pagina-de-projeto`, executar os testes de foco no WebKit e medir no Lighthouse o efeito do arquivo itálico.
+**Página de projeto (IM07-132):** integrada à `main`. Restam duas decisões do proprietário:
+
+- **Itálico só onde é usado (recomendação).** Declarar o itálico como fonte separada, com `preload: false`. Em teste local descartável, a página de projeto deixou de baixar os cerca de 50 KB e a principal continuou a recebê-los. A frase do Manifesto pode aparecer por um instante na fonte substituta. Cria uma variável de fonte e exige proposta de token (TC).
+- **Crédito nas capas de “Outros projetos”.** A seleção da página principal mostra “Studio Arch — visualização conceitual” nas mesmas capas (IM07-130), e o bloco final não. Decidir se o aviso no topo da página basta.
 
 **Etapa 08:** partir do [diagnóstico do Método](../../docs/deliverables/stage-08-performance/baseline-method.md) e da [auditoria Lighthouse e comparação de formatos](../../docs/deliverables/stage-08-performance/lighthouse-and-image-formats.md). O G7 segue sem aceite. Restam a medição no dispositivo de referência e a avaliação de streaming e hidratação. A configuração de entrega segue em WebP até decisão do proprietário.
 
